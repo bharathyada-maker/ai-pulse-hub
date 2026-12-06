@@ -90,7 +90,7 @@ def fetch_hackernews_ai_resources():
                     story = json.loads(resp_story.read().decode('utf-8'))
                     title = story.get('title', '')
                     
-                    if any(kw in title.lower() for kw in [' ai ', 'agi', 'asi', 'dots', 'agent', 'bot', 'coworker', 'reasoning', 'deepseek', 'mariner', 'llm', 'gpt', 'openai', 'claude', 'qwen', 'superintelligence', 'weights']):
+                    if any(kw in title.lower() for kw in [' ai ', 'agi', 'asi', 'dots', 'agent', 'bot', 'cowork', 'reasoning', 'deepseek', 'mariner', 'llm', 'gpt', 'openai', 'claude', 'fable', 'mythos', 'astra', 'gemini', 'qwen', 'mcp', 'superintelligence', 'weights']):
                         link = story.get('url', f"https://news.ycombinator.com/item?id={story_id}")
                         score = story.get('score', 0)
                         author = story.get('by', 'HN Community')

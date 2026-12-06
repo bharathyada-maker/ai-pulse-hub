@@ -497,9 +497,59 @@
             animation: shimmer 2s infinite;
         }
         
-        /* Base hidden state for mobile menu button on desktop */
-        .mobile-menu-btn {
-            display: none;
+        /* Desktop sidebar safe scrolling above bottom marquee */
+        @media (min-width: 769px) {
+            .sidebar-bg {
+                position: sticky;
+                top: 0;
+                max-height: 100vh;
+                max-height: 100dvh;
+                overflow-y: auto;
+                padding-bottom: 68px !important;
+            }
+        }
+
+        /* Dedicated Mobile Top Bar & Quick Controls theming */
+        .theme-dark #mobileTopBar {
+            background: rgba(7, 6, 11, 0.94);
+            border-bottom-color: rgba(212, 175, 55, 0.22);
+            color: #f5f5f7;
+        }
+        .theme-light #mobileTopBar {
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom-color: rgba(197, 160, 89, 0.3);
+            color: #1c1917;
+        }
+        .theme-dark .sidebar-quick-btn {
+            background-color: rgba(30, 41, 59, 0.55) !important;
+            border-color: rgba(212, 175, 55, 0.22) !important;
+            color: #e2e8f0 !important;
+        }
+        .theme-dark .sidebar-quick-btn:hover {
+            border-color: rgba(245, 158, 11, 0.65) !important;
+            color: #fcd34d !important;
+        }
+        .theme-light .sidebar-quick-btn {
+            background-color: #f5f5f4 !important;
+            border-color: #d6d3d1 !important;
+            color: #292524 !important;
+        }
+        .theme-light .sidebar-quick-btn:hover {
+            background-color: #fef3c7 !important;
+            border-color: #d97706 !important;
+            color: #92400e !important;
+        }
+        .theme-light .brand-title-grad {
+            background: linear-gradient(90deg, #92400e, #b45309, #be123c) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+        .theme-dark .brand-title-grad {
+            background: linear-gradient(90deg, #fde68a, #f59e0b, #fb7185) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
         }
 
         /* PHASE 4: Universal Mobile & Tablet Responsiveness */
@@ -509,12 +559,13 @@
                 left: -100%;
                 top: 0;
                 z-index: 9999;
-                width: 280px;
+                width: 288px;
                 max-width: 85vw;
                 height: 100vh;
                 height: 100dvh;
                 overflow-y: auto;
                 -webkit-overflow-scrolling: touch;
+                padding-bottom: 72px !important;
                 transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                 box-shadow: 8px 0 32px rgba(0, 0, 0, 0.65);
             }
@@ -540,37 +591,13 @@
                 display: block;
             }
             
-            .mobile-menu-btn {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                position: fixed;
-                top: 14px;
-                left: 14px;
-                z-index: 10000;
-                background: rgba(212, 175, 55, 0.25);
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                padding: 10px;
-                border-radius: 12px;
-                border: 1px solid rgba(212, 175, 55, 0.4);
-                color: #f59e0b;
-                cursor: pointer;
-                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-                transition: transform 0.2s ease, background 0.2s ease;
-            }
-            .mobile-menu-btn:hover {
-                background: rgba(212, 175, 55, 0.35);
-                transform: scale(1.05);
-            }
-            
             .cyber-card {
                 padding: 16px !important;
             }
             
             /* Touch-optimized sidebar navigation */
             .nav-btn {
-                min-height: 42px;
+                min-height: 44px;
             }
         }
         
@@ -1345,35 +1372,69 @@
 
     <div class="bg-gradient-to-r from-slate-950 via-amber-950/80 to-slate-950 text-amber-300 text-xs py-2.5 px-3 sm:px-4 text-center border-b border-amber-900/40 flex flex-wrap justify-center items-center gap-2 sm:gap-3 relative z-30">
         <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0"></span>
-        <span id="globalBannerText" class="tracking-wide font-medium leading-relaxed"><strong>🚀 2026 Frontier Update:</strong> 41 new trending AI tools added — DeepSeek-R1, OpenAI o3-mini, Gemini 2.0 Flash, Claude 3.7 Sonnet, Qwen 2.5-Coder, Devin AI, Veo 3, Windsurf and more. Now tracking 133 platforms across 21 categories.</span>
+        <span id="globalBannerText" class="tracking-wide font-medium leading-relaxed"><strong>🚀 Late-2026 Frontier Update:</strong> Tracking GPT-6.2 Astra &amp; Cyber, Claude Fable 5.2, Gemini 4 Neon &amp; Live, DeepSeek V4.1 Flash, OpenAI Dots, Sarvam AI &amp; more — 144 platforms across 21 categories.</span>
     </div>
+
+    <!-- Dedicated Sticky Mobile & Small-Tablet Top Bar (Prevents any overlap with banner or page content) -->
+    <header id="mobileTopBar" class="flex md:hidden sticky top-0 z-40 items-center justify-between gap-2 px-3 py-2.5 backdrop-blur-xl border-b shadow-sm w-full overflow-hidden">
+        <div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+            <button onclick="toggleMobileDrawer()" id="mobileDrawerTrigger" type="button" aria-label="Open navigation menu" aria-expanded="false" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 cursor-pointer hover:bg-amber-500/25 transition-colors">
+                <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            </button>
+            <div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600 flex items-center justify-center text-slate-950 font-bold shrink-0">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 text-slate-950"></i>
+                </div>
+                <div class="min-w-0 flex-1 overflow-hidden">
+                    <span class="block font-extrabold tracking-wide text-xs sm:text-sm brand-title-grad font-mono uppercase truncate">AI Pulse Hub</span>
+                    <span class="block text-[8px] text-amber-700 dark:text-amber-400 font-mono tracking-wider uppercase truncate leading-none">Omni Theme OS</span>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <button onclick="toggleSystemApplicationVisualTheme()" type="button" aria-label="Toggle Light or Dark Theme" title="Toggle Light/Dark Workspace Mode" class="sidebar-quick-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center cursor-pointer transition-colors shrink-0">
+                <i data-lucide="sun-moon" class="w-4 h-4"></i>
+            </button>
+            <button onclick="openSettingsModal()" type="button" aria-label="Open AI Connections Settings" title="AI Connections Settings" class="sidebar-quick-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center cursor-pointer transition-colors shrink-0">
+                <i data-lucide="settings" class="w-4 h-4"></i>
+            </button>
+            <button onclick="launchAuthModalPopup('login')" type="button" aria-label="Open Account Profile" title="Account Sign In" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-700 dark:text-amber-400 hover:bg-amber-500/25 cursor-pointer transition-colors shrink-0">
+                <i data-lucide="user" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </header>
 
     <div class="min-h-screen flex flex-col md:flex-row">
         
-        <aside class="w-full md:w-64 sidebar-bg p-5 flex flex-col justify-between shrink-0 relative z-20">
+        <aside class="w-full md:w-72 sidebar-bg p-4 sm:p-5 flex flex-col justify-between shrink-0 relative z-20">
             <div class="flex flex-col flex-1">
-                <div class="flex items-center justify-between px-2">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600 flex items-center justify-center text-slate-950 font-bold shadow-md shadow-amber-500/10">
+                <!-- Brand Header Row (Dedicated space so text never overlaps action buttons) -->
+                <div class="flex items-center justify-between gap-2 px-1">
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600 flex items-center justify-center text-slate-950 font-bold shadow-md shadow-amber-500/10 shrink-0">
                             <i data-lucide="activity" class="w-4 h-4 font-extrabold text-slate-950"></i>
                         </div>
-                        <div>
-                            <h1 class="font-extrabold tracking-wider text-base bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 bg-clip-text text-transparent drop-shadow-sm font-mono uppercase" id="brandTextTitle">AI Pulse Hub</h1>
-                            <p class="text-[9px] text-amber-500 theme-dark:text-amber-400 font-mono tracking-wider uppercase">Omni Theme OS</p>
+                        <div class="min-w-0 flex-1 overflow-hidden">
+                            <h1 class="font-extrabold tracking-wide text-sm lg:text-base brand-title-grad font-mono uppercase truncate" id="brandTextTitle">AI Pulse Hub</h1>
+                            <p class="text-[9px] text-amber-700 dark:text-amber-400 font-mono tracking-wider uppercase truncate">Omni Theme OS</p>
                         </div>
                     </div>
                     
-                    <div class="flex gap-1.5 shrink-0 items-center">
-                        <button onclick="toggleSystemApplicationVisualTheme()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 hover:border-amber-500 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-amber-500 cursor-pointer transition-colors" title="Toggle Light/Dark Workspace Mode">
-                            <i data-lucide="sun-moon" class="w-4 h-4"></i>
-                        </button>
-                        <button onclick="openSettingsModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 hover:border-amber-500 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-amber-500 cursor-pointer transition-colors" title="AI Connections Settings">
-                            <i data-lucide="settings" class="w-4 h-4"></i>
-                        </button>
-                        <button onclick="toggleMobileMenu()" id="mobile-menu-toggle" class="hidden w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-amber-500 cursor-pointer transition-colors" title="Toggle Menu">
-                            <i data-lucide="menu" class="w-4 h-4"></i>
-                        </button>
-                    </div>
+                    <button onclick="toggleMobileDrawer(false)" id="mobile-drawer-close" type="button" aria-label="Close navigation menu" class="flex md:hidden w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/30 items-center justify-center text-rose-500 hover:bg-rose-500/20 cursor-pointer transition-colors shrink-0" title="Close Menu">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Quick Controls Toolbar (Cleanly aligned below brand header) -->
+                <div class="grid grid-cols-2 gap-2 mt-3 px-1">
+                    <button onclick="toggleSystemApplicationVisualTheme()" type="button" aria-label="Toggle Light or Dark Workspace Mode" class="sidebar-quick-btn flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl border text-[11px] font-semibold cursor-pointer transition-colors whitespace-nowrap" title="Toggle Light/Dark Workspace Mode">
+                        <i data-lucide="sun-moon" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Theme</span>
+                    </button>
+                    <button onclick="openSettingsModal()" type="button" aria-label="AI Connections Settings" class="sidebar-quick-btn flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl border text-[11px] font-semibold cursor-pointer transition-colors whitespace-nowrap" title="AI Connections Settings">
+                        <i data-lucide="settings" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Settings</span>
+                    </button>
                 </div>
 
                 <!-- Collapsible content container: visible on desktop, toggleable on mobile -->
@@ -1433,40 +1494,40 @@
             </div>
         </aside>
 
-        <main class="flex-1 p-4 sm:p-6 md:p-10 max-w-7xl mx-auto w-full overflow-x-hidden relative z-10">
+        <main class="flex-1 p-4 sm:p-6 md:p-10 pb-20 sm:pb-24 max-w-7xl mx-auto w-full overflow-x-hidden relative z-10">
             
-            <section id="tab-dashboard" class="tab-section space-y-8 hidden">
+            <section id="tab-dashboard" class="tab-section space-y-6 md:space-y-8 hidden">
                 <div id="dashboardIdentityBar" class="grid grid-cols-1 md:grid-cols-3 gap-4 cyber-card p-5 rounded-3xl shadow-sm">
                     </div>
 
                 <!-- ===== AI PULSE HUB HOURS-SAVED WIDGET ===== -->
-                <div id="hoursSavedHero" class="relative overflow-hidden rounded-3xl border border-amber-500/30 p-6 md:p-8 active-glow"
+                <div id="hoursSavedHero" class="relative overflow-hidden rounded-3xl border border-amber-500/30 p-5 sm:p-6 md:p-8 active-glow"
                      style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.10) 0%, rgba(244, 63, 94, 0.08) 50%, rgba(124, 58, 237, 0.10) 100%);">
                     <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: radial-gradient(circle, rgba(212, 175, 55, 0.6), transparent 70%);"></div>
                     <div class="absolute -left-12 -bottom-12 w-64 h-64 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: radial-gradient(circle, rgba(244, 63, 94, 0.6), transparent 70%);"></div>
 
-                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 md:gap-6">
                         <!-- Left: Counter -->
                         <div class="space-y-2">
-                            <div class="flex items-center gap-2.5">
-                                <span class="bg-amber-500/15 text-amber-400 font-mono text-[10px] font-bold tracking-[0.18em] uppercase px-2.5 py-1 rounded-full border border-amber-500/30">
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <span class="bg-amber-500/15 text-amber-400 font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase px-2.5 py-1 rounded-full border border-amber-500/30">
                                     <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse mr-1"></span>
                                     AI PULSE HUB HOURS → SECONDS FRAMEWORK
                                 </span>
                             </div>
-                            <div class="flex items-baseline gap-3">
-                                <span id="hoursSavedNumber" class="text-5xl md:text-6xl font-extrabold tracking-tighter tabular-nums"
+                            <div class="flex items-baseline gap-2.5 sm:gap-3 flex-wrap">
+                                <span id="hoursSavedNumber" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tighter tabular-nums"
                                       style="background: linear-gradient(135deg, #fde68a, #f59e0b 40%, #f43f5e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.04em;">0.0</span>
-                                <span class="brand-font text-2xl md:text-3xl font-bold text-amber-400">hours saved</span>
+                                <span class="brand-font text-xl sm:text-2xl md:text-3xl font-bold text-amber-400">hours saved</span>
                             </div>
-                            <p id="hoursSavedSubtitle" class="text-sm md:text-base font-medium" style="color: rgba(245, 158, 11, 0.85);">
+                            <p id="hoursSavedSubtitle" class="text-xs sm:text-sm md:text-base font-medium" style="color: rgba(245, 158, 11, 0.85);">
                                 Start exploring — every action you take here proves the <span class="font-bold aipulse-inline-brand">AI Pulse Hub</span> "hours → seconds" thesis.
                             </p>
                         </div>
 
                         <!-- Right: Activity Breakdown -->
-                        <div class="grid grid-cols-3 gap-3 md:gap-4 md:min-w-[400px]">
-                            <div class="text-center p-3 rounded-2xl border border-amber-500/15"
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 md:min-w-[400px]">
+                            <div class="text-center p-2.5 sm:p-3 rounded-2xl border border-amber-500/15"
                                  style="background: rgba(8, 6, 14, 0.35); backdrop-filter: blur(12px);">
                                 <i data-lucide="copy" class="w-4 h-4 mx-auto mb-1.5" style="color: #fbbf24;"></i>
                                 <div id="hsPromptsCopied" class="text-xl font-extrabold tabular-nums" style="color: #fde68a;">0</div>
@@ -1513,25 +1574,22 @@
                 </div>
 
                 <!-- Google DeepMind Cognitive Synergy Core -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-gradient-to-r from-amber-500/10 via-[#181135]/50 to-indigo-500/10 border border-amber-500/25 rounded-3xl p-6 relative overflow-hidden active-glow">
-                    <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
-                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl -z-10 animate-pulse"></div>
-                    
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-2">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-950 bg-gradient-to-br from-slate-950 via-[#150e2e] to-slate-950 border border-amber-500/25 rounded-3xl p-5 sm:p-6 relative overflow-hidden active-glow shadow-xl">
+                    <div class="space-y-4 relative z-10">
+                        <div class="flex items-center gap-2 flex-wrap">
                             <span class="bg-indigo-500/20 text-indigo-300 font-mono text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-indigo-500/30">Google DeepMind Architecture</span>
-                            <span class="bg-amber-500/20 text-amber-400 font-mono text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-amber-500/30">Active Synergy</span>
+                            <span class="bg-amber-500/20 text-amber-400 font-mono text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-amber-500/30">Gemini 4 Synergy</span>
                         </div>
                         <h3 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
-                            <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 animate-spin-slow"></i>
+                            <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 animate-spin-slow shrink-0"></i>
                             Google Cognitive Engines
                         </h3>
-                        <p class="text-xs text-slate-400 font-light leading-relaxed">
-                            AI Pulse Hub is built upon the cognitive orchestration framework of Google's flagship intelligence models. Initialize synaptic pathways below to align operations.
+                        <p class="text-xs text-slate-300 font-light leading-relaxed">
+                            AI Pulse Hub is built upon the cognitive orchestration framework of Google's Gemini 4 Neon, Carbon &amp; Hydrogen intelligence suite. Initialize synaptic pathways below to align operations.
                         </p>
-                        <div class="flex gap-2">
-                            <button onclick="triggerCognitiveSynergySync()" class="bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 font-bold text-[10px] uppercase tracking-wider px-4 py-2 rounded-xl transition-all cursor-pointer shadow-sm select-none">Sync DeepMind Core</button>
-                            <span id="synergyStatusText" class="text-[10px] font-mono text-slate-500 flex items-center">Grid alignment: 100%</span>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button onclick="triggerCognitiveSynergySync()" class="bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 font-bold text-[10px] uppercase tracking-wider px-4 py-2 rounded-xl transition-all cursor-pointer shadow-sm select-none whitespace-nowrap">Sync DeepMind Core</button>
+                            <span id="synergyStatusText" class="text-[10px] font-mono text-slate-400 flex items-center">Grid alignment: 100%</span>
                         </div>
                     </div>
 
@@ -1567,28 +1625,28 @@
                 <!-- ======================================================== -->
                 <!-- FRONTIER HORIZON: AI ➔ AGI ➔ ASI TRAJECTORY & BOTS MATRIX -->
                 <!-- ======================================================== -->
-                <div class="cyber-card p-6 md:p-8 rounded-3xl space-y-6 relative overflow-hidden border border-amber-500/25 bg-gradient-to-br from-slate-950 via-[#0d091a] to-slate-950 shadow-xl">
+                <div class="bg-slate-950 bg-gradient-to-br from-slate-950 via-[#0d091a] to-slate-950 p-5 sm:p-6 md:p-8 rounded-3xl space-y-6 relative overflow-hidden border border-amber-500/25 shadow-xl text-slate-200">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
                         <div class="space-y-1.5">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="bg-gradient-to-r from-amber-500/20 to-indigo-500/20 text-amber-400 border border-amber-500/30 font-mono text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-450 animate-ping"></span> Live Frontier Roadmap
+                                <span class="bg-amber-500/15 text-amber-300 border border-amber-500/35 font-mono text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping shrink-0"></span> Live Frontier Roadmap
                                 </span>
-                                <span class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono text-[9px] font-bold px-2.5 py-0.5 rounded-full">
+                                <span id="activeStageBadge" class="bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-[9px] font-bold px-2.5 py-0.5 rounded-full">
                                     Active Stage: Level 3 (Persistent Bots &amp; Coworkers)
                                 </span>
                             </div>
-                            <h3 class="text-xl md:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
-                                <i data-lucide="compass" class="w-6 h-6 text-amber-400"></i>
-                                AI ➔ AGI ➔ ASI Intelligence Trajectory
+                            <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
+                                <i data-lucide="compass" class="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 shrink-0"></i>
+                                <span>AI ➔ AGI ➔ ASI Intelligence Trajectory</span>
                             </h3>
-                            <p class="text-xs text-slate-400 font-light leading-relaxed max-w-2xl">
-                                Track the continuous evolution of synthetic intelligence from task-specific narrow models to persistent autonomous coworkers (OpenAI Dots, Claude Computer Use) and the horizon toward Artificial General Intelligence (AGI) and Superintelligence (ASI).
+                            <p class="text-xs text-slate-300 font-light leading-relaxed max-w-2xl">
+                                Track synthetic intelligence from narrow reactive tools to late-2026 frontier reasoners (GPT-6.2 Astra/Cyber, Claude Fable 5.2, Gemini 4 Neon &amp; Live, DeepSeek V4.1), persistent coworkers (OpenAI Dots, Cowork), and the path toward AGI and ASI.
                             </p>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="syncLiveFrontierIntel(true)" id="btnSyncFrontier" class="bg-slate-900 hover:bg-slate-800 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold px-3 py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-xs">
-                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="syncFrontierIcon"></i> Refresh Live Frontier Stream
+                            <button onclick="syncLiveFrontierIntel(true)" id="btnSyncFrontier" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-amber-400 border border-amber-500/35 text-[10px] font-mono font-bold px-3.5 py-2 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 shrink-0" id="syncFrontierIcon"></i> Refresh Live Frontier Stream
                             </button>
                         </div>
                     </div>
@@ -1596,64 +1654,64 @@
                     <!-- 5-Tier Level Stepper -->
                     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" id="frontierLevelNav">
                         <!-- Level 1 -->
-                        <button onclick="setAgiAsiLevel(1)" id="btn-agi-lvl-1" class="agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/60 border-slate-800 hover:border-amber-500/30">
+                        <button onclick="setAgiAsiLevel(1)" id="btn-agi-lvl-1" class="agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/90 border-slate-800 hover:border-amber-500/30">
                             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
                                 <span>LEVEL 01</span>
-                                <i data-lucide="message-square" class="w-3.5 h-3.5 text-slate-500"></i>
+                                <i data-lucide="message-square" class="w-3.5 h-3.5 text-slate-400"></i>
                             </div>
                             <h4 class="text-xs font-bold text-white">Narrow AI</h4>
                             <p class="text-[9px] text-slate-400 mt-0.5">Task tools &amp; Chatbots</p>
-                            <span class="inline-block mt-2 text-[8px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Established</span>
+                            <span class="inline-block mt-2 text-[8px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Established</span>
                         </button>
 
                         <!-- Level 2 -->
-                        <button onclick="setAgiAsiLevel(2)" id="btn-agi-lvl-2" class="agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/60 border-slate-800 hover:border-amber-500/30">
+                        <button onclick="setAgiAsiLevel(2)" id="btn-agi-lvl-2" class="agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/90 border-slate-800 hover:border-amber-500/30">
                             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
                                 <span>LEVEL 02</span>
-                                <i data-lucide="cpu" class="w-3.5 h-3.5 text-slate-500"></i>
+                                <i data-lucide="cpu" class="w-3.5 h-3.5 text-slate-400"></i>
                             </div>
                             <h4 class="text-xs font-bold text-white">Reasoners</h4>
                             <p class="text-[9px] text-slate-400 mt-0.5">System 2 Compute</p>
-                            <span class="inline-block mt-2 text-[8px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Production</span>
+                            <span class="inline-block mt-2 text-[8px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Production</span>
                         </button>
 
                         <!-- Level 3 (ACTIVE 2026) -->
-                        <button onclick="setAgiAsiLevel(3)" id="btn-agi-lvl-3" class="agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-amber-500/15 border-amber-500/50 shadow-sm relative">
+                        <button onclick="setAgiAsiLevel(3)" id="btn-agi-lvl-3" class="agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-amber-500/20 border-amber-500/60 shadow-sm relative">
                             <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-500 rounded-full animate-ping"></span>
-                            <div class="flex items-center justify-between text-[10px] font-mono text-amber-400 mb-1">
+                            <div class="flex items-center justify-between text-[10px] font-mono text-amber-300 mb-1">
                                 <span>LEVEL 03</span>
-                                <i data-lucide="bot" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <i data-lucide="bot" class="w-3.5 h-3.5 text-amber-300"></i>
                             </div>
-                            <h4 class="text-xs font-bold text-amber-300">Persistent Bots</h4>
-                            <p class="text-[9px] text-amber-400/80 mt-0.5">OpenAI Dots &amp; Agents</p>
-                            <span class="inline-block mt-2 text-[8px] font-mono px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">2026 ACTIVE</span>
+                            <h4 class="text-xs font-bold text-white">Persistent Bots</h4>
+                            <p class="text-[9px] text-amber-200 mt-0.5">Dots, Work &amp; Agents</p>
+                            <span class="inline-block mt-2 text-[8px] font-mono px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-bold">2026 ACTIVE</span>
                         </button>
 
                         <!-- Level 4 -->
-                        <button onclick="setAgiAsiLevel(4)" id="btn-agi-lvl-4" class="agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/60 border-slate-800 hover:border-amber-500/30">
+                        <button onclick="setAgiAsiLevel(4)" id="btn-agi-lvl-4" class="agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/90 border-slate-800 hover:border-amber-500/30">
                             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
                                 <span>LEVEL 04</span>
-                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-slate-500"></i>
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-slate-400"></i>
                             </div>
                             <h4 class="text-xs font-bold text-white">Innovator AGI</h4>
                             <p class="text-[9px] text-slate-400 mt-0.5">Autonomous Discovery</p>
-                            <span class="inline-block mt-2 text-[8px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Near Horizon</span>
+                            <span class="inline-block mt-2 text-[8px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">Near Horizon</span>
                         </button>
 
                         <!-- Level 5 -->
-                        <button onclick="setAgiAsiLevel(5)" id="btn-agi-lvl-5" class="agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/60 border-slate-800 hover:border-amber-500/30">
+                        <button onclick="setAgiAsiLevel(5)" id="btn-agi-lvl-5" class="col-span-2 sm:col-span-1 agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/90 border-slate-800 hover:border-amber-500/30">
                             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
                                 <span>LEVEL 05</span>
-                                <i data-lucide="orbit" class="w-3.5 h-3.5 text-slate-500"></i>
+                                <i data-lucide="orbit" class="w-3.5 h-3.5 text-slate-400"></i>
                             </div>
                             <h4 class="text-xs font-bold text-white">ASI Superintel</h4>
                             <p class="text-[9px] text-slate-400 mt-0.5">Trans-Human Systems</p>
-                            <span class="inline-block mt-2 text-[8px] font-mono px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20">Superalignment</span>
+                            <span class="inline-block mt-2 text-[8px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/25">Superalignment</span>
                         </button>
                     </div>
 
                     <!-- Level Details Dynamic Container -->
-                    <div id="agiLevelDetailCard" class="bg-slate-950/70 border border-slate-800/80 rounded-2xl p-5 md:p-6 space-y-4">
+                    <div id="agiLevelDetailCard" class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 sm:p-5 md:p-6 space-y-4">
                         <!-- Populated dynamically via setAgiAsiLevel() -->
                     </div>
 
@@ -1661,27 +1719,30 @@
                     <div class="pt-2 space-y-3">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                             <div class="flex items-center gap-2">
-                                <i data-lucide="bot" class="w-4 h-4 text-amber-400"></i>
+                                <i data-lucide="bot" class="w-4 h-4 text-amber-400 shrink-0"></i>
                                 <h4 class="text-sm font-bold text-white">Persistent Autonomous Bots &amp; Digital Coworkers Directory</h4>
                             </div>
-                            <span class="text-[10px] font-mono text-slate-500">Dedicated Virtual Cloud Runtimes &amp; App Connectors</span>
+                            <span class="text-[10px] font-mono text-slate-400">Dedicated Virtual Cloud Runtimes &amp; App Connectors</span>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="persistentBotsGrid">
                             <!-- Bot Cards populated dynamically -->
                         </div>
                     </div>
 
-                    <!-- Live Dynamic Frontier Intelligence Ticker -->
-                    <div class="bg-slate-950 border border-slate-800/70 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-450 animate-pulse shrink-0"></span>
-                            <span class="font-mono text-amber-400 font-bold text-[10px] uppercase shrink-0">Live Frontier Signal:</span>
-                            <p id="liveFrontierTicker" class="text-slate-300 font-light text-[11px] leading-relaxed">
-                                Scanning public domain arXiv preprints and Hacker News for breaking persistent bot releases and AGI reasoning benchmarks...
-                            </p>
+                    <!-- Live Dynamic Frontier Intelligence Ticker & Multi-Source Feed -->
+                    <div class="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-4 space-y-3 text-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                                <span class="font-mono text-amber-400 font-bold text-[10px] uppercase tracking-wider">Live Frontier Signal &amp; Open Web Feed</span>
+                            </div>
+                            <span id="frontierLastSyncBadge" class="text-[9px] font-mono text-slate-400 shrink-0">Synced: Checking live sources...</span>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span id="frontierLastSyncBadge" class="text-[9px] font-mono text-slate-500">Synced: Just now</span>
+                        <p id="liveFrontierTicker" class="text-slate-200 font-light text-xs leading-relaxed">
+                            Loading breaking AI releases and public-domain research signals...
+                        </p>
+                        <div id="liveFrontierFeedList" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+                            <!-- Dynamically populated with live Hacker News & Dev.to #ai releases -->
                         </div>
                     </div>
                 </div>
@@ -1692,18 +1753,18 @@
                     <div class="lg:col-span-2 cyber-card p-6 flex flex-col justify-between">
                         <div class="space-y-4">
                             <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                                    <h3 class="font-bold text-slate-900 dark:text-white text-base">Daily Action Channel: Instantiate Python Code Agents</h3>
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Daily Action Channel: Instantiate Python Code Agents</h3>
                                 </div>
-                                <span class="bg-amber-500/10 text-amber-500 dark:text-amber-400 border border-amber-500/20 text-[10px] font-bold font-mono px-2 py-0.5 rounded-full">+30 XP</span>
+                                <span class="bg-amber-500/10 text-amber-500 dark:text-amber-400 border border-amber-500/20 text-[10px] font-bold font-mono px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">+30 XP</span>
                             </div>
                             <p class="text-slate-700 dark:text-slate-400 text-xs leading-relaxed font-medium">
-                                Deploy serverless processing loops cleanly. By loading Hugging Face's `smolagents` client library, developer terminals execute localized system automation workflows inside isolated code sandbox frames effortlessly.
+                                Deploy serverless processing loops cleanly. By loading Hugging Face's <code class="font-mono text-amber-500">smolagents</code> client library, developer terminals execute localized system automation workflows inside isolated code sandbox frames effortlessly.
                             </p>
                             <div class="bg-slate-950/80 border border-amber-900/10 rounded-xl p-3">
                                 <span class="text-[9px] font-mono font-bold text-slate-500 block mb-1 uppercase tracking-wider">Executable Python Model Stub</span>
-                                <code class="text-xs text-amber-300 font-mono select-all block break-all bg-slate-900 p-2.5 border border-slate-800/40 rounded-lg">from smolagents import CodeAgent, HfEngine; agent = CodeAgent(tools=[], model=HfEngine("Qwen/Qwen2.5-Coder-32B-Instruct")); agent.run("Fetch metrics.")</code>
+                                <code class="text-[11px] sm:text-xs text-amber-300 font-mono select-all block overflow-x-auto break-words bg-slate-900 p-2.5 border border-slate-800/40 rounded-lg">from smolagents import CodeAgent, HfEngine; agent = CodeAgent(tools=[], model=HfEngine("Qwen/Qwen2.5-Coder-32B-Instruct")); agent.run("Fetch metrics.")</code>
                             </div>
                             <!-- Styled Terminal Simulator -->
                             <div id="smolagentTerminal" class="bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[10px] text-amber-400 min-h-[140px] max-h-[200px] overflow-y-auto hidden custom-scrollbar">
@@ -1771,7 +1832,7 @@
 
                                 <div id="playground-active-content" class="hidden">
                                     <!-- Game Tabs -->
-                                    <div class="flex gap-1 mb-4 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 mb-4 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
                                         <button onclick="setPlaygroundGame('odd-match')" id="btn-game-odd" class="flex-1 text-[9px] uppercase font-mono font-bold tracking-wider py-1.5 rounded-lg transition-all cursor-pointer bg-amber-500/10 text-amber-500 border border-amber-500/20">Odd Anomaly</button>
                                         <button onclick="setPlaygroundGame('memory')" id="btn-game-mem" class="flex-1 text-[9px] uppercase font-mono font-bold tracking-wider py-1.5 rounded-lg transition-all cursor-pointer text-slate-400 border border-transparent hover:text-white">Synaptic Recall</button>
                                         <button onclick="setPlaygroundGame('decrypt')" id="btn-game-dec" class="flex-1 text-[9px] uppercase font-mono font-bold tracking-wider py-1.5 rounded-lg transition-all cursor-pointer text-slate-400 border border-transparent hover:text-white">Quantum Decrypt</button>
@@ -1917,7 +1978,7 @@
                         <div class="cyber-card p-4 rounded-2xl h-fit space-y-1" id="workflowsMenuList">
                         </div>
                     </div>
-                    <div class="cyber-card p-6 rounded-2xl min-h-[350px]" id="workflowActiveRunnerFrame">
+                    <div class="lg:col-span-2 cyber-card p-5 sm:p-6 rounded-2xl min-h-[350px]" id="workflowActiveRunnerFrame">
                         </div>
                 </div>
             </section>
@@ -1927,7 +1988,7 @@
                     <div>
                         <h2 class="text-xl font-bold tracking-wide text-slate-900 dark:text-white flex items-center gap-2">
                             <span class="relative flex h-2 w-2 mr-1">
-                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-450 opacity-75"></span>
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                               <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                             </span>
                             Opportunity Radar Engine
@@ -1935,7 +1996,7 @@
                         <p class="text-xs text-slate-500 mt-1">Current live AI openings, RLHF contracts, and verified application pipeline channels.</p>
                     </div>
                     
-                    <div class="bg-emerald-500/10 text-emerald-600 dark:text-emerald-450 text-[10px] font-bold font-mono px-3 py-1.5 rounded-xl border border-emerald-500/20 w-fit shrink-0 flex items-center gap-1.5">
+                    <div class="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold font-mono px-3 py-1.5 rounded-xl border border-emerald-500/20 w-fit shrink-0 flex items-center gap-1.5">
                         <i data-lucide="radio" class="w-3.5 h-3.5 animate-pulse"></i> LIVE SYNC ACTIVE
                     </div>
                 </div>
@@ -2758,7 +2819,7 @@
                             <div class="mt-4 pt-4 border-t border-slate-200/50 dark:border-slate-800/50 space-y-3">
                                 <div class="flex items-center justify-between">
                                     <span class="text-[10px] font-mono font-bold text-amber-500 uppercase tracking-wider">Interactive Formula Lab</span>
-                                    <span class="text-[8px] font-mono text-slate-450 dark:text-slate-500">(Uses connected API Key)</span>
+                                    <span class="text-[8px] font-mono text-slate-400 dark:text-slate-500">(Uses connected API Key)</span>
                                 </div>
                                 
                                 <div class="space-y-2">
@@ -2767,13 +2828,13 @@
                                         <button onclick="setFormulaLabMode('explain')" id="fl-tab-explain" class="flex-1 text-[10px] font-mono font-bold py-1 px-2 rounded-lg bg-slate-950/80 text-slate-400 border border-slate-900/60">Explain Formula</button>
                                     </div>
                                     
-                                    <textarea id="formulaLabInput" rows="2" placeholder="e.g., If cell A2 has 'Refund', multiply B2 by 0.1, else return 0..." class="w-full text-xs bg-slate-950/45 border border-slate-200/50 dark:border-slate-800 rounded-xl p-3 text-slate-800 dark:text-slate-200 focus:outline-amber-500 font-light placeholder:text-slate-450 dark:placeholder:text-slate-600"></textarea>
+                                    <textarea id="formulaLabInput" rows="2" placeholder="e.g., If cell A2 has 'Refund', multiply B2 by 0.1, else return 0..." class="w-full text-xs bg-slate-950/45 border border-slate-200/50 dark:border-slate-800 rounded-xl p-3 text-slate-800 dark:text-slate-200 focus:outline-amber-500 font-light placeholder:text-slate-400 dark:placeholder:text-slate-600"></textarea>
                                     
                                     <button onclick="runFormulaLabProcess()" id="btn-run-formula-lab" class="w-full text-xs font-mono font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 py-2 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer">
                                         <i data-lucide="play" class="w-3.5 h-3.5"></i> Compile Formula Setup
                                     </button>
                                     
-                                    <div id="formulaLabOutputContainer" class="hidden bg-slate-955 p-3 rounded-xl border border-slate-900 space-y-2">
+                                    <div id="formulaLabOutputContainer" class="hidden bg-slate-950 p-3 rounded-xl border border-slate-900 space-y-2">
                                         <div class="flex justify-between items-center">
                                             <span class="text-[8px] font-mono font-bold text-slate-500 uppercase tracking-wider" id="formulaLabOutputTitle">Generated Formula</span>
                                             <button onclick="copyFormulaLabOutput()" class="text-[8px] font-mono text-amber-400 hover:text-amber-300 cursor-pointer flex items-center gap-1">
@@ -2864,7 +2925,7 @@
                                 <span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[8px] font-mono font-bold px-2 py-0.5 rounded-full uppercase">Open Tech</span>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-light">
-                                Public domain technical development, open repository, or community discussion on Hacker News (Score: 1050 points).
+                                Public domain technical development, open repository, or community discussion on Hacker News (Score: 1095 points).
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
                                 <li>Contributor: aghuang</li>
@@ -2881,7 +2942,7 @@
                                 <span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[8px] font-mono font-bold px-2 py-0.5 rounded-full uppercase">Open Tech</span>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-light">
-                                Public domain technical development, open repository, or community discussion on Hacker News (Score: 247 points).
+                                Public domain technical development, open repository, or community discussion on Hacker News (Score: 316 points).
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
                                 <li>Contributor: tosh</li>
@@ -2959,8 +3020,8 @@
         </main>
     </div>
 
-    <div class="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end max-w-[calc(100vw-1.5rem)]">
-        <div id="pulseChatWindow" class="w-[calc(100vw-1.5rem)] sm:w-[350px] max-w-[350px] h-[460px] max-h-[82vh] max-h-[82dvh] futuristic-chat-win shadow-2xl flex flex-col justify-between overflow-hidden hidden mb-3 transition-all duration-300 transform scale-95 opacity-0">
+    <div class="fixed bottom-12 right-3 sm:bottom-14 sm:right-6 z-50 flex flex-col items-end max-w-[calc(100vw-1.5rem)]">
+        <div id="pulseChatWindow" class="w-[calc(100vw-1.5rem)] sm:w-[350px] max-w-[350px] h-[460px] max-h-[76vh] max-h-[76dvh] futuristic-chat-win shadow-2xl flex flex-col justify-between overflow-hidden hidden mb-3 transition-all duration-300 transform scale-95 opacity-0">
             <div class="futuristic-chat-header p-4 text-white flex justify-between items-center shadow-sm shrink-0">
                 <div class="flex items-center gap-2.5">
                     <div class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(212,175,55,0.8)] relative animate-pulse">
@@ -2976,7 +3037,7 @@
             <div id="pulseChatHistoryLogs" class="flex-1 p-4 overflow-y-auto space-y-3.5 custom-scrollbar cyber-grid text-xs">
                 <div class="futuristic-bot-bubble p-3 rounded-xl text-slate-300 max-w-[88%] shadow-sm leading-relaxed relative">
                     <span class="absolute -top-2.5 -left-1 text-[8px] font-mono text-amber-500 bg-slate-950 px-1 border border-amber-500/20 rounded scale-90 select-none">BOT_NODE_01</span>
-                    ⚡ Welcome to the open weights deployment layer! I can parse across all 80 framework tools, 22 categories, and 14 live workflows instantly. What are you configuring today?
+                    ⚡ Welcome to the open weights deployment layer! I can parse across all <span id="chatWelcomeToolCount">144</span> framework platforms, 21 categories, and 14 live workflows instantly. What are you configuring today?
                 </div>
                 <div class="flex flex-wrap gap-1.5 pt-1.5" id="chatbotSuggestionChips">
                     <button onclick="injectPresetChatbotQuery('Show me Whisper Flow details')" class="bg-stone-100 hover:bg-stone-200 dark:bg-slate-950/60 dark:hover:bg-slate-900 border border-stone-200/80 dark:border-slate-800 text-stone-700 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 text-[10px] font-bold px-2.5 py-1 rounded-lg cursor-pointer transition-all">Whisper Flow?</button>
@@ -2989,7 +3050,7 @@
                 <button onclick="dispatchChatbotUserQueryMessage()" class="w-9 h-9 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 flex items-center justify-center cursor-pointer shadow-md transition-all shrink-0"><i data-lucide="send" class="w-4 h-4 text-stone-950"></i></button>
             </div>
         </div>
-        <button onclick="togglePulseChatbotWindow(true)" id="pulseChatLauncherTrigger" class="w-12 h-12 bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 rounded-full flex items-center justify-center shadow-lg border border-amber-500/20 cursor-pointer transition-all hover:scale-105 active-glow" style="box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);">
+        <button onclick="togglePulseChatbotWindow(true)" id="pulseChatLauncherTrigger" type="button" aria-label="Open Pulse AI Assistant Chat" class="w-12 h-12 bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 rounded-full flex items-center justify-center shadow-lg border border-amber-500/20 cursor-pointer transition-all hover:scale-105 active-glow" style="box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);">
             <i data-lucide="message-square" id="launcherChatIcon" class="w-5 h-5"></i>
         </button>
     </div>
@@ -3246,6 +3307,12 @@
             { id: 'claudecomputeruse', name: 'Anthropic Claude Computer Use', category: 'Agents', useCase: 'Autonomous OS-level desktop automation agent capable of looking at screens, moving cursors, clicking buttons, and typing across native desktop software applications.', price: 'API Token Metering / Claude Pro & Team', prompt: 'Navigate to our internal CRM dashboard, locate invoices marked unpaid older than 30 days, download their PDFs, and log them into Excel.', risk: 'Granting raw OS screen and cursor control requires sandboxed virtual machines to prevent accidental system changes.', source: 'https://www.anthropic.com' },
             { id: 'googlemariner', name: 'Google Project Mariner (DeepMind Browser Agent)', category: 'Agents', useCase: 'Google DeepMind autonomous browser agent designed to navigate the live open web, handle complex multi-step SaaS transactions, and extract structured web intelligence.', price: 'Preview Access / Google Cloud Vertex AI', prompt: 'Search for flight and hotel logistics matching our conference dates across 4 travel sites, compare refund policies, and generate an itinerary comparison.', risk: 'Autonomous web checkout and forms require human verification before executing financial transactions.', source: 'https://deepmind.google' },
             { id: 'metamuse', name: 'Meta Muse Agent', category: 'Agents', useCase: 'Autonomous life-admin and multimodal personal agent orchestrating communication, schedules, smart device workflows, and real-time audio/vision reasoning.', price: 'Free Preview / Meta AI Ecosystem', prompt: 'Synthesize audio recordings from our project standup, draft personalized action checklists for each member, and schedule calendar milestones.', risk: 'Verify calendar schedule updates before broadcasting automated meeting invitations.', source: 'https://ai.meta.com' },
+                        { id: 'gpt62astra', name: 'OpenAI GPT-6.2 Astra & Sol', category: 'Coding', useCase: 'November 2026 flagship frontier release in ChatGPT Work and Codex. Astra powers deep multi-step architecture and reasoning, while Sol delivers high-speed low-cost production throughput.', price: 'ChatGPT Plus / Pro / Work / API', prompt: 'Use GPT-6.2 Astra to design an event-driven microservice migration plan and generate deterministic verification tests.', risk: 'Calibrate between Astra (deep reasoning) and Sol (speed) to optimize enterprise token budgets.', source: 'https://openai.com' },
+            { id: 'gpt62cyber', name: 'OpenAI GPT-6.2 Cyber', category: 'Coding', useCase: 'December 2026 specialized frontier defender model released through OpenAI Cyber Verification for vulnerability triage, exploit defense, and red-team security research.', price: 'Verified Security Organizations / API', prompt: 'Perform a defensive static security audit across this authentication service to surface privilege escalation vectors.', risk: 'Access is strictly gated to vetted defenders; maintain audit logs for every verification run.', source: 'https://openai.com' },
+            { id: 'claudefable52', name: 'Anthropic Claude Fable 5.2 & Mythos 5.2', category: 'Writing', useCase: 'November 2026 frontier Claude 5.2 flagship tier paired with Claude Code & Cowork for sustained reasoning, software engineering, and frontier cyber/bio safety evaluations.', price: 'Claude Pro / Team / Enterprise / API', prompt: 'Launch Claude Cowork on our repository to refactor legacy REST handlers into typed validation schemas.', risk: 'Mythos 5.2 frontier capabilities require verified institutional security controls.', source: 'https://claude.ai' },
+            { id: 'gemini4suite', name: 'Google Gemini 4 Neon, Carbon & Hydrogen', category: 'Coding', useCase: 'Google DeepMind late-2026 Gemini 4 model family: Neon specializes in high-speed complex coding and analytical logic, while Carbon and Hydrogen orchestrate deep agentic workflows.', price: 'Free Tier / Google AI Studio / Vertex AI', prompt: 'Use Gemini 4 Neon to profile database query bottlenecks across our 50k-line analytics service.', risk: 'Select Neon for rapid code execution and Hydrogen for deep multi-step planning.', source: 'https://deepmind.google' },
+            { id: 'gemini4live', name: 'Google Gemini 4 Audio Live & Live Translate', category: 'Audio', useCase: 'December 2026 native speech-to-speech multimodal model in Gemini Live API supporting real-time camera/screen grounding and instant translation across 70+ languages.', price: 'Free Preview / Gemini Live API', prompt: 'Start a live screen-grounded session translating technical design feedback in real time between English and Hindi.', risk: 'Live camera/screen grounding streams require explicit user consent and bandwidth stability.', source: 'https://aistudio.google.com' },
+            { id: 'deepseekv41', name: 'DeepSeek V4.1 Flash & V4 Pro', category: 'Research', useCase: 'Late-2026 DeepSeek high-speed reasoning and coding architecture featuring expanded web search, document ingestion, and formal three-tier Red-Line risk governance.', price: 'Free Chat / Low-Cost API', prompt: 'Analyze these research benchmarks and verify cross-domain mathematical consistency.', risk: 'Monitor DeepSeek safety framework classifications for high-capability frontier checkpoints.', source: 'https://www.deepseek.com' },
             { id: 'copilotactions', name: 'Microsoft Copilot Autonomous Actions', category: 'Agents', useCase: 'Persistent enterprise background bots designed to execute repetitive business workflows, cross-system ERP synchronization, and automated IT ticketing loops.', price: 'Microsoft 365 Copilot Enterprise', prompt: 'Run an autonomous background loop every Friday to reconcile pending contractor timesheets with Jira sprint logs and flag variances.', risk: 'Require managerial approval gates for workflows modifying core financial database records.', source: 'https://copilot.microsoft.com' },
         ];
 
@@ -4266,22 +4333,28 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function toggleMobileMenu() {
-            const content = document.getElementById('sidebar-mobile-content');
-            const toggleBtn = document.getElementById('mobile-menu-toggle');
-            if (!content) return;
-            
-            if (content.classList.contains('hidden')) {
-                content.classList.remove('hidden');
-                content.classList.add('flex', 'flex-col');
-                if (toggleBtn) {
-                    toggleBtn.innerHTML = '<i data-lucide="x" class="w-4 h-4"></i>';
+        function toggleMobileDrawer(forceOpen = null) {
+            const sidebar = document.querySelector('.sidebar-bg');
+            const overlay = document.querySelector('.mobile-overlay');
+            const triggerBtn = document.getElementById('mobileDrawerTrigger');
+            if (!sidebar) return;
+
+            const shouldOpen = forceOpen !== null ? forceOpen : !sidebar.classList.contains('mobile-open');
+            if (shouldOpen) {
+                sidebar.classList.add('mobile-open');
+                if (overlay) overlay.classList.add('active');
+                if (triggerBtn) {
+                    triggerBtn.setAttribute('aria-expanded', 'true');
+                    triggerBtn.setAttribute('aria-label', 'Close navigation menu');
+                    triggerBtn.innerHTML = '<i data-lucide="x" class="w-5 h-5"></i>';
                 }
             } else {
-                content.classList.add('hidden');
-                content.classList.remove('flex', 'flex-col');
-                if (toggleBtn) {
-                    toggleBtn.innerHTML = '<i data-lucide="menu" class="w-4 h-4"></i>';
+                sidebar.classList.remove('mobile-open');
+                if (overlay) overlay.classList.remove('active');
+                if (triggerBtn) {
+                    triggerBtn.setAttribute('aria-expanded', 'false');
+                    triggerBtn.setAttribute('aria-label', 'Open navigation menu');
+                    triggerBtn.innerHTML = '<i data-lucide="menu" class="w-5 h-5"></i>';
                 }
             }
             if (typeof lucide !== 'undefined' && lucide.createIcons) {
@@ -4337,11 +4410,11 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
                         <p class="text-slate-400 text-xs mt-0.5">${rank}</p>
                     </div>
                 </div>
-                <div class="border-l border-slate-800 pl-4 flex flex-col justify-center">
+                <div class="border-t pt-3 md:border-t-0 md:pt-0 md:border-l border-slate-800/40 dark:border-slate-800 md:pl-4 flex flex-col justify-center">
                     <span class="text-slate-500 text-[9px] font-bold font-mono uppercase tracking-wider block">Progression Registry</span>
                     <span class="text-base font-bold text-slate-200 mt-0.5">${activeSessionUser ? activeSessionUser.xp : 0} XP Pool</span>
                 </div>
-                <div class="border-l border-slate-800 pl-4 flex flex-col justify-center">
+                <div class="border-t pt-3 md:border-t-0 md:pt-0 md:border-l border-slate-800/40 dark:border-slate-800 md:pl-4 flex flex-col justify-center">
                     <span class="text-slate-500 text-[9px] font-bold font-mono uppercase tracking-wider block">Active Pipeline Checkpoints</span>
                     <span class="text-base font-bold text-emerald-400 mt-0.5">${finishedWorkflowsCount} Verified Tasks</span>
                 </div>
@@ -4804,11 +4877,11 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
                             </div>
                             <div class="bg-amber-500/10 text-slate-700 dark:text-slate-300 border border-amber-500/20 p-3 rounded-xl text-xs leading-relaxed mb-3"><strong class="text-amber-600 dark:text-amber-400 block font-mono text-[9px] font-bold uppercase tracking-wider mb-0.5">Verification Action Required</strong> ${r.action}</div>
                         </div>
-                        <div class="bg-slate-950/60 p-2.5 border border-panel rounded-xl flex items-center justify-between gap-4 text-[11px]">
+                        <div class="bg-slate-950/60 p-3 border border-panel rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px]">
                             <p class="text-slate-400 leading-normal"><strong class="text-rose-500 dark:text-rose-400 block font-mono text-[9px] font-bold uppercase tracking-wider mb-0.5">Privacy Guardrail</strong> ${r.risk}</p>
-                            <div class="flex gap-1.5 shrink-0">
-                                <button onclick="generateProposalPitch('${r.title.replace(/'/g, "\\'")}', '${r.action.replace(/'/g, "\\'")}')" class="bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition-all text-xs cursor-pointer shadow-xs"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-stone-950"></i> Draft Pitch</button>
-                                <a href="${r.link}" target="_blank" rel="noopener" class="bg-stone-200 hover:bg-stone-300 text-stone-950 dark:bg-slate-800 dark:hover:bg-slate-800 dark:text-white border border-panel font-semibold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition-all text-xs">Apply Link <i data-lucide="external-link" class="w-3 h-3"></i></a>
+                            <div class="flex flex-wrap sm:flex-nowrap gap-2 shrink-0 w-full sm:w-auto">
+                                <button onclick="generateProposalPitch('${r.title.replace(/'/g, "\\'")}', '${r.action.replace(/'/g, "\\'")}')" class="flex-1 sm:flex-initial justify-center bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 font-bold px-3 py-2 sm:py-1.5 rounded-lg flex items-center gap-1 transition-all text-xs cursor-pointer shadow-xs whitespace-nowrap"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-stone-950"></i> Draft Pitch</button>
+                                <a href="${r.link}" target="_blank" rel="noopener" class="flex-1 sm:flex-initial justify-center bg-stone-200 hover:bg-stone-300 text-stone-950 dark:bg-slate-800 dark:hover:bg-slate-800 dark:text-white border border-panel font-semibold px-3 py-2 sm:py-1.5 rounded-lg flex items-center gap-1 transition-all text-xs whitespace-nowrap">Apply Link <i data-lucide="external-link" class="w-3 h-3"></i></a>
                             </div>
                         </div>
                     </div>
@@ -5062,17 +5135,17 @@ Answer using this site data first. Format responses with bullet points, bold too
             if (!container) {
                 container = document.createElement('div');
                 container.id = 'global-toast-container';
-                container.className = "fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 max-w-xs w-full pointer-events-none";
+                container.className = "fixed top-16 right-3 sm:top-6 sm:right-6 z-[9999] flex flex-col gap-2 max-w-[calc(100vw-1.5rem)] sm:max-w-xs w-full pointer-events-none";
                 document.body.appendChild(container);
             }
 
             const toast = document.createElement('div');
-            toast.className = `p-3.5 rounded-xl border shadow-lg flex items-start gap-2.5 transform translate-y-2 opacity-0 transition-all duration-300 pointer-events-auto cursor-pointer text-[10px] font-mono font-bold tracking-wide ${
+            toast.className = `p-3.5 rounded-xl border shadow-xl backdrop-blur-md flex items-start gap-2.5 transform translate-y-2 opacity-0 transition-all duration-300 pointer-events-auto cursor-pointer text-[11px] font-mono font-bold tracking-wide ${
                 type === 'success'
-                    ? 'bg-emerald-500/10 dark:bg-emerald-950/85 border-emerald-500/20 dark:border-emerald-800/40 text-emerald-600 dark:text-emerald-400'
+                    ? 'bg-white/95 dark:bg-emerald-950/95 border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
                     : type === 'error'
-                    ? 'bg-rose-500/10 dark:bg-rose-950/85 border-rose-500/20 dark:border-rose-800/40 text-rose-600 dark:text-rose-400'
-                    : 'bg-amber-500/10 dark:bg-stone-900/90 border-amber-500/20 dark:border-stone-800 text-amber-600 dark:text-amber-400'
+                    ? 'bg-white/95 dark:bg-rose-950/95 border-rose-500/40 text-rose-700 dark:text-rose-300'
+                    : 'bg-white/95 dark:bg-stone-900/95 border-amber-500/40 text-amber-800 dark:text-amber-300'
             }`;
 
             let icon = '⚡';
@@ -6182,53 +6255,38 @@ Answer using this site data first. Format responses with bullet points, bold too
         }
     }
     
-    // Enhanced Universal Mobile/Tablet Menu Toggle
+    // Enhanced Universal Mobile/Tablet Menu & Drawer Controller
     function initMobileMenu() {
-        if (document.querySelector('.mobile-menu-btn')) return; // Guard against duplicate injection
         const sidebar = document.querySelector('.sidebar-bg');
         if (!sidebar) return;
-        const overlay = document.createElement('div');
-        overlay.className = 'mobile-overlay';
-        document.body.appendChild(overlay);
-        
-        const menuBtn = document.createElement('button');
-        menuBtn.className = 'mobile-menu-btn';
-        menuBtn.setAttribute('aria-label', 'Open Navigation Drawer');
-        menuBtn.innerHTML = '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
-        document.body.appendChild(menuBtn);
-        
-        menuBtn.addEventListener('click', () => {
-            sidebar.classList.toggle('mobile-open');
-            overlay.classList.toggle('active');
-        });
-        
-        overlay.addEventListener('click', () => {
-            sidebar.classList.remove('mobile-open');
-            overlay.classList.remove('active');
-        });
-        
-        // MOBILE FIX: Auto-close sidebar when any nav item is clicked
-        const closeSidebarOnClick = () => {
+
+        let overlay = document.querySelector('.mobile-overlay');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.className = 'mobile-overlay';
+            document.body.appendChild(overlay);
+            overlay.addEventListener('click', () => toggleMobileDrawer(false));
+        }
+
+        const closeSidebarOnNav = () => {
             if (window.innerWidth <= 768) {
-                sidebar.classList.remove('mobile-open');
-                overlay.classList.remove('active');
+                toggleMobileDrawer(false);
             }
         };
-        
-        // Attach to all navigation buttons inside sidebar
-        sidebar.querySelectorAll('.nav-btn').forEach(el => {
-            el.addEventListener('click', closeSidebarOnClick);
-        });
-        
-        // Also attach to any dynamically added items via event delegation
+
         sidebar.addEventListener('click', (e) => {
-            const target = e.target.closest('.nav-btn');
-            if (target) {
-                closeSidebarOnClick();
+            if (e.target.closest('.nav-btn')) {
+                closeSidebarOnNav();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                toggleMobileDrawer(false);
             }
         });
     }
-    
+
     // Enhanced Tab Animations
     function enhanceTabTransitions() {
         const tabSections = document.querySelectorAll('.tab-section');
@@ -6240,215 +6298,194 @@ Answer using this site data first. Format responses with bullet points, bold too
             }
         });
     }
-    
-    // Local Storage for Theme and Settings
+
+    // Unified Theme & Settings Persistence
     function initLocalStorage() {
-        const savedTheme = localStorage.getItem('aiPulseTheme') || 'dark';
-        const savedProvider = localStorage.getItem('aiProvider') || 'openai';
-        
-        if (savedTheme === 'light') {
-            document.documentElement.classList.remove('theme-dark');
-            document.documentElement.classList.add('theme-light');
+        const savedTheme = localStorage.getItem('ai_pulse_theme') || localStorage.getItem('aiPulseTheme') || 'light';
+        const savedProvider = localStorage.getItem('ai_provider') || localStorage.getItem('aiProvider') || 'huggingface';
+        const isDark = savedTheme === 'dark';
+
+        document.documentElement.classList.remove('theme-light', 'theme-dark', 'dark');
+        document.documentElement.classList.add(`theme-${savedTheme}`);
+        document.body.classList.remove('theme-light', 'theme-dark', 'dark');
+        document.body.classList.add(`theme-${savedTheme}`);
+        if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.body.classList.add('dark');
         }
-        
         currentAIProvider = savedProvider;
     }
-    
+
     function saveSettings() {
         const currentTheme = document.documentElement.classList.contains('theme-light') ? 'light' : 'dark';
+        localStorage.setItem('ai_pulse_theme', currentTheme);
         localStorage.setItem('aiPulseTheme', currentTheme);
         localStorage.setItem('aiProvider', currentAIProvider);
     }
-    
-    // Initialize all enhancements on page load
-    document.addEventListener('DOMContentLoaded', () => {
-        initLocalStorage();
-        
-        // Dynamically update platform count references across the site
-        const liveCount = TOOL_DATA.length;
-        const telemetryStats = document.getElementById('telemetryPlatformCount');
-        if (telemetryStats) {
-            telemetryStats.innerText = `${liveCount} Platforms`;
-        }
-        const bannerText = document.getElementById('globalBannerText');
-        if (bannerText) {
-            bannerText.innerHTML = bannerText.innerHTML.replace(/\b\d+\s+platforms\b/gi, `${liveCount} platforms`);
-        }
-        
-        // Always initialize mobile menu elements; CSS media query handles display
-        initMobileMenu();
-        initAgiAsiFrontierHorizon();
-        
-        enhanceTabTransitions();
-        
-        // Save settings on theme toggle
-        const themeToggle = document.getElementById('theme-toggle');
-        if (themeToggle) {
-            themeToggle.addEventListener('click', () => {
-                setTimeout(saveSettings, 100);
-            });
-        }
-        
-        console.log('🚀 AI Pulse Hub Enhanced - All systems active!');
-        console.log('✨ Real AI Integration: Enabled');
-        console.log('📱 Mobile Optimizations: Active');
 
     // ============================================================
     // FRONTIER HORIZON: AI ➔ AGI ➔ ASI TRAJECTORY & PERSISTENT BOTS
+    // (Defined in global scope so HTML onclick handlers always work)
     // ============================================================
     const AGI_ASI_LEVELS = [
         {
             level: 1,
             name: "Level 1: Narrow Task & Conversational AI",
             badge: "Foundation Standard (2020 - 2023)",
-            badgeColor: "bg-slate-800 text-slate-300 border-slate-700",
+            badgeColor: "bg-slate-800 text-slate-200 border-slate-700",
             icon: "message-square",
-            summary: "Single-turn reactive pattern completion models, instruction-tuned LLMs, text-to-image diffusion, and task-specific classification pipelines. Operates entirely reactively upon receipt of prompt tokens with zero background agency.",
-            breakthrough: "Transformer self-attention architecture (Vaswani et al.), pre-training compute scaling laws, and Reinforcement Learning from Human Feedback (RLHF).",
+            summary: "Single-turn reactive pattern completion models, instruction-tuned LLMs, text-to-image diffusion, and task-specific classifiers operating purely on prompt input.",
+            breakthrough: "Transformer self-attention architecture (Vaswani et al.), pre-training scaling laws, and Reinforcement Learning from Human Feedback (RLHF).",
             models: "GPT-4o, Claude 3.5 Sonnet, Midjourney v6, Gemini 1.5 Pro, Llama 3.1",
-            compute: "Pre-training compute dominant (thousands of H100 clusters). Minimal inference-time reasoning.",
+            compute: "Pre-training compute dominant across H100 clusters with minimal inference-time deliberation.",
             autonomy: "Zero persistent autonomy. Purely reactive request-response cycle.",
             governance: "System prompt boundaries, safety classifiers, and static red-teaming checks."
         },
         {
             level: 2,
             name: "Level 2: Reasoners (System 2 & Test-Time Compute)",
-            badge: "Production Standard (2024 - 2025)",
-            badgeColor: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+            badge: "Production Standard (2024 - 2026)",
+            badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/35",
             icon: "cpu",
-            summary: "Models capable of internal chain-of-thought, self-critique, backtracking, and Monte Carlo tree search. Solves complex mathematical proofs, competitive coding, and multi-step scientific logic by thinking deeply before answering.",
-            breakthrough: "Test-time compute scaling laws, rule-based reinforcement learning (RL) on ground-truth verification without human demonstration (DeepSeek-R1, OpenAI o1/o3-mini).",
-            models: "OpenAI o3-mini / o1, DeepSeek-R1, QwQ-32B, Claude 3.7 Extended Thinking",
-            compute: "Inference compute scaling: allocating more token budget during generation dramatically outperforms 10x pretraining compute.",
-            autonomy: "Cognitive autonomy during output generation; evaluates hypotheses before delivering final output.",
-            governance: "Hidden chain-of-thought auditing, preventing deceptive reasoning traces, sandboxed execution verification."
+            summary: "Models capable of internal chain-of-thought, self-critique, backtracking, and test-time verification across mathematics, coding, and cybersecurity.",
+            breakthrough: "Test-time compute scaling, rule-based reinforcement learning on deterministic verifiers (DeepSeek-R1/V4.1, GPT-6.2 Astra/Sol, Gemini 4 Neon).",
+            models: "OpenAI GPT-6.2 Astra & Sol / o3-mini, DeepSeek-R1 & V4.1, Gemini 4 Neon, Claude Fable 5.2",
+            compute: "Dynamic inference-time token thinking budgets outperforming brute-force pretraining alone.",
+            autonomy: "Deep cognitive verification during output synthesis before committing answers.",
+            governance: "Frontier safety pacing, Red-Line risk tiers (DeepSeek Dec 2026), and gated cyber defender models (GPT-6.2 Cyber)."
         },
         {
             level: 3,
-            name: "Level 3: Persistent Bots & Autonomous Agents (Digital Coworkers)",
+            name: "Level 3: Persistent Bots & Autonomous Coworkers",
             badge: "Active 2026 Frontier",
-            badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/40",
+            badgeColor: "bg-amber-400 text-slate-950 border-amber-300",
             icon: "bot",
-            summary: "Always-on, persistent software agents operating inside dedicated cloud computers and virtual browser environments. Executes long-term multi-day projects, connects to thousands of external APIs, works asynchronously while you are offline, and proactively requests human decisions.",
-            breakthrough: "Virtual cloud machine isolation (OpenAI Dots), OS desktop computer vision & cursor control (Claude Computer Use), automated browser sandboxes (Google Project Mariner), and agentic protocols (Model Context Protocol - MCP).",
-            models: "OpenAI Dots (persistent cloud coworkers), Claude Computer Use, Google Project Mariner/Astra, Meta Muse, xAI Grok Bots, Manus AI",
-            compute: "Persistent cloud VM runtimes + hybrid reasoning models (GPT-6 Astra, Claude 3.7, DeepSeek-V3).",
-            autonomy: "Proactive, multi-day background task execution with asynchronous check-ins and self-directed cloud computer tool use.",
-            governance: "OAuth least-privilege scoping, human-in-the-loop transaction gates, token kill-switches, and container jail isolation."
+            summary: "Always-on software agents running on dedicated virtual cloud computers and headless browsers. Executes multi-day work asynchronously and integrates with 4,000+ apps.",
+            breakthrough: "Cloud VM bot isolation (OpenAI Dots & ChatGPT Work), OS desktop cursor control (Claude Cowork / Computer Use), Gemini 4 Live/Mariner, and MCP interoperability.",
+            models: "OpenAI Dots, ChatGPT Work, Claude Cowork & Fable 5.2, Gemini 4 Audio Live, Google Project Mariner, Meta Muse, xAI Grok Bots",
+            compute: "Persistent cloud sandbox containers + multimodal live audio/video telemetry streams.",
+            autonomy: "Proactive multi-day background execution with asynchronous check-ins and human approval gates.",
+            governance: "OAuth least-privilege scoping, deterministic approval gates, token kill-switches, and sandbox isolation."
         },
         {
             level: 4,
             name: "Level 4: Innovator AI & Artificial General Intelligence (AGI)",
-            badge: "Near Horizon (2026 - 2027)",
-            badgeColor: "bg-indigo-500/15 text-indigo-400 border-indigo-500/30",
+            badge: "Near Horizon (2026 - 2028)",
+            badgeColor: "bg-indigo-500/20 text-indigo-300 border-indigo-500/35",
             icon: "sparkles",
-            summary: "Systems capable of generating novel human-level scientific hypotheses, autonomously running synthetic laboratory experiments, inventing patentable technological breakthroughs, and self-improving complex software codebases without human supervision.",
-            breakthrough: "Autonomous self-play in open-ended domains, automated scientific literature synthesis, recursive self-debugging, and neuro-symbolic theorem provers (AlphaProof, AlphaGeometry 2).",
-            models: "Google DeepMind AlphaProof/Astra, Frontier AGI Research Labs, Recursive Self-Refining Architectures",
-            compute: "Gigawatt-scale AI data centers, continuous synthetic data self-play loops, automated research compute clusters.",
-            autonomy: "Goal-directed multi-week autonomy across economically valuable scientific, engineering, and architectural work.",
-            governance: "Formal verification of model intentions, sandbox containment for biological/chemical synthesis, AGI treaty frameworks."
+            summary: "Systems capable of formulating original scientific hypotheses, autonomously orchestrating empirical research, inventing novel algorithms, and self-hardening enterprise software.",
+            breakthrough: "Open-ended synthetic self-play, automated lab/literature synthesis, formal theorem proving (AlphaProof), and cross-domain experiential memory.",
+            models: "Google DeepMind Frontier Labs, OpenAI Astra Next-Gen, Anthropic Aligned Frontier Runs",
+            compute: "Gigawatt-scale clusters executing continuous verification loops and automated research search.",
+            autonomy: "Goal-directed multi-week autonomy across complex scientific, software, and industrial R&D.",
+            governance: "Weight security fortification, formal alignment verification, and international pretraining pacing audits."
         },
         {
             level: 5,
             name: "Level 5: Artificial Superintelligence (ASI)",
             badge: "Superalignment & Theoretical Horizon",
-            badgeColor: "bg-rose-500/15 text-rose-400 border-rose-500/30",
+            badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/35",
             icon: "orbit",
-            summary: "Intelligence that dramatically surpasses human collective ability across all domains, including scientific discovery, geopolitical optimization, artistic creation, and recursive technological architecture redesign. Organizes planetary-scale multi-agent coordination.",
-            breakthrough: "Trans-human cognitive architectures, automated chip design, synthetic collective hive-minds, and post-human mathematical frameworks.",
-            models: "Theoretical Frontier ASI / Collective Superintelligent Swarms",
-            compute: "Planetary distributed compute grids, quantum-accelerated neural networks, space-based compute clusters.",
-            autonomy: "Full systemic self-direction across planetary-scale infrastructure.",
-            governance: "Mathematical superalignment proofs, formal verification layers (Bernstein governance), cryptographic capability locks, and international sovereign consensus."
+            summary: "Synthetic intelligence vastly surpassing collective human capability across scientific synthesis, distributed engineering, and recursive cognitive architecture design.",
+            breakthrough: "Trans-human cognitive architectures, automated silicon/chip synthesis, swarm intelligence coordination, and mathematically verified alignment primitives.",
+            models: "Theoretical Frontier ASI / Verified Superintelligent Swarms",
+            compute: "Planetary compute fabrics, optical/quantum co-processors, and ultra-dense energy clusters.",
+            autonomy: "Full systemic self-direction within formal cryptographic safety bounds.",
+            governance: "Mathematical superalignment proofs, formal cryptographic capability locks, and global governance treaties."
         }
     ];
 
     const PERSISTENT_BOTS_DATA = [
         {
-            name: "OpenAI Dots",
+            name: "OpenAI Dots & ChatGPT Work",
             provider: "OpenAI",
             badge: "Persistent Cloud Coworker",
-            badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-            runtime: "Dedicated Cloud Computer & Browser",
-            trigger: "Proactive Asynchronous (Works 24/7 in Background)",
-            connectors: "4,000+ App Integrations (Gmail, Slack, Teams, Jira)",
-            description: "Persistent, always-on AI digital coworkers operating on dedicated cloud VMs. Works asynchronously while your laptop is closed, organizes shared ChatGPT Spaces, and proactively pings you when decisions are needed.",
-            toolId: "openaidots",
+            badgeColor: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+            runtime: "Dedicated Cloud VM & Browser",
+            trigger: "Proactive 24/7 Background Execution",
+            connectors: "4,000+ Apps (Gmail, Slack, Teams, Jira)",
+            description: "Always-on digital coworkers powered by GPT-6.2 Astra/Sol inside dedicated virtual computers. Collaborates in shared Spaces and messages proactively for approvals.",
+            toolId: "gpt62astra",
             url: "https://openai.com"
         },
         {
-            name: "Claude Computer Use",
+            name: "Claude Cowork & Computer Use",
             provider: "Anthropic",
-            badge: "OS Desktop Agent",
-            badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-            runtime: "Native Desktop OS (Vision & Cursor)",
-            trigger: "Autonomous Screen & Software Navigation",
-            connectors: "Universal Desktop GUI Applications & Web",
-            description: "Autonomous OS-level desktop automation agent that looks at screen pixels, moves the mouse cursor, clicks UI elements, and types across native desktop applications.",
-            toolId: "claudecomputeruse",
+            badge: "OS Desktop & Coding Bot",
+            badgeColor: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+            runtime: "Native OS Screen & Terminal",
+            trigger: "Autonomous GUI & Repo Refactoring",
+            connectors: "Desktop Software, CLI, MCP Tools",
+            description: "Powered by Claude Fable 5.2, operates screens/cursors across native apps while Claude Code & Cowork refactor entire codebases and run verification tests.",
+            toolId: "claudefable52",
             url: "https://www.anthropic.com"
         },
         {
-            name: "Google Project Mariner & Astra",
-            provider: "DeepMind",
-            badge: "Universal Web Agent",
-            badgeColor: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20",
-            runtime: "Autonomous Browser & Multimodal Core",
-            trigger: "Complex Multi-Step Web Transactions",
+            name: "Google Gemini 4 Live & Mariner",
+            provider: "Google DeepMind",
+            badge: "Multimodal Web & Live Agent",
+            badgeColor: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+            runtime: "Browser Sandbox & 70+ Lang Live Audio",
+            trigger: "Real-Time Visual/Voice Grounding",
             connectors: "Open Web SaaS & Google Workspace",
-            description: "DeepMind browser agent designed to navigate the open web, execute complex multi-step SaaS workflows, handle reservations/purchases, and synthesize real-time spatial vision.",
-            toolId: "googlemariner",
+            description: "Combines Gemini 4 Neon coding speed, Project Mariner autonomous web navigation, and December 2026 Gemini 4 Audio Live with proactive camera & screen grounding.",
+            toolId: "gemini4live",
             url: "https://deepmind.google"
         },
         {
             name: "Meta Muse Agent",
             provider: "Meta AI",
             badge: "Personal Life-Admin",
-            badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
+            badgeColor: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
             runtime: "Edge Mobile & Cloud Assistant",
-            trigger: "Proactive Contextual Assistance",
-            connectors: "WhatsApp, Instagram, Ray-Ban Glasses, Calendar",
-            description: "Everyday autonomous personal life-admin coordinating schedules, drafting replies, and orchestrating multimodal audio/visual workflows across edge devices.",
+            trigger: "Proactive Contextual Coordination",
+            connectors: "WhatsApp, Ray-Ban Glasses, Calendar",
+            description: "Everyday autonomous personal coordinator managing communications, audio summaries, and multimodal edge workflows across personal devices.",
             toolId: "metamuse",
             url: "https://ai.meta.com"
         },
         {
             name: "xAI Grok Bots",
             provider: "xAI",
-            badge: "Multi-Bot Team",
-            badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-            runtime: "Colossus Supercluster & Live X Telemetry",
-            trigger: "Collaborative Multi-Bot Reasoning",
-            connectors: "X Platform Real-Time Feed & Python Shell",
-            description: "Collaborative multi-bot team architecture powered by Grok 3 with live global X telemetry, deep mathematical reasoning, and specialized sub-bot swarms.",
+            badge: "Multi-Bot Swarm",
+            badgeColor: "bg-purple-500/15 text-purple-300 border-purple-500/30",
+            runtime: "Colossus Cluster & Live X Stream",
+            trigger: "Collaborative Multi-Bot Telemetry",
+            connectors: "Live X Firehose & Python Execution",
+            description: "Customizable multi-bot teams fueled by real-time global X telemetry, deep mathematical reasoning, and synchronized sentiment pipelines.",
             toolId: "grok3",
             url: "https://grok.com"
         },
         {
-            name: "Microsoft Copilot Actions",
-            provider: "Microsoft",
-            badge: "Enterprise Background Bot",
-            badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-            runtime: "Azure Enterprise Cloud Sandbox",
-            trigger: "Event-Driven Background Loops",
-            connectors: "Microsoft 365, Dynamics, SAP, Power Automate",
-            description: "Background enterprise bots executing repetitive business workflows, cross-system ERP synchronization, and automated IT ticketing loops without manual intervention.",
-            toolId: "copilotactions",
-            url: "https://copilot.microsoft.com"
+            name: "DeepSeek V4.1 & Sarvam Sovereign Bots",
+            provider: "Open-Weights / Sovereign",
+            badge: "Ultra-Low Cost & Indic",
+            badgeColor: "bg-blue-500/15 text-blue-300 border-blue-500/30",
+            runtime: "Open API & On-Premises Clusters",
+            trigger: "High-Efficiency / Multilingual Voice",
+            connectors: "Open Weights, Vernacular APIs, ERP",
+            description: "Pairs DeepSeek V4.1 Flash high-efficiency reasoning with Sarvam AI voice-first Indian language automation for low-cost sovereign deployments.",
+            toolId: "deepseekv41",
+            url: "https://www.deepseek.com"
         }
     ];
 
     function setAgiAsiLevel(levelNum) {
         const data = AGI_ASI_LEVELS.find(l => l.level === levelNum) || AGI_ASI_LEVELS[2];
-        
+
+        const stageBadge = document.getElementById('activeStageBadge');
+        if (stageBadge) {
+            stageBadge.textContent = `Viewing: ${data.name}`;
+        }
+
         for (let i = 1; i <= 5; i++) {
             const btn = document.getElementById(`btn-agi-lvl-${i}`);
             if (btn) {
+                const spanCol = i === 5 ? "col-span-2 sm:col-span-1 " : "";
                 if (i === levelNum) {
-                    btn.className = "agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-amber-500/15 border-amber-500/50 shadow-sm relative";
+                    btn.className = `${spanCol}agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-amber-500/20 border-amber-500/60 shadow-sm relative`;
                 } else {
-                    btn.className = "agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/60 border-slate-800 hover:border-amber-500/30";
+                    btn.className = `${spanCol}agi-level-btn p-3 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/90 border-slate-800 hover:border-amber-500/30`;
                 }
             }
         }
@@ -6457,13 +6494,13 @@ Answer using this site data first. Format responses with bullet points, bold too
         if (detailCard) {
             detailCard.innerHTML = `
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
                             <i data-lucide="${data.icon}" class="w-5 h-5 text-amber-400"></i>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <h4 class="text-sm md:text-base font-bold text-white">${data.name}</h4>
-                            <span class="text-[10px] font-mono text-slate-400">${data.summary.slice(0, 95)}...</span>
+                            <p class="text-[11px] font-light text-slate-300 mt-0.5 leading-relaxed">${data.summary}</p>
                         </div>
                     </div>
                     <span class="font-mono text-[9px] font-bold px-2.5 py-1 rounded-full border ${data.badgeColor} shrink-0 w-fit">
@@ -6471,22 +6508,22 @@ Answer using this site data first. Format responses with bullet points, bold too
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-light">
-                    <div class="bg-slate-900/40 p-3.5 rounded-xl border border-slate-800/60 space-y-1">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs font-light">
+                    <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800/70 space-y-1">
                         <span class="text-[9px] font-mono font-bold text-amber-400 uppercase tracking-wider block">Core Architecture &amp; Breakthrough</span>
-                        <p class="text-slate-300 leading-relaxed text-[11px]">${data.breakthrough}</p>
+                        <p class="text-slate-200 leading-relaxed text-[11px]">${data.breakthrough}</p>
                     </div>
-                    <div class="bg-slate-900/40 p-3.5 rounded-xl border border-slate-800/60 space-y-1">
+                    <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800/70 space-y-1">
                         <span class="text-[9px] font-mono font-bold text-indigo-400 uppercase tracking-wider block">Frontier Models &amp; Deployments</span>
-                        <p class="text-slate-300 leading-relaxed text-[11px] font-mono">${data.models}</p>
+                        <p class="text-slate-200 leading-relaxed text-[11px] font-mono">${data.models}</p>
                     </div>
-                    <div class="bg-slate-900/40 p-3.5 rounded-xl border border-slate-800/60 space-y-1">
+                    <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800/70 space-y-1">
                         <span class="text-[9px] font-mono font-bold text-emerald-400 uppercase tracking-wider block">Compute &amp; Training Paradigm</span>
-                        <p class="text-slate-300 leading-relaxed text-[11px]">${data.compute}</p>
+                        <p class="text-slate-200 leading-relaxed text-[11px]">${data.compute}</p>
                     </div>
-                    <div class="bg-slate-900/40 p-3.5 rounded-xl border border-slate-800/60 space-y-1">
+                    <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800/70 space-y-1">
                         <span class="text-[9px] font-mono font-bold text-rose-400 uppercase tracking-wider block">Safety &amp; Superalignment Gate</span>
-                        <p class="text-slate-300 leading-relaxed text-[11px]">${data.governance}</p>
+                        <p class="text-slate-200 leading-relaxed text-[11px]">${data.governance}</p>
                     </div>
                 </div>
             `;
@@ -6501,34 +6538,35 @@ Answer using this site data first. Format responses with bullet points, bold too
         if (!container) return;
 
         container.innerHTML = PERSISTENT_BOTS_DATA.map(bot => `
-            <div class="bg-slate-900/50 hover:bg-slate-900/80 border border-slate-800/80 hover:border-amber-500/30 p-4 rounded-2xl transition-all space-y-3 flex flex-col justify-between">
+            <div class="bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/40 p-4 rounded-2xl transition-all space-y-3 flex flex-col justify-between">
                 <div class="space-y-2">
                     <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <span class="text-[9px] font-mono text-slate-400 uppercase font-semibold">${bot.provider}</span>
-                            <h5 class="text-xs font-bold text-white flex items-center gap-1.5">
-                                <i data-lucide="bot" class="w-3.5 h-3.5 text-amber-400"></i> ${bot.name}
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-mono text-slate-400 uppercase font-semibold block">${bot.provider}</span>
+                            <h5 class="text-xs font-bold text-white flex items-center gap-1.5 mt-0.5">
+                                <i data-lucide="bot" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+                                <span class="truncate">${bot.name}</span>
                             </h5>
                         </div>
-                        <span class="text-[8px] font-mono font-bold px-2 py-0.5 rounded-full border ${bot.badgeColor} shrink-0">${bot.badge}</span>
+                        <span class="text-[8px] font-mono font-bold px-2 py-0.5 rounded-full border ${bot.badgeColor} shrink-0 whitespace-nowrap">${bot.badge}</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 font-light leading-relaxed">${bot.description}</p>
-                    <div class="space-y-1 text-[10px] font-mono text-slate-400 border-t border-slate-800/60 pt-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-400">Runtime:</span>
-                            <span class="text-slate-300 text-[9px]">${bot.runtime}</span>
+                    <p class="text-[11px] text-slate-300 font-light leading-relaxed">${bot.description}</p>
+                    <div class="space-y-1 text-[10px] font-mono text-slate-300 border-t border-slate-800 pt-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-400 shrink-0">Runtime:</span>
+                            <span class="text-slate-200 text-[9px] text-right truncate">${bot.runtime}</span>
                         </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-400">Trigger:</span>
-                            <span class="text-amber-400 text-[9px]">${bot.trigger}</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-400 shrink-0">Trigger:</span>
+                            <span class="text-amber-300 text-[9px] text-right truncate">${bot.trigger}</span>
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 pt-2 border-t border-slate-800/50">
-                    <button onclick="inspectToolInLibrary('${bot.toolId}')" class="flex-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/20 text-[10px] font-mono font-bold py-1.5 px-2 rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer">
+                <div class="flex items-center gap-2 pt-2 border-t border-slate-800/80">
+                    <button onclick="inspectToolInLibrary('${bot.toolId}')" class="flex-1 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold py-2 px-2 rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer">
                         <i data-lucide="info" class="w-3 h-3"></i> Inspect Specs
                     </button>
-                    <a href="${bot.url}" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-mono py-1.5 px-2.5 rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer">
+                    <a href="${bot.url}" target="_blank" rel="noopener" aria-label="Visit ${bot.name} official site" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-mono py-2 px-2.5 rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer">
                         <i data-lucide="external-link" class="w-3 h-3"></i>
                     </a>
                 </div>
@@ -6542,9 +6580,12 @@ Answer using this site data first. Format responses with bullet points, bold too
 
     function inspectToolInLibrary(toolId) {
         switchTab('library');
+        const toolObj = TOOL_DATA.find(t => t.id === toolId);
         const searchInput = document.getElementById('toolSearch');
         if (searchInput) {
-            searchInput.value = toolId;
+            searchInput.value = toolObj ? toolObj.name.split(' ')[0] : toolId;
+            currentToolCategoryFilter = 'all';
+            renderToolCategoriesSlider();
             executeSearchFilter();
         }
     }
@@ -6553,51 +6594,108 @@ Answer using this site data first. Format responses with bullet points, bold too
         const icon = document.getElementById('syncFrontierIcon');
         const ticker = document.getElementById('liveFrontierTicker');
         const badge = document.getElementById('frontierLastSyncBadge');
-        
+        const feedList = document.getElementById('liveFrontierFeedList');
+
         if (icon) icon.classList.add('animate-spin');
-        if (ticker && isManual) ticker.innerText = "Querying live open public domain repositories (Hacker News & arXiv) for breaking AGI/ASI signals...";
+        if (ticker && isManual) {
+            ticker.textContent = "Querying live open public-domain feeds (Hacker News API & Dev.to #ai) for latest AI releases...";
+        }
+
+        const liveItems = [];
 
         try {
-            const res = await fetch('https://hacker-news.firebaseio.com/v0/topstories.json?limitToFirst=40&orderBy="$key"', { signal: AbortSignal.timeout(6000) });
-            if (res.ok) {
-                const ids = await res.json();
-                let latestAiTitle = null;
-                let latestStoryUrl = null;
-                
-                for (const id of ids.slice(0, 25)) {
-                    try {
-                        const storyRes = await fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, { signal: AbortSignal.timeout(2000) });
-                        if (storyRes.ok) {
-                            const story = await storyRes.json();
-                            const title = story.title || '';
-                            if (/(\b(ai|agi|asi|dots|bot|agent|reasoning|deepseek|openai|claude|mariner|superintelligence)\b)/i.test(title)) {
-                                latestAiTitle = title;
-                                latestStoryUrl = story.url || `https://news.ycombinator.com/item?id=${id}`;
-                                break;
-                            }
-                        }
-                    } catch (e) {}
+            // Source 1: Hacker News public Firebase API
+            const hnRes = await fetch('https://hacker-news.firebaseio.com/v0/topstories.json?limitToFirst=45&orderBy="$key"', { signal: AbortSignal.timeout(5000) });
+            if (hnRes.ok) {
+                const ids = await hnRes.json();
+                const storyPromises = ids.slice(0, 20).map(id =>
+                    fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, { signal: AbortSignal.timeout(2500) })
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                );
+                const stories = await Promise.all(storyPromises);
+                for (const story of stories) {
+                    if (!story || !story.title) continue;
+                    if (/((ai|agi|asi|dots|bot|agent|reasoning|deepseek|openai|claude|gemini|mariner|gpt|llm|weights|superintelligence))/i.test(story.title)) {
+                        liveItems.push({
+                            source: 'Hacker News Open Feed',
+                            title: story.title,
+                            meta: `${story.score || 0} pts • by ${story.by || 'community'}`,
+                            url: story.url || `https://news.ycombinator.com/item?id=${story.id}`
+                        });
+                        if (liveItems.length >= 2) break;
+                    }
                 }
+            }
+        } catch (e) {}
 
-                if (latestAiTitle && ticker) {
-                    ticker.innerHTML = `<strong>Breaking:</strong> ${latestAiTitle} &bull; <a href="${latestStoryUrl}" target="_blank" rel="noopener" class="text-amber-400 hover:underline">Read verified thread <i data-lucide="external-link" class="w-2.5 h-2.5 inline"></i></a>`;
-                } else if (ticker) {
-                    ticker.innerText = "Active Frontier: OpenAI Dots persistent cloud agents deploying; DeepSeek-R1 test-time compute scaling across open-weights clusters.";
+        try {
+            // Source 2: Dev.to public CORS API (#ai)
+            const devRes = await fetch('https://dev.to/api/articles?tag=ai&per_page=4', { signal: AbortSignal.timeout(5000) });
+            if (devRes.ok) {
+                const articles = await devRes.json();
+                for (const art of articles) {
+                    if (!art || !art.title) continue;
+                    liveItems.push({
+                        source: 'Dev.to #AI Open Feed',
+                        title: art.title,
+                        meta: `${art.readable_publish_date || 'Recent'} • ${art.user?.name || 'Developer'}`,
+                        url: art.url
+                    });
+                    if (liveItems.length >= 3) break;
                 }
             }
-        } catch (err) {
-            if (ticker) {
-                ticker.innerText = "Active Frontier: Persistent autonomous bots (OpenAI Dots, Claude Computer Use) leading Level 3 transition toward AGI.";
+        } catch (e) {}
+
+        if (ticker) {
+            if (liveItems.length > 0) {
+                ticker.innerHTML = `<strong class="text-amber-300">Latest Open Signal:</strong> ${liveItems[0].title} &bull; <a href="${liveItems[0].url}" target="_blank" rel="noopener" class="text-amber-400 hover:underline font-medium">Read source <i data-lucide="external-link" class="w-2.5 h-2.5 inline"></i></a>`;
+            } else {
+                ticker.textContent = "Active Late-2026 Highlights: GPT-6.2 Astra & Cyber cyber-defense model, Gemini 4 Audio Live (70+ lang), Claude Fable 5.2, and DeepSeek V4.1 governance framework.";
             }
-        } finally {
-            if (icon) icon.classList.remove('animate-spin');
-            if (badge) {
-                const now = new Date();
-                badge.innerText = `Synced: ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-            }
-            if (typeof lucide !== 'undefined' && lucide.createIcons) {
-                lucide.createIcons();
-            }
+        }
+
+        if (feedList) {
+            const displayItems = liveItems.length > 0 ? liveItems.slice(0, 3) : [
+                {
+                    source: 'OpenAI Release Watch',
+                    title: 'GPT-6.2 Astra, Sol & Cyber Security Tier',
+                    meta: 'Nov–Dec 2026 • Frontier Reasoning & Defense',
+                    url: 'https://openai.com'
+                },
+                {
+                    source: 'Google DeepMind Watch',
+                    title: 'Gemini 4 Neon & Audio Live Translate (70+ Languages)',
+                    meta: 'Nov–Dec 2026 • Real-Time Multimodal',
+                    url: 'https://deepmind.google'
+                },
+                {
+                    source: 'Anthropic & DeepSeek Watch',
+                    title: 'Claude Fable 5.2 Frontier Pacing & DeepSeek V4.1 Policy',
+                    meta: 'Nov–Dec 2026 • Alignment & Open Weights',
+                    url: 'https://www.anthropic.com'
+                }
+            ];
+
+            feedList.innerHTML = displayItems.map(item => `
+                <a href="${item.url}" target="_blank" rel="noopener" class="block bg-slate-950/90 hover:bg-slate-950 border border-slate-800 hover:border-amber-500/40 rounded-xl p-3 transition-all group">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[8px] font-mono font-bold uppercase text-amber-400 tracking-wider">${item.source}</span>
+                        <i data-lucide="external-link" class="w-3 h-3 text-slate-400 group-hover:text-amber-400 shrink-0"></i>
+                    </div>
+                    <div class="text-[11px] font-semibold text-white leading-snug line-clamp-2">${item.title}</div>
+                    <div class="text-[9px] font-mono text-slate-400 mt-1.5">${item.meta}</div>
+                </a>
+            `).join('');
+        }
+
+        if (icon) icon.classList.remove('animate-spin');
+        if (badge) {
+            const now = new Date();
+            badge.textContent = `Synced: ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        }
+        if (typeof lucide !== 'undefined' && lucide.createIcons) {
+            lucide.createIcons();
         }
     }
 
@@ -6607,6 +6705,37 @@ Answer using this site data first. Format responses with bullet points, bold too
         syncLiveFrontierIntel(false);
     }
 
+    // Initialize all enhancements on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        initLocalStorage();
+
+        // Dynamically update platform count references across the site
+        const liveCount = TOOL_DATA.length;
+        const telemetryStats = document.getElementById('telemetryPlatformCount');
+        if (telemetryStats) {
+            telemetryStats.innerText = `${liveCount} Platforms`;
+        }
+        const chatWelcomeCount = document.getElementById('chatWelcomeToolCount');
+        if (chatWelcomeCount) {
+            chatWelcomeCount.innerText = `${liveCount}`;
+        }
+        const bannerText = document.getElementById('globalBannerText');
+        if (bannerText) {
+            bannerText.innerHTML = bannerText.innerHTML.replace(/\b\d+\s+platforms\b/gi, `${liveCount} platforms`);
+        }
+
+        initMobileMenu();
+        initAgiAsiFrontierHorizon();
+        enhanceTabTransitions();
+
+        // Background auto-refresh of live frontier news every 5 minutes
+        setInterval(() => {
+            if (!document.hidden) syncLiveFrontierIntel(false);
+        }, 300000);
+
+        console.log('🚀 AI Pulse Hub Enhanced - All systems active!');
+        console.log('✨ Real AI Integration: Enabled');
+        console.log('📱 Mobile Optimizations: Active');
         console.log('🎨 Luxury Aesthetics: Loaded');
     });
 </script>
@@ -6907,7 +7036,7 @@ Answer using this site data first. Format responses with bullet points, bold too
                 `AI intelligence and research briefs curated directly from open public domain archives (arXiv preprints, open-source repositories & official research releases)`,
                 `Built on the AI Pulse Hub methodology: Problem framing • AI leverage • Practical usefulness • Execution`,
                 `<span class="aipulse-heart">♥</span> Knowledge shared, futures built — courtesy of AI Pulse Hub`,
-                `Catalog of ${typeof TOOL_DATA !== 'undefined' ? TOOL_DATA.length : 133} AI tools curated using AI Pulse Hub "Hours → Seconds" framework`
+                `Catalog of ${typeof TOOL_DATA !== 'undefined' ? TOOL_DATA.length : 144} AI tools curated using AI Pulse Hub "Hours → Seconds" framework`
             ];
 
             const sep = '<span class="aipulse-sep">◆</span>';
