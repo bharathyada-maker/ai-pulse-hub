@@ -28,15 +28,15 @@ Latest sync items:
   - Public Paper: http://arxiv.org/abs/2612.06318v1
   - Indexed: 2026-12-03 (Public Domain Open Preprint)
 
-### My OpenAI Dot made a discovery without me asking [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 472 points).
-  - Contributor: maplet
-  - Resource Link: https://echo.ls/dots-cwc/
-  - Discussion Thread: https://news.ycombinator.com/item?id=50768834
+### Joint statement from Anthropic and OpenAI on recent advances in cryptography [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 1050 points).
+  - Contributor: aghuang
+  - Resource Link: https://www.anthropic.com/news/joint-statement-cryptography
+  - Discussion Thread: https://news.ycombinator.com/item?id=50775641
 
-### OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf] [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 162 points).
-  - Contributor: xhevahir
-  - Resource Link: https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf
-  - Discussion Thread: https://news.ycombinator.com/item?id=50769342
+### The bitter lesson for agent memory [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 247 points).
+  - Contributor: tosh
+  - Resource Link: https://hatchery.build/blog/the-bitter-lesson-for-agent-memory
+  - Discussion Thread: https://news.ycombinator.com/item?id=50779419
 
