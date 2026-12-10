@@ -4,39 +4,39 @@ Resources synced dynamically from authentic open public domain archives (arXiv O
 
 Latest sync items:
 
-### AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent [arXiv Research]
-* We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness.
-  - Authors: Jiaqi Li, Yutong Bian et al.
-  - Public Paper: http://arxiv.org/abs/2612.13684v1
-  - Indexed: 2026-12-08 (Public Domain Open Preprint)
+### Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers [arXiv Research]
+* Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation.
+  - Authors: Yunjae Won, Hyeonbin Hwang et al.
+  - Public Paper: http://arxiv.org/abs/2612.15491v1
+  - Indexed: 2026-12-09 (Public Domain Open Preprint)
 
-### Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation [arXiv Research]
-* Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified.
-  - Authors: Niladri Shekhar Dutt, Hyeonho Jeong et al.
-  - Public Paper: http://arxiv.org/abs/2612.13678v1
-  - Indexed: 2026-12-08 (Public Domain Open Preprint)
+### On the science of autonomous research and discovery I [arXiv Research]
+* We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks.
+  - Authors: Tianze Jiang, Dayal Singh Kalra et al.
+  - Public Paper: http://arxiv.org/abs/2612.15488v1
+  - Indexed: 2026-12-09 (Public Domain Open Preprint)
 
-### OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents [arXiv Research]
-* As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents.
-  - Authors: Yaoyin Zhang, Chongjun Tu et al.
-  - Public Paper: http://arxiv.org/abs/2612.13675v1
-  - Indexed: 2026-12-08 (Public Domain Open Preprint)
+### AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim [arXiv Research]
+* Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video.
+  - Authors: Congrong Xu, Siyuan Bian et al.
+  - Public Paper: http://arxiv.org/abs/2612.15487v1
+  - Indexed: 2026-12-09 (Public Domain Open Preprint)
 
-### Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue [arXiv Research]
-* AI systems increasingly act as social actors in people's decisions: they persuade, negotiate, and take actions on a person's behalf.
-  - Authors: Laurentiu-Georgian Vasilescu, Ritvik Gupta et al.
-  - Public Paper: http://arxiv.org/abs/2612.13673v1
-  - Indexed: 2026-12-08 (Public Domain Open Preprint)
+### CLEER-Text: An Empirical Framework for Estimating Closed-Model Inference Energy from Pruned Proxies [arXiv Research]
+* As the usage of artificial intelligence (AI) models grows, it becomes crucial to quantify and track their ensuing environmental impacts.
+  - Authors: Nidhal Jegham, Chan Young Koh et al.
+  - Public Paper: http://arxiv.org/abs/2612.15475v1
+  - Indexed: 2026-12-09 (Public Domain Open Preprint)
 
-### On Donald Knuth’s lecture “Claude and The Art of Computer Programming” [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 895 points).
-  - Contributor: encyclopedism
-  - Resource Link: https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end
-  - Discussion Thread: https://news.ycombinator.com/item?id=50809071
+### Qwen-SVG [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 123 points).
+  - Contributor: theanonymousone
+  - Resource Link: https://github.com/QwenLM/Qwen-SVG
+  - Discussion Thread: https://news.ycombinator.com/item?id=50837516
 
-### Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 357 points).
-  - Contributor: tptacek
-  - Resource Link: https://web.eecs.umich.edu/~paulgrub/essay.html
-  - Discussion Thread: https://news.ycombinator.com/item?id=50813672
+### Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 94 points).
+  - Contributor: romania1
+  - Resource Link: https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/
+  - Discussion Thread: https://news.ycombinator.com/item?id=50835309
 
