@@ -4,39 +4,39 @@ Resources synced dynamically from authentic open public domain archives (arXiv O
 
 Latest sync items:
 
-### Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers [arXiv Research]
-* Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation.
-  - Authors: Yunjae Won, Hyeonbin Hwang et al.
-  - Public Paper: http://arxiv.org/abs/2612.15491v1
-  - Indexed: 2026-12-09 (Public Domain Open Preprint)
+### MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search [arXiv Research]
+* Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering.
+  - Authors: Kartik Narayan, Tian Cao et al.
+  - Public Paper: http://arxiv.org/abs/2612.17347v1
+  - Indexed: 2026-12-10 (Public Domain Open Preprint)
 
-### On the science of autonomous research and discovery I [arXiv Research]
-* We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks.
-  - Authors: Tianze Jiang, Dayal Singh Kalra et al.
-  - Public Paper: http://arxiv.org/abs/2612.15488v1
-  - Indexed: 2026-12-09 (Public Domain Open Preprint)
+### SoPhy: Physically Plausible Video Generation via Self-Distillation [arXiv Research]
+* Video diffusion models can synthesize visually realistic scenes but often struggle to generate physically plausible motion and interactions.
+  - Authors: Md Haider Zama, David Romero et al.
+  - Public Paper: http://arxiv.org/abs/2612.17344v1
+  - Indexed: 2026-12-10 (Public Domain Open Preprint)
 
-### AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim [arXiv Research]
-* Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video.
-  - Authors: Congrong Xu, Siyuan Bian et al.
-  - Public Paper: http://arxiv.org/abs/2612.15487v1
-  - Indexed: 2026-12-09 (Public Domain Open Preprint)
+### Learning Electron Densities for Quantum-Informed Modeling of Biological Systems [arXiv Research]
+* All ground-state properties of a molecular system are encoded in its electron density.
+  - Authors: Alejandro J. Garza, Duccio Malinverni et al.
+  - Public Paper: http://arxiv.org/abs/2612.17340v1
+  - Indexed: 2026-12-10 (Public Domain Open Preprint)
 
-### CLEER-Text: An Empirical Framework for Estimating Closed-Model Inference Energy from Pruned Proxies [arXiv Research]
-* As the usage of artificial intelligence (AI) models grows, it becomes crucial to quantify and track their ensuing environmental impacts.
-  - Authors: Nidhal Jegham, Chan Young Koh et al.
-  - Public Paper: http://arxiv.org/abs/2612.15475v1
-  - Indexed: 2026-12-09 (Public Domain Open Preprint)
+### Agentic Video Motion Editing with Point Tracks [arXiv Research]
+* Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins.
+  - Authors: Cheng-De Fan, Mian-Heng Shan et al.
+  - Public Paper: http://arxiv.org/abs/2612.17336v1
+  - Indexed: 2026-12-10 (Public Domain Open Preprint)
 
-### Qwen-SVG [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 123 points).
-  - Contributor: theanonymousone
-  - Resource Link: https://github.com/QwenLM/Qwen-SVG
-  - Discussion Thread: https://news.ycombinator.com/item?id=50837516
+### Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 748 points).
+  - Contributor: theorchid
+  - Resource Link: https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants
+  - Discussion Thread: https://news.ycombinator.com/item?id=50852005
 
-### Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 94 points).
-  - Contributor: romania1
-  - Resource Link: https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/
-  - Discussion Thread: https://news.ycombinator.com/item?id=50835309
+### Is your son an open source AI hacker? [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 736 points).
+  - Contributor: lxe
+  - Resource Link: https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html
+  - Discussion Thread: https://news.ycombinator.com/item?id=50848787
 
