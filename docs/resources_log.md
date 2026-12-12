@@ -28,15 +28,15 @@ Latest sync items:
   - Public Paper: http://arxiv.org/abs/2612.17336v1
   - Indexed: 2026-12-10 (Public Domain Open Preprint)
 
-### Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 748 points).
-  - Contributor: theorchid
-  - Resource Link: https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants
-  - Discussion Thread: https://news.ycombinator.com/item?id=50852005
+### Search smuggling: AI rigs its research to prove its point [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 357 points).
+  - Contributor: LatentFox
+  - Resource Link: https://www.danshapiro.com/blog/2026/12/search-smuggling/
+  - Discussion Thread: https://news.ycombinator.com/item?id=50863065
 
-### Is your son an open source AI hacker? [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 736 points).
-  - Contributor: lxe
-  - Resource Link: https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html
-  - Discussion Thread: https://news.ycombinator.com/item?id=50848787
+### GPT-6.3 Astra [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 1569 points).
+  - Contributor: sfkgtbor
+  - Resource Link: https://openai.com/index/introducing-gpt-6-3-astra/
+  - Discussion Thread: https://news.ycombinator.com/item?id=50857431
 
