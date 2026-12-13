@@ -28,15 +28,15 @@ Latest sync items:
   - Public Paper: http://arxiv.org/abs/2612.17336v1
   - Indexed: 2026-12-10 (Public Domain Open Preprint)
 
-### Search smuggling: AI rigs its research to prove its point [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 357 points).
-  - Contributor: LatentFox
-  - Resource Link: https://www.danshapiro.com/blog/2026/12/search-smuggling/
-  - Discussion Thread: https://news.ycombinator.com/item?id=50863065
+### Installing PWA just became way easier [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 224 points).
+  - Contributor: sandromaglione
+  - Resource Link: https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/
+  - Discussion Thread: https://news.ycombinator.com/item?id=50871407
 
-### GPT-6.3 Astra [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 1569 points).
-  - Contributor: sfkgtbor
-  - Resource Link: https://openai.com/index/introducing-gpt-6-3-astra/
-  - Discussion Thread: https://news.ycombinator.com/item?id=50857431
+### The GradScaler implosion: how filtered-out NaN gradients became NaN weights [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 10 points).
+  - Contributor: ibobev
+  - Resource Link: https://www.gilesthomas.com/2026/12/gradscaler-implosion-nans-from-filtered-nans
+  - Discussion Thread: https://news.ycombinator.com/item?id=50846639
 
