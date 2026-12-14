@@ -4,39 +4,39 @@ Resources synced dynamically from authentic open public domain archives (arXiv O
 
 Latest sync items:
 
-### MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search [arXiv Research]
-* Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering.
-  - Authors: Kartik Narayan, Tian Cao et al.
-  - Public Paper: http://arxiv.org/abs/2612.17347v1
-  - Indexed: 2026-12-10 (Public Domain Open Preprint)
+### SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images [arXiv Research]
+* Vision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs.
+  - Authors: Qinpei Luo, Ruichun Ma et al.
+  - Public Paper: http://arxiv.org/abs/2612.19037v1
+  - Indexed: 2026-12-11 (Public Domain Open Preprint)
 
-### SoPhy: Physically Plausible Video Generation via Self-Distillation [arXiv Research]
-* Video diffusion models can synthesize visually realistic scenes but often struggle to generate physically plausible motion and interactions.
-  - Authors: Md Haider Zama, David Romero et al.
-  - Public Paper: http://arxiv.org/abs/2612.17344v1
-  - Indexed: 2026-12-10 (Public Domain Open Preprint)
+### PLAMI: Efficient Robot Agents for Long-Horizon Manipulation [arXiv Research]
+* Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery.
+  - Authors: Sara Pieri, Paul Pacaud et al.
+  - Public Paper: http://arxiv.org/abs/2612.19034v1
+  - Indexed: 2026-12-11 (Public Domain Open Preprint)
 
-### Learning Electron Densities for Quantum-Informed Modeling of Biological Systems [arXiv Research]
-* All ground-state properties of a molecular system are encoded in its electron density.
-  - Authors: Alejandro J. Garza, Duccio Malinverni et al.
-  - Public Paper: http://arxiv.org/abs/2612.17340v1
-  - Indexed: 2026-12-10 (Public Domain Open Preprint)
+### Beyond Compliance: Norm Internalisation in Multi-Agent Systems [arXiv Research]
+* Social norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them.
+  - Authors: Yining Yuan, Weiru Liu et al.
+  - Public Paper: http://arxiv.org/abs/2612.19031v1
+  - Indexed: 2026-12-11 (Public Domain Open Preprint)
 
-### Agentic Video Motion Editing with Point Tracks [arXiv Research]
-* Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins.
-  - Authors: Cheng-De Fan, Mian-Heng Shan et al.
-  - Public Paper: http://arxiv.org/abs/2612.17336v1
-  - Indexed: 2026-12-10 (Public Domain Open Preprint)
+### EigenMark : Robust and Undetectable Image Watermarking [arXiv Research]
+* We study robust and computationally undetectable image watermarking for diffusion models.
+  - Authors: Syamantak Kumar, Brian Jiang et al.
+  - Public Paper: http://arxiv.org/abs/2612.19030v1
+  - Indexed: 2026-12-11 (Public Domain Open Preprint)
 
-### Installing PWA just became way easier [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 224 points).
-  - Contributor: sandromaglione
-  - Resource Link: https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/
-  - Discussion Thread: https://news.ycombinator.com/item?id=50871407
+### DeepSeek-v4.1-Flash-1214 [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 328 points).
+  - Contributor: dares2573
+  - Resource Link: https://api-docs.deepseek.com/zh-cn/updates/
+  - Discussion Thread: https://news.ycombinator.com/item?id=50889013
 
-### The GradScaler implosion: how filtered-out NaN gradients became NaN weights [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 10 points).
-  - Contributor: ibobev
-  - Resource Link: https://www.gilesthomas.com/2026/12/gradscaler-implosion-nans-from-filtered-nans
-  - Discussion Thread: https://news.ycombinator.com/item?id=50846639
+### Radio ga ga replaces screens with analog dials and e-ink display for AI audio [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 12 points).
+  - Contributor: surprisetalk
+  - Resource Link: https://www.designboom.com/technology/radio-ga-ga-smartphone-screens-analog-dials-e-ink-display-ai-audio/
+  - Discussion Thread: https://news.ycombinator.com/item?id=50888828
 
