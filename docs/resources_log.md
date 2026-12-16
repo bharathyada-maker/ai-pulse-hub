@@ -4,15 +4,15 @@ Resources synced dynamically from authentic open public domain archives (arXiv O
 
 Latest sync items:
 
-### The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 83 points).
-  - Contributor: jo3_l
-  - Resource Link: https://jo3-l.dev/posts/chonky-sdk/
-  - Discussion Thread: https://news.ycombinator.com/item?id=50906767
+### 10 years after "stop training radiologists", AI fails 81-93% of full CT reports [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 73 points).
+  - Contributor: mbekhit
+  - Resource Link: https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/
+  - Discussion Thread: https://news.ycombinator.com/item?id=50917761
 
-### Go Contributions in the LLM Era [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 146 points).
-  - Contributor: technics256
-  - Resource Link: https://go.dev/blog/llm-era
-  - Discussion Thread: https://news.ycombinator.com/item?id=50905666
+### Gemini Decision 2 [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 451 points).
+  - Contributor: ravenical
+  - Resource Link: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
+  - Discussion Thread: https://news.ycombinator.com/item?id=50911482
 
