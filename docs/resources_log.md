@@ -4,39 +4,39 @@ Resources synced dynamically from authentic open public domain archives (arXiv O
 
 Latest sync items:
 
-### Same Explanations, Opposite Effects: How Data Construction Shapes WebPRM Judgment [arXiv Research]
-* Web process reward models (WebPRMs) can use candidate actions and their rationales to decide what a web agent should do next.
-  - Authors: Dingyang Lin, Chenglong Wang et al.
-  - Public Paper: http://arxiv.org/abs/2612.31173v1
-  - Indexed: 2026-12-18 (Public Domain Open Preprint)
+### More Evidence to Build Than to Answer: The Sufficiency-Necessity Gap in Task Synthesis for Multimodal Search Agent Post-Training [arXiv Research]
+* Multimodal deep search agents are increasingly post-trained on complex synthetic tasks designed to demand iterative retrieval and multi-step reasoning across visual and textual web evidence.
+  - Authors: Zi-Ao Ma, Liyan Liu et al.
+  - Public Paper: http://arxiv.org/abs/2612.34262v1
+  - Indexed: 2026-12-21 (Public Domain Open Preprint)
 
-### Decision Certificates Without a Shared Snapshot: Budgeted Evidence Planning for Tool-Using Agents [arXiv Research]
-* Tool-using agents often face a decision after reading independent systems at different times.
-  - Authors: K. Bhargavi, Muralidhar Kurni
-  - Public Paper: http://arxiv.org/abs/2612.31172v1
-  - Indexed: 2026-12-18 (Public Domain Open Preprint)
+### Rehearsal: Scalable World Model-Based Reinforcement Learning for Embodied Intelligence [arXiv Research]
+* Developing general-purpose robots calls for scalable learning systems that can translate diverse experience and additional computation into continual improvements in capability.
+  - Authors: Haoxiang Ren, Yifei Sheng et al.
+  - Public Paper: http://arxiv.org/abs/2612.34257v1
+  - Indexed: 2026-12-21 (Public Domain Open Preprint)
 
-### Easy Scaling with Batched Transformers [arXiv Research]
-* Large language models are usually de-risked by training a ladder of smaller models and extrapolating a scaling law, which is computationally costly and not always reliable.
-  - Authors: Yuhang Zhou, Jianyu Wang et al.
-  - Public Paper: http://arxiv.org/abs/2612.31170v1
-  - Indexed: 2026-12-18 (Public Domain Open Preprint)
+### VS-Code Bench: Evaluating Coding Agents as General-Purpose Visual Problem Solvers [arXiv Research]
+* Visual generative models based on diffusion or flow matching produce high-fidelity images and videos by aligning prompts with visual content in learned latent spaces.
+  - Authors: Lai Wei, Yatai Li et al.
+  - Public Paper: http://arxiv.org/abs/2612.34255v1
+  - Indexed: 2026-12-21 (Public Domain Open Preprint)
 
-### Thaw: A Continuous-Time World for Cooperative AI Research [arXiv Research]
-* While a language model on a team is reasoning, its teammates keep acting and the world keeps changing.
-  - Authors: Jeffrey Kent, Robert Ronan et al.
-  - Public Paper: http://arxiv.org/abs/2612.31169v1
-  - Indexed: 2026-12-18 (Public Domain Open Preprint)
+### GPDNet: Bidirectional Joint-Muscle Alignment via Discrete Global Priors and Prior-Guided Residualization [arXiv Research]
+* Similar poses can accompany different muscle activations, and sparse surface electromyography (EMG) measurements leave whole-body motion underdetermined.
+  - Authors: Tengwei Li, Pengfei Ren et al.
+  - Public Paper: http://arxiv.org/abs/2612.34254v1
+  - Indexed: 2026-12-21 (Public Domain Open Preprint)
 
-### Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 371 points).
-  - Contributor: zanek
-  - Resource Link: https://danclark.org/blog/anthropic-verified-ai-guardrails
-  - Discussion Thread: https://news.ycombinator.com/item?id=50983657
+### DeepSeek prices may be causing Anthropic to influence government regulations [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 377 points).
+  - Contributor: 0xbadcafebee
+  - Resource Link: https://mutable.cc/blog/deepseek-is-crushing-anthropic/
+  - Discussion Thread: https://news.ycombinator.com/item?id=51000839
 
-### EY study: 58% employees say checking the output of AI agents takes more effort [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 125 points).
-  - Contributor: nreece
-  - Resource Link: https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned
-  - Discussion Thread: https://news.ycombinator.com/item?id=50984235
+### Claude won't finish an XSS audit on my own website without "Defense Access" [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 22 points).
+  - Contributor: hoodied
+  - Resource Link: https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27
+  - Discussion Thread: https://news.ycombinator.com/item?id=51002442
 
