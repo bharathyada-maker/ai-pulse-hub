@@ -21,7 +21,7 @@ As an AI Generalist, I recognized that the current AI tool landscape is extremel
 
 ## 3. Proposed Solution (AI Pulse Hub)
 To solve this problem, I built AI Pulse Hub, a single-page terminal workspace that automates these manual operations:
-* **Vetted Tool Library:** Categorizes 142 platforms into 21 functional categories, showcasing pricing tiers, usage notes, and prompt templates.
+* **Vetted Tool Library:** Categorizes 141 platforms into 21 functional categories, showcasing pricing tiers, usage notes, and prompt templates.
 * **Opportunity Radar:** An interactive gig and contract directory with tags for Upwork, DeskJobs, and RLHF roles, paired with a client-side Proposal Pitch Assistant.
 * **AI Avenue Atlas:** Pre-vetted automation setups including n8n backoffs and scraping guidelines.
 * **AI Lexicon & Awareness Tips:** Educational sections on vector embeddings, prompt injections, and my interactive **Spreadsheet Formula Lab** widget enabling in-app formula generation and logical parsing.

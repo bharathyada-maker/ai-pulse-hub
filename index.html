@@ -1364,7 +1364,7 @@
 
     <div class="bg-gradient-to-r from-slate-950 via-amber-950/80 to-slate-950 text-amber-300 text-xs py-2.5 px-3 sm:px-4 text-center border-b border-amber-900/40 flex flex-wrap justify-center items-center gap-2 sm:gap-3 relative z-30">
         <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0"></span>
-        <span id="globalBannerText" class="tracking-wide font-medium leading-relaxed"><strong>AI Pulse Hub Catalog:</strong> Tracking 142 AI tools &amp; model entries across 21 categories, plus 14 guided workflows and live open-source feeds.</span>
+        <span id="globalBannerText" class="tracking-wide font-medium leading-relaxed"><strong>AI Pulse Hub Catalog:</strong> Tracking 141 AI tools &amp; model entries across 21 categories, plus 14 guided workflows and live open-source feeds.</span>
     </div>
 
     <!-- Dedicated Sticky Mobile & Small-Tablet Top Bar (Prevents any overlap with banner or page content) -->
@@ -1777,7 +1777,7 @@
                                 <div class="space-y-2 mt-4 text-xs">
                                     <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800/40 flex justify-between items-center">
                                         <span class="text-slate-400">Indexed Tools &amp; Models</span>
-                                        <strong id="telemetryPlatformCount" class="text-white font-mono">142 Platforms</strong>
+                                        <strong id="telemetryPlatformCount" class="text-white font-mono">141 Platforms</strong>
                                     </div>
                                     <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800/40 flex justify-between items-center">
                                         <span class="text-slate-400">AI Avenue Atlas Guides</span>
@@ -1903,9 +1903,14 @@
             </section>
 
             <section id="tab-library" class="tab-section space-y-6 hidden">
-                <div>
-                    <h2 class="text-xl font-bold tracking-wide text-slate-900 dark:text-white">Ecosystem Tool Library</h2>
-                    <p class="text-xs text-slate-500 mt-1">Filter and query detailed operational characteristics matching all 21 requested industry categories.</p>
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <h2 class="text-xl font-bold tracking-wide text-slate-900 dark:text-white">Ecosystem Tool Library</h2>
+                        <p class="text-xs text-slate-500 mt-1">Filter and query operational capabilities across <span id="libraryHeaderToolCount" class="font-semibold">141</span> indexed tools in <span id="libraryHeaderCatCount" class="font-semibold">21</span> categories.</p>
+                    </div>
+                    <span class="bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25 font-mono text-[10px] font-bold px-3 py-1 rounded-full w-fit shrink-0">
+                        Showing <span id="libraryVisibleCount">141</span> of <span id="libraryTotalCount">141</span> tools
+                    </span>
                 </div>
                 <div class="cyber-card p-4 rounded-2xl space-y-3 shadow-sm">
                     <div class="flex flex-col md:flex-row gap-3">
@@ -2980,7 +2985,7 @@
             <div id="pulseChatHistoryLogs" class="flex-1 p-4 overflow-y-auto space-y-3.5 custom-scrollbar cyber-grid text-xs">
                 <div class="futuristic-bot-bubble p-3 rounded-xl text-slate-300 max-w-[88%] shadow-sm leading-relaxed relative">
                     <span class="absolute -top-2.5 -left-1 text-[8px] font-mono text-amber-500 bg-slate-950 px-1 border border-amber-500/20 rounded scale-90 select-none">PULSE_ASSISTANT</span>
-                    ⚡ Welcome! I search across <span id="chatWelcomeToolCount">142</span> indexed tools, <span id="chatWelcomeCatCount">21</span> categories, and <span id="chatWelcomeWfCount">14</span> workflows locally in your browser (or use your BYOK API key in Settings). What are you exploring today?
+                    ⚡ Welcome! I search across <span id="chatWelcomeToolCount">141</span> indexed tools, <span id="chatWelcomeCatCount">21</span> categories, and <span id="chatWelcomeWfCount">14</span> workflows locally in your browser (or use your BYOK API key in Settings). What are you exploring today?
                 </div>
                 <div class="flex flex-wrap gap-1.5 pt-1.5" id="chatbotSuggestionChips">
                     <button onclick="injectPresetChatbotQuery('Show me Whisper Flow details')" class="bg-stone-100 hover:bg-stone-200 dark:bg-slate-950/60 dark:hover:bg-slate-900 border border-stone-200/80 dark:border-slate-800 text-stone-700 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 text-[10px] font-bold px-2.5 py-1 rounded-lg cursor-pointer transition-all">Whisper Flow?</button>
@@ -3182,7 +3187,6 @@
             { id: 'smalltalk2me', name: 'SmallTalk2Me speaking simulator', category: 'Learning', useCase: 'Track pronunciation accuracy, speak with interactive AI avatars, and get instant feedback on verbal filler words during mock pitches.', price: 'Free Tier / $15 Pro', prompt: 'Practice answering a client inquiry for custom website development and analyze grammar usage.', risk: 'Audio streams are recorded and stored on servers; avoid stating private customer client variables.', source: 'https://smalltalk2me.com' },
             { id: 'wapi', name: 'WAPI API Gateway', category: 'Messaging', useCase: 'Send automated message updates, templates, and dynamic attachments over a serverless WhatsApp API configuration.', price: 'Free Sandbox / Paid Plans', prompt: 'Trigger a WhatsApp template alert to this number when a lead logs a priority support ticket.', risk: 'Requires strict compliance verification. Never send unverified broadcasts to unsolicited target contacts.', source: 'https://wapi.co' },
             { id: 'useai', name: 'Use.AI (Use AI) Multi-Model Workspace', category: 'Assistant', useCase: 'Access 25+ advanced AI models (GPT, Claude, Gemini, Grok) within a unified file-grounded custom workspace.', price: 'Free Trial / Paid Plans', prompt: 'Compare outputs from Claude 3.5 Sonnet and GPT-4o on the attached product specifications.', risk: 'Confirm workspace data sharing policies and verify billing options during trials.', source: 'https://use.ai' },
-            { id: 'googleaistudio', name: 'Google AI Studio', category: 'Coding', useCase: 'Web-based prototyping environment and API key portal for testing Gemini models, structured outputs, and system instructions.', price: 'Free Quotas / Pay-as-you-go API', prompt: 'Generate a structured JSON schema and test prompt instructions for summarizing research notes.', risk: 'Avoid pasting confidential production secrets into free-tier browser playgrounds without reviewing terms.', source: 'https://aistudio.google.com' },
             { id: 'codex', name: 'OpenAI Codex Engine', category: 'Coding', useCase: 'Translates natural language prompts directly into clean, functional code, serving as the foundational engine for early AI pairing tools.', price: 'Developer API Access', prompt: 'Generate a Python function to parse JSON files recursively and flatten nested key arrays.', risk: 'Legacy model deprecated in favor of newer GPT-4o systems; verify output for efficiency gaps.', source: 'https://openai.com/blog/openai-codex' },
             { id: 'githubcopilot', name: 'GitHub Copilot Extension', category: 'Coding', useCase: 'Real-time inline AI code completion extension for editors like VS Code, JetBrains, and Neovim.', price: 'Free Trial / $10 Monthly', prompt: 'Write a TypeScript interface for user registration inputs with validation.', risk: 'Potential code duplication or licensing conflicts; verify proprietary snippets.', source: 'https://github.com/features/copilot' },
             { id: 'tabnine', name: 'Tabnine AI Code Assistant', category: 'Coding', useCase: 'Context-aware code completion extension that runs locally or in the cloud to suggest next-line predictions.', price: 'Free Tier / $12 Pro', prompt: 'Create a utility function to format Unix timestamps into local date strings.', risk: 'Local models require decent CPU memory allocations to prevent typing latency.', source: 'https://tabnine.com' },
@@ -4304,8 +4308,8 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
                 { text: "[DEMO] Example target model: Qwen/Qwen2.5-Coder-32B-Instruct", delay: 1600, color: "text-violet-400" },
                 { text: "[DEMO] Task prompt: 'Summarize metrics.'", delay: 2400, color: "text-amber-400" },
                 { text: "[DEMO] Illustrated code step:", delay: 3200, color: "text-amber-400" },
-                { text: "   >>> records = [{'latency_ms': 18, 'items': 142}]; print(sum(r['items'] for r in records))", delay: 3600, color: "text-slate-500 font-mono" },
-                { text: "[DEMO] Sample stdout: 142", delay: 4600, color: "text-amber-500 font-mono" },
+                { text: "   >>> records = [{'latency_ms': 18, 'items': 141}]; print(sum(r['items'] for r in records))", delay: 3600, color: "text-slate-500 font-mono" },
+                { text: "[DEMO] Sample stdout: 141", delay: 4600, color: "text-amber-500 font-mono" },
                 { text: "[DEMO] Simulated walkthrough finished. +30 local XP added.", delay: 5400, color: "text-amber-500 font-bold" }
             ];
 
@@ -4491,12 +4495,14 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
 
         function renderToolCategoriesSlider() {
             const container = document.getElementById('categorySliderContainer');
+            if (!container) return;
             const uniqueCategories = ['all', ...new Set(TOOL_DATA.map(t => t.category))];
             container.innerHTML = uniqueCategories.map(cat => {
                 let isCurrent = cat === currentToolCategoryFilter;
+                let count = cat === 'all' ? TOOL_DATA.length : TOOL_DATA.filter(t => t.category === cat).length;
                 return `
                     <button onclick="setLibraryActiveCategoryFilter('${cat}')" class="px-3 py-1 text-xs rounded-lg whitespace-nowrap shrink-0 transition-all cursor-pointer ${isCurrent ? 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/35 shadow-xs font-bold' : 'bg-stone-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-stone-700 dark:text-slate-300 font-bold hover:border-amber-500/20 hover:text-amber-600 dark:hover:text-white'}">
-                        ${cat}
+                        ${cat} <span class="opacity-70 text-[10px]">(${count})</span>
                     </button>
                 `;
             }).join('');
@@ -4519,6 +4525,15 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
                 let priceMatch = pricing === 'all' || (pricing === 'free' ? t.price.toLowerCase().includes('free') : !t.price.toLowerCase().includes('free'));
                 return textMatch && catMatch && priceMatch;
             });
+
+            const visEl = document.getElementById('libraryVisibleCount');
+            const totEl = document.getElementById('libraryTotalCount');
+            const hdrToolsEl = document.getElementById('libraryHeaderToolCount');
+            const hdrCatsEl = document.getElementById('libraryHeaderCatCount');
+            if (visEl) visEl.textContent = String(matching.length);
+            if (totEl) totEl.textContent = String(TOOL_DATA.length);
+            if (hdrToolsEl) hdrToolsEl.textContent = String(TOOL_DATA.length);
+            if (hdrCatsEl) hdrCatsEl.textContent = String(new Set(TOOL_DATA.map(t => t.category)).size);
 
             box.innerHTML = matching.map(t => {
                 return `
@@ -6371,7 +6386,7 @@ Answer using this site data first. Format responses with bullet points, bold too
         const toolObj = TOOL_DATA.find(t => t.id === toolId);
         const searchInput = document.getElementById('toolSearch');
         if (searchInput) {
-            searchInput.value = toolObj ? toolObj.name.split(' ')[0] : toolId;
+            searchInput.value = toolObj ? toolObj.name : toolId;
             currentToolCategoryFilter = 'all';
             renderToolCategoriesSlider();
             executeSearchFilter();
@@ -6866,7 +6881,7 @@ Answer using this site data first. Format responses with bullet points, bold too
                 `AI intelligence and research briefs curated directly from open public domain archives (arXiv preprints, open-source repositories & official research releases)`,
                 `Built on the AI Pulse Hub methodology: Problem framing • AI leverage • Practical usefulness • Execution`,
                 `<span class="aipulse-heart">♥</span> Knowledge shared, futures built — courtesy of AI Pulse Hub`,
-                `Catalog of ${typeof TOOL_DATA !== 'undefined' ? TOOL_DATA.length : 142} AI tools indexed across ${typeof TOOL_DATA !== 'undefined' ? new Set(TOOL_DATA.map(t => t.category)).size : 21} categories with prompts and risk notes`
+                `Catalog of ${typeof TOOL_DATA !== 'undefined' ? TOOL_DATA.length : 141} AI tools indexed across ${typeof TOOL_DATA !== 'undefined' ? new Set(TOOL_DATA.map(t => t.category)).size : 21} categories with prompts and risk notes`
             ];
 
             const sep = '<span class="aipulse-sep">◆</span>';
