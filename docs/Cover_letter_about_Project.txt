@@ -14,7 +14,7 @@ Master Google Drive Submission Link:
 Folder Contents Summary:
 1. Project Files: Contains the production-ready build ("AI-Pulse-Hub.html") compiled with a robust Tailwind v4 UI layer and an isolated Theme Guard configuration.
 2. Demo Video: A comprehensive walkthrough demonstrating the interactive multi-model chat gateways, the semantic caching trace sandbox, and the automated utility tools.
-3. Write-up: A best-in-class technical blueprint in PDF format detailing the system architecture, mathematical verification of the Hours → Seconds thesis, and final rubric alignment.
+3. Write-up: A technical blueprint in PDF/text format detailing the system architecture, efficiency comparison tables, and project structure.
 
 The submission folder permissions have been set to "Anyone with the link can view" to facilitate immediate, frictionless testing. 
 

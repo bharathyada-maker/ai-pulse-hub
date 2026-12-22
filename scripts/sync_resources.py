@@ -3,22 +3,17 @@ import xml.etree.ElementTree as ET
 import json
 import re
 import os
-import ssl
 import html
 
 def fetch_arxiv_open_resources():
     print("Fetching arXiv public domain research papers (Open Access)...")
     resources = []
     
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    
     try:
-        # arXiv Public API - cs.AI, cs.CL, cs.LG, cs.RO
+        # arXiv Public API - cs.AI, cs.CL, cs.LG, cs.RO (strict TLS certificate verification enabled)
         url = "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL+OR+cat:cs.LG&sortBy=submittedDate&sortOrder=descending&max_results=4"
         req = urllib.request.Request(url, headers={'User-Agent': 'AIPulseHub-OpenDomainSync/1.0'})
-        with urllib.request.urlopen(req, context=ctx, timeout=12) as response:
+        with urllib.request.urlopen(req, timeout=12) as response:
             xml_data = response.read()
             root = ET.fromstring(xml_data)
             ns = {'atom': 'http://www.w3.org/2005/Atom'}
@@ -68,14 +63,10 @@ def fetch_hackernews_ai_resources():
     print("Fetching Hacker News open public API for trending AI/LLM topics...")
     resources = []
     
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    
     try:
         url = "https://hacker-news.firebaseio.com/v0/topstories.json"
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req, context=ctx, timeout=10) as response:
+        with urllib.request.urlopen(req, timeout=10) as response:
             top_ids = json.loads(response.read().decode('utf-8'))
             
         count = 0
@@ -86,7 +77,7 @@ def fetch_hackernews_ai_resources():
             story_url = f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json"
             req_story = urllib.request.Request(story_url, headers={'User-Agent': 'Mozilla/5.0'})
             try:
-                with urllib.request.urlopen(req_story, context=ctx, timeout=4) as resp_story:
+                with urllib.request.urlopen(req_story, timeout=4) as resp_story:
                     story = json.loads(resp_story.read().decode('utf-8'))
                     title = story.get('title', '')
                     
@@ -128,13 +119,15 @@ def generate_card_html(res):
     
     title_esc = html.escape(res['title'])
     desc_esc = html.escape(res['description'])
+    cat_esc = html.escape(res['category'])
     
     bullets_html = ""
     for b in res['bullets']:
+        b_esc = html.escape(b)
         b_formatted = re.sub(
-            r'(https?://[^\s]+)',
-            r'<a href="\1" target="_blank" rel="noopener" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">\1 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a>',
-            b
+            r'(https?://[^\s<>"\']+)',
+            r'<a href="\1" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">\1 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a>',
+            b_esc
         )
         bullets_html += f"                                <li>{b_formatted}</li>\n"
         
@@ -144,7 +137,7 @@ def generate_card_html(res):
                                 <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                     <i data-lucide="{icon_name}" class="w-4 h-4 text-amber-400"></i> {title_esc}
                                 </h4>
-                                <span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[8px] font-mono font-bold px-2 py-0.5 rounded-full uppercase">{res['category']}</span>
+                                <span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[8px] font-mono font-bold px-2 py-0.5 rounded-full uppercase">{cat_esc}</span>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-light">
                                 {desc_esc}
@@ -179,7 +172,7 @@ def main():
             {
                 'title': 'Persistent Cloud Bots: OpenAI Dots & Asynchronous Architecture',
                 'category': 'Persistent Bots',
-                'description': 'Architect persistent, always-on AI agents operating inside dedicated virtual cloud sandboxes capable of multi-day task continuity, 4,000+ app connectors, and proactive check-ins.',
+                'description': 'Architect persistent AI agents operating inside virtual cloud sandboxes with scheduled checks, third-party app connectors, and human approval steps.',
                 'bullets': [
                     'Cloud VM Sandbox: Provision isolated headless browser and execution containers for persistent task state.',
                     'Asynchronous Event Loops: Implement webhooks and polling queues to allow the bot to work while user laptops are closed.',

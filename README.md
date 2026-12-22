@@ -21,8 +21,8 @@ As an AI Generalist, I recognized that the current AI tool landscape is extremel
 
 ## 3. Proposed Solution (AI Pulse Hub)
 To solve this problem, I built AI Pulse Hub, a single-page terminal workspace that automates these manual operations:
-* **Vetted Tool Library:** Categorizes 90+ platforms into 22 sections, showcasing pricing, risk bounds, and prompt guides.
-* **Opportunity Radar:** A live gig board with prefix tags for Upwork and DeskJobs, paired with my built-in 'Draft Pitch' assistant to write proposals automatically.
+* **Vetted Tool Library:** Categorizes 142 platforms into 21 functional categories, showcasing pricing tiers, usage notes, and prompt templates.
+* **Opportunity Radar:** An interactive gig and contract directory with tags for Upwork, DeskJobs, and RLHF roles, paired with a client-side Proposal Pitch Assistant.
 * **AI Avenue Atlas:** Pre-vetted automation setups including n8n backoffs and scraping guidelines.
 * **AI Lexicon & Awareness Tips:** Educational sections on vector embeddings, prompt injections, and my interactive **Spreadsheet Formula Lab** widget enabling in-app formula generation and logical parsing.
 * **Neural Playground:** A cognitive calibration unit containing my new custom 'Synaptic Gates' logic circuit alignments, 'Quantum Decrypt' binary conversions, and anomaly trackers.
@@ -31,22 +31,21 @@ To solve this problem, I built AI Pulse Hub, a single-page terminal workspace th
 
 ## 4. How I Leveraged AI & Prompt Engineering
 My project leverages AI at multiple implementation layers:
-1. **Secure Bring Your Own Key (BYOK) Gateway:** Built directly into the client settings to support Hugging Face, Gemini, Groq, and OpenAI.
+1. **Bring Your Own Key (BYOK) Client Gateway:** Built into client settings to support user-supplied keys for Hugging Face, Google Gemini, Groq, OpenAI, DeepSeek, xAI, and Sarvam AI (with offline local keyword search as the default fallback).
 2. **Proposal Pitch Assistant:** Formulates contextual prompts to construct tailored client cover letters based on active contract parameters.
 3. **Vetted Playbooks:** Embedded prompts within tool cards demonstrating Meta-Prompting and COSTAR guidelines.
 
 ---
 
-## 5. The 'Hours -> Seconds' Impact Matrix
-I measured the operational efficiency of my solution to prove its practical utility:
+## 5. Efficiency Benchmark Matrix (Illustrative Comparison)
+The estimates below illustrate the time-saving goal of indexing tools, prompts, and starter scripts in one searchable workspace compared with ad-hoc manual searching:
 
-| Task / Workflow | Manual Time | Automated Time |
+| Task / Workflow | Typical Manual Lookup | In-Workspace Flow (Estimated) |
 | :--- | :---: | :---: |
-| Vetting AI Platforms & Pricing | 45 minutes | **5 seconds** (search/filter chips) |
-| Drafting Client Proposals (Upwork/DeskJobs) | 30 minutes / bid | **5 seconds** (Proposal Assistant) |
-| Writing Rate Limit Backoffs & Web Scrapers | 60 minutes | **10 seconds** (Atlas scripts) |
-| Creating Excel Formulas & Data Cleanups | 60 minutes | **15 seconds** (Formula Lab / in-cell) |
-| **Total Operational Horizon** | **3+ Hours** | **35 Seconds** |
+| Vetting AI Platforms & Pricing | ~45 minutes | Instant search/filter chips |
+| Drafting Client Proposal Outlines | ~30 minutes | Guided Proposal Assistant template |
+| Reviewing Rate Limit Backoffs & Boilerplate | ~60 minutes | Ready-to-copy snippets |
+| Creating Excel Formulas & Checks | ~60 minutes | Interactive Formula Lab |
 
 ---
 
@@ -54,7 +53,7 @@ I measured the operational efficiency of my solution to prove its practical util
 I wanted my submission to feel extremely premium and stand out. I styled the interface with:
 * Custom Obsidian Dark themes blended with warm Champagne Gold accents.
 * A collapsible mobile navigation bar with a sliding Hamburger menu toggle, ensuring flawless mobile-responsive rendering.
-* Local storage vault integration to securely save XP progression ranks, daily streaks, and user credentials.
+* Local browser storage (`localStorage`) to remember display preferences, XP activity counters, and workflow checklists on the user's device.
 
 
 ---

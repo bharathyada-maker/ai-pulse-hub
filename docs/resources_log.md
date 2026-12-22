@@ -28,15 +28,15 @@ Latest sync items:
   - Public Paper: http://arxiv.org/abs/2612.34254v1
   - Indexed: 2026-12-21 (Public Domain Open Preprint)
 
-### DeepSeek prices may be causing Anthropic to influence government regulations [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 377 points).
-  - Contributor: 0xbadcafebee
-  - Resource Link: https://mutable.cc/blog/deepseek-is-crushing-anthropic/
-  - Discussion Thread: https://news.ycombinator.com/item?id=51000839
-
 ### Claude won't finish an XSS audit on my own website without "Defense Access" [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 22 points).
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 128 points).
   - Contributor: hoodied
   - Resource Link: https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27
   - Discussion Thread: https://news.ycombinator.com/item?id=51002442
+
+### DeepSeek prices may be causing Anthropic to influence government regulations [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 441 points).
+  - Contributor: 0xbadcafebee
+  - Resource Link: https://mutable.cc/blog/deepseek-is-crushing-anthropic/
+  - Discussion Thread: https://news.ycombinator.com/item?id=51000839
 

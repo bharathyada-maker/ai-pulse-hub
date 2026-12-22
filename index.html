@@ -921,32 +921,24 @@
 
         /* --- Identity Verification modal inputs: ensure visible text in both themes
                and override browser autofill which forces white bg + white text --- */
-        #authUsernameInput,
-        #authPasswordInput,
-        #authAdminSecretInput {
+        #authUsernameInput {
             color: #0a0908 !important;
             background-color: #ffffff !important;
             -webkit-text-fill-color: #0a0908 !important;
             caret-color: #0a0908 !important;
         }
-        .theme-dark #authUsernameInput,
-        .theme-dark #authPasswordInput,
-        .theme-dark #authAdminSecretInput {
+        .theme-dark #authUsernameInput {
             color: #f5f5f4 !important;
             background-color: rgba(12, 10, 20, 0.92) !important;
             -webkit-text-fill-color: #f5f5f4 !important;
             caret-color: #f5f5f4 !important;
         }
-        #authUsernameInput:-webkit-autofill,
-        #authPasswordInput:-webkit-autofill,
-        #authAdminSecretInput:-webkit-autofill {
+        #authUsernameInput:-webkit-autofill {
             -webkit-text-fill-color: #0a0908 !important;
             -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
             caret-color: #0a0908 !important;
         }
-        .theme-dark #authUsernameInput:-webkit-autofill,
-        .theme-dark #authPasswordInput:-webkit-autofill,
-        .theme-dark #authAdminSecretInput:-webkit-autofill {
+        .theme-dark #authUsernameInput:-webkit-autofill {
             -webkit-text-fill-color: #f5f5f4 !important;
             -webkit-box-shadow: 0 0 0px 1000px #0c0a14 inset !important;
             caret-color: #f5f5f4 !important;
@@ -1372,7 +1364,7 @@
 
     <div class="bg-gradient-to-r from-slate-950 via-amber-950/80 to-slate-950 text-amber-300 text-xs py-2.5 px-3 sm:px-4 text-center border-b border-amber-900/40 flex flex-wrap justify-center items-center gap-2 sm:gap-3 relative z-30">
         <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0"></span>
-        <span id="globalBannerText" class="tracking-wide font-medium leading-relaxed"><strong>🚀 Late-2026 Frontier Update:</strong> Tracking GPT-6.2 Astra &amp; Cyber, Claude Fable 5.2, Gemini 4 Neon &amp; Live, DeepSeek V4.1 Flash, OpenAI Dots, Sarvam AI &amp; more — 144 platforms across 21 categories.</span>
+        <span id="globalBannerText" class="tracking-wide font-medium leading-relaxed"><strong>AI Pulse Hub Catalog:</strong> Tracking 142 AI tools &amp; model entries across 21 categories, plus 14 guided workflows and live open-source feeds.</span>
     </div>
 
     <!-- Dedicated Sticky Mobile & Small-Tablet Top Bar (Prevents any overlap with banner or page content) -->
@@ -1480,9 +1472,6 @@
                             <button onclick="switchTab('lexicon')" data-tab="lexicon" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm text-left cursor-pointer transition-all">
                                 <i data-lucide="book-open" class="w-4 h-4"></i> AI Lexicon &amp; Tips
                             </button>
-                            <button onclick="switchTab('admin')" id="navAdminBtn" data-tab="admin" class="nav-btn w-full hidden items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-sm text-rose-500 bg-rose-500/10 border border-rose-900/20 text-left cursor-pointer transition-all">
-                                <i data-lucide="terminal" class="w-4 h-4"></i> Admin Panel
-                            </button>
                         </nav>
                     </div>
                     
@@ -1512,16 +1501,16 @@
                             <div class="flex items-center gap-2.5 flex-wrap">
                                 <span class="inline-flex items-center gap-1.5 max-w-full bg-amber-500/15 text-amber-400 font-mono text-[8.5px] sm:text-[10px] font-bold tracking-[0.06em] sm:tracking-[0.14em] uppercase px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-full border border-amber-500/35 leading-snug">
                                     <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
-                                    <span>AI PULSE HUB HOURS → SECONDS FRAMEWORK</span>
+                                    <span>WORKSPACE EFFICIENCY TRACKER (ESTIMATED)</span>
                                 </span>
                             </div>
                             <div class="flex items-baseline gap-2.5 sm:gap-3 flex-wrap">
                                 <span id="hoursSavedNumber" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tighter tabular-nums"
                                       style="background: linear-gradient(135deg, #fde68a, #f59e0b 40%, #f43f5e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.04em;">0.0</span>
-                                <span class="brand-font text-xl sm:text-2xl md:text-3xl font-bold text-amber-400">hours saved</span>
+                                <span class="brand-font text-xl sm:text-2xl md:text-3xl font-bold text-amber-400">est. hrs saved</span>
                             </div>
                             <p id="hoursSavedSubtitle" class="text-xs sm:text-sm md:text-base font-medium" style="color: rgba(245, 158, 11, 0.85);">
-                                Start exploring — every action you take here proves the <span class="font-bold aipulse-inline-brand">AI Pulse Hub</span> "hours → seconds" thesis.
+                                Tracks prompts copied, AI chats run, and tools opened locally in your browser using illustrative benchmark estimates.
                             </p>
                         </div>
 
@@ -1573,51 +1562,49 @@
                     </div>
                 </div>
 
-                <!-- Google DeepMind Cognitive Synergy Core -->
+                <!-- Client-Side AI Gateway & Offline Catalog Search -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-950 bg-gradient-to-br from-slate-950 via-[#150e2e] to-slate-950 border border-amber-500/25 rounded-3xl p-5 sm:p-6 relative overflow-hidden active-glow shadow-xl">
                     <div class="space-y-4 relative z-10">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="bg-indigo-500/20 text-indigo-300 font-mono text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-indigo-500/30">Google DeepMind Architecture</span>
-                            <span class="bg-amber-500/20 text-amber-400 font-mono text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-amber-500/30">Gemini 4 Synergy</span>
+                            <span class="bg-indigo-500/20 text-indigo-300 font-mono text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-indigo-500/30">Client-Side Workspace</span>
+                            <span id="gatewayStatusBadge" class="bg-amber-500/20 text-amber-400 font-mono text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-amber-500/30">Local Search Default</span>
                         </div>
                         <h3 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
-                            <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 animate-spin-slow shrink-0"></i>
-                            Google Cognitive Engines
+                            <i data-lucide="cpu" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                            AI Gateway &amp; Local Catalog Engine
                         </h3>
                         <p class="text-xs text-slate-300 font-light leading-relaxed">
-                            AI Pulse Hub is built upon the cognitive orchestration framework of Google's Gemini 4 Neon, Carbon &amp; Hydrogen intelligence suite. Initialize synaptic pathways below to align operations.
+                            Searches the local tool and workflow catalog directly in your browser with zero setup, or connects directly to your chosen provider when you add your own API key (BYOK) in Settings.
                         </p>
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <button onclick="triggerCognitiveSynergySync()" class="bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 font-bold text-[10px] uppercase tracking-wider px-4 py-2 rounded-xl transition-all cursor-pointer shadow-sm select-none whitespace-nowrap">Sync DeepMind Core</button>
-                            <span id="synergyStatusText" class="text-[10px] font-mono text-slate-400 flex items-center">Grid alignment: 100%</span>
+                            <button onclick="openSettingsModal()" class="bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 font-bold text-[10px] uppercase tracking-wider px-4 py-2 rounded-xl transition-all cursor-pointer shadow-sm select-none whitespace-nowrap">Configure API Key</button>
+                            <button onclick="togglePulseChatbotWindow(true)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-[10px] uppercase tracking-wider px-4 py-2 rounded-xl transition-all cursor-pointer whitespace-nowrap">Open Chat Assistant</button>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- Google's Antigravity -->
-                        <div class="bg-slate-950/60 border border-amber-500/15 rounded-2xl p-4 flex flex-col justify-between hover:border-amber-500/30 transition-all animate-none">
+                        <div class="bg-slate-950/60 border border-amber-500/15 rounded-2xl p-4 flex flex-col justify-between hover:border-amber-500/30 transition-all">
                             <div>
                                 <div class="flex justify-between items-start mb-2">
-                                    <span class="text-[10px] font-bold font-mono text-amber-500">ENGINE_01 // AG</span>
-                                    <span class="bg-amber-500/10 text-amber-400 font-mono text-[8px] px-1.5 py-0.5 rounded-sm">Coding Agent</span>
+                                    <span class="text-[10px] font-bold font-mono text-amber-500">MODE_01 // LOCAL</span>
+                                    <span class="bg-amber-500/10 text-amber-400 font-mono text-[8px] px-1.5 py-0.5 rounded-sm">No Key Needed</span>
                                 </div>
-                                <h4 class="text-xs font-bold text-white mb-1">Google Antigravity</h4>
-                                <p class="text-[10px] text-slate-500 leading-relaxed">Specialized agentic programming intelligence designed to analyze dependencies, write edits, and automatically heal script syntax structures.</p>
+                                <h4 class="text-xs font-bold text-white mb-1">Local Catalog Search</h4>
+                                <p class="text-[10px] text-slate-400 leading-relaxed">Instant keyword matching across curated tools, stacks, workflows, and opportunities directly in browser memory.</p>
                             </div>
-                            <span class="text-[9px] font-mono text-indigo-400 mt-2 block">Developer Mode Active</span>
+                            <span class="text-[9px] font-mono text-emerald-400 mt-2 block">Active Fallback Ready</span>
                         </div>
 
-                        <!-- Gemini Spark -->
-                        <div class="bg-slate-950/60 border border-indigo-500/15 rounded-2xl p-4 flex flex-col justify-between hover:border-indigo-500/30 transition-all animate-none">
+                        <div class="bg-slate-950/60 border border-indigo-500/15 rounded-2xl p-4 flex flex-col justify-between hover:border-indigo-500/30 transition-all">
                             <div>
                                 <div class="flex justify-between items-start mb-2">
-                                    <span class="text-[10px] font-bold font-mono text-indigo-400">ENGINE_02 // G-SPARK</span>
-                                    <span class="bg-indigo-500/10 text-indigo-400 font-mono text-[8px] px-1.5 py-0.5 rounded-sm">Creative LLM</span>
+                                    <span class="text-[10px] font-bold font-mono text-indigo-400">MODE_02 // BYOK API</span>
+                                    <span class="bg-indigo-500/10 text-indigo-400 font-mono text-[8px] px-1.5 py-0.5 rounded-sm">Browser REST</span>
                                 </div>
-                                <h4 class="text-xs font-bold text-white mb-1">Gemini Spark</h4>
-                                <p class="text-[10px] text-slate-500 leading-relaxed">Advanced cognitive model executing real-time reasoning, prompt crafting, and context synthesis across live database pools.</p>
+                                <h4 class="text-xs font-bold text-white mb-1">Bring Your Own Key</h4>
+                                <p class="text-[10px] text-slate-400 leading-relaxed">Supports user-supplied keys in localStorage for Gemini, OpenAI, DeepSeek, Groq, xAI, Sarvam, or Hugging Face.</p>
                             </div>
-                            <span class="text-[9px] font-mono text-amber-500 mt-2 block">Ready for Inference</span>
+                            <span id="synergyStatusText" class="text-[9px] font-mono text-amber-400 mt-2 block">Configure in Settings</span>
                         </div>
                     </div>
                 </div>
@@ -1764,7 +1751,7 @@
                             </p>
                             <div class="bg-slate-950/80 border border-amber-900/10 rounded-xl p-3">
                                 <span class="text-[9px] font-mono font-bold text-slate-500 block mb-1 uppercase tracking-wider">Executable Python Model Stub</span>
-                                <code class="text-[11px] sm:text-xs text-amber-300 font-mono select-all block overflow-x-auto break-words bg-slate-900 p-2.5 border border-slate-800/40 rounded-lg">from smolagents import CodeAgent, HfEngine; agent = CodeAgent(tools=[], model=HfEngine("Qwen/Qwen2.5-Coder-32B-Instruct")); agent.run("Fetch metrics.")</code>
+                                <code class="text-[11px] sm:text-xs text-amber-300 font-mono select-all block overflow-x-auto break-words bg-slate-900 p-2.5 border border-slate-800/40 rounded-lg">from smolagents import CodeAgent, InferenceClientModel; agent = CodeAgent(tools=[], model=InferenceClientModel("Qwen/Qwen2.5-Coder-32B-Instruct")); agent.run("Summarize metrics.")</code>
                             </div>
                             <!-- Styled Terminal Simulator -->
                             <div id="smolagentTerminal" class="bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[10px] text-amber-400 min-h-[140px] max-h-[200px] overflow-y-auto hidden custom-scrollbar">
@@ -1785,20 +1772,20 @@
                         <!-- Live Framework Telemetry Card -->
                         <div class="cyber-card p-6 flex flex-col justify-between flex-1">
                             <div>
-                                <h3 class="font-bold text-slate-900 dark:text-white text-sm tracking-wide">Live Framework Telemetry</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Real-time parameters verified cross-grid:</p>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm tracking-wide">Workspace Catalog Summary</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Live counts computed directly from workspace arrays:</p>
                                 <div class="space-y-2 mt-4 text-xs">
                                     <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800/40 flex justify-between items-center">
-                                        <span class="text-slate-400">Total Curated Catalog</span>
-                                        <strong id="telemetryPlatformCount" class="text-white font-mono">138 Platforms</strong>
+                                        <span class="text-slate-400">Indexed Tools &amp; Models</span>
+                                        <strong id="telemetryPlatformCount" class="text-white font-mono">142 Platforms</strong>
                                     </div>
                                     <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800/40 flex justify-between items-center">
-                                        <span class="text-slate-400">Functional Wiki Arenas</span>
-                                        <strong class="text-white font-mono">17 Domains</strong>
+                                        <span class="text-slate-400">AI Avenue Atlas Guides</span>
+                                        <strong id="telemetryAtlasCount" class="text-white font-mono">17 Guides</strong>
                                     </div>
                                     <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800/40 flex justify-between items-center">
-                                        <span class="text-slate-400">Active Task Checklists</span>
-                                        <strong class="text-amber-500 font-mono">14 Blueprints</strong>
+                                        <span class="text-slate-400">Guided Task Checklists</span>
+                                        <strong id="telemetryWorkflowCount" class="text-amber-500 font-mono">14 Workflows</strong>
                                     </div>
                                 </div>
                             </div>
@@ -2698,24 +2685,24 @@
                 <div class="pt-4 space-y-4">
                     <div class="flex items-center gap-2 px-2">
                         <i data-lucide="terminal" class="w-4 h-4 text-amber-500"></i>
-                        <h3 class="font-bold text-sm uppercase tracking-wider font-mono text-slate-700 dark:text-slate-300">Developer Hacks &amp; Tricks</h3>
+                        <h3 class="font-bold text-sm uppercase tracking-wider font-mono text-slate-700 dark:text-slate-300">Developer Utilities &amp; Workflows</h3>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <!-- Paywall Bypass -->
+                        <!-- Open Research Discovery -->
                         <div class="cyber-card p-5 rounded-2xl space-y-3">
                             <div class="flex justify-between items-start">
                                 <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                    <i data-lucide="unlock" class="w-4 h-4 text-amber-400"></i> Bypassing Paywalls (Accessing Research/Docs)
+                                    <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i> Open-Access Research Discovery
                                 </h4>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-light">
-                                Access academic research, technical documentation, or publications blockades behind subscription frames using ethical developer methods:
+                                Locate peer-reviewed preprints, technical benchmarks, and public-domain research repositories through open scholarly indices:
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
-                                <li><strong>Prepend Archives:</strong> Prepend <code class="bg-slate-950 px-1 py-0.5 rounded font-mono text-amber-300">https://archive.ph/</code> or <code class="bg-slate-950 px-1 py-0.5 rounded font-mono text-amber-300">https://web.archive.org/web/*/</code> to the target URL to view paywall-free versions.</li>
-                                <li><strong>Disable JavaScript:</strong> Open Browser Developer Tools (F12) &gt; Settings &gt; Disable JavaScript &gt; Refresh to bypass soft paywalls reading purely structured DOM.</li>
-                                <li><strong>Bypass Engines:</strong> Leverage search databases like <a href="https://annas-archive.org" target="_blank" rel="noopener" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">Anna's Archive <i data-lucide="external-link" class="w-3 h-3 inline"></i></a> or Google Scholar to locate free PDF preprints.</li>
+                                <li><strong>arXiv Open Preprints:</strong> Browse daily computer science, AI, and machine learning preprints directly via <a href="https://arxiv.org/list/cs.AI/recent" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">arXiv.org <i data-lucide="external-link" class="w-3 h-3 inline"></i></a>.</li>
+                                <li><strong>Semantic Scholar &amp; Google Scholar:</strong> Filter academic queries to Open Access PDFs and official author-hosted preprints.</li>
+                                <li><strong>Hugging Face Daily Papers:</strong> Track curated open-source model weights, evaluation datasets, and companion papers.</li>
                             </ul>
                         </div>
 
@@ -2795,7 +2782,7 @@
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
                                 <li><strong>Prepend Reader:</strong> Simply prepend the Jina Reader API domain prefix to any webpage URL: <code class="bg-slate-950 px-1 py-0.5 rounded font-mono text-amber-300">https://r.jina.ai/https://example.com</code>.</li>
-                                <li><strong>Structured Output:</strong> The endpoint bypasses cookie wall warnings and extracts the main text body, stripped of scripts, banners, and redundant site navigation markup.</li>
+                                <li><strong>Structured Output:</strong> Extracts the primary article body into clean Markdown, stripped of scripts, styling, and redundant site navigation markup.</li>
                             </ul>
                         </div>
 
@@ -2861,7 +2848,7 @@
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
                                 <li>Authors: Zi-Ao Ma, Liyan Liu et al.</li>
-                                <li>Public Paper: <a href="http://arxiv.org/abs/2612.34262v1" target="_blank" rel="noopener" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">http://arxiv.org/abs/2612.34262v1 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
+                                <li>Public Paper: <a href="http://arxiv.org/abs/2612.34262v1" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">http://arxiv.org/abs/2612.34262v1 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
                                 <li>Indexed: 2026-12-21 (Public Domain Open Preprint)</li>
                             </ul>
                         </div>
@@ -2878,7 +2865,7 @@
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
                                 <li>Authors: Haoxiang Ren, Yifei Sheng et al.</li>
-                                <li>Public Paper: <a href="http://arxiv.org/abs/2612.34257v1" target="_blank" rel="noopener" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">http://arxiv.org/abs/2612.34257v1 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
+                                <li>Public Paper: <a href="http://arxiv.org/abs/2612.34257v1" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">http://arxiv.org/abs/2612.34257v1 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
                                 <li>Indexed: 2026-12-21 (Public Domain Open Preprint)</li>
                             </ul>
                         </div>
@@ -2895,7 +2882,7 @@
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
                                 <li>Authors: Lai Wei, Yatai Li et al.</li>
-                                <li>Public Paper: <a href="http://arxiv.org/abs/2612.34255v1" target="_blank" rel="noopener" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">http://arxiv.org/abs/2612.34255v1 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
+                                <li>Public Paper: <a href="http://arxiv.org/abs/2612.34255v1" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">http://arxiv.org/abs/2612.34255v1 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
                                 <li>Indexed: 2026-12-21 (Public Domain Open Preprint)</li>
                             </ul>
                         </div>
@@ -2912,25 +2899,8 @@
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
                                 <li>Authors: Tengwei Li, Pengfei Ren et al.</li>
-                                <li>Public Paper: <a href="http://arxiv.org/abs/2612.34254v1" target="_blank" rel="noopener" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">http://arxiv.org/abs/2612.34254v1 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
+                                <li>Public Paper: <a href="http://arxiv.org/abs/2612.34254v1" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">http://arxiv.org/abs/2612.34254v1 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
                                 <li>Indexed: 2026-12-21 (Public Domain Open Preprint)</li>
-                            </ul>
-                        </div>
-                        <!-- Auto-generated Card: DeepSeek prices may be causing Anthropic to influence government regulations -->
-                        <div class="cyber-card p-5 rounded-2xl space-y-3">
-                            <div class="flex justify-between items-start">
-                                <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                    <i data-lucide="trending-up" class="w-4 h-4 text-amber-400"></i> DeepSeek prices may be causing Anthropic to influence government regulations
-                                </h4>
-                                <span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[8px] font-mono font-bold px-2 py-0.5 rounded-full uppercase">Open Tech</span>
-                            </div>
-                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-light">
-                                Public domain technical development, open repository, or community discussion on Hacker News (Score: 377 points).
-                            </p>
-                            <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
-                                <li>Contributor: 0xbadcafebee</li>
-                                <li>Resource Link: <a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/" target="_blank" rel="noopener" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">https://mutable.cc/blog/deepseek-is-crushing-anthropic/ <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
-                                <li>Discussion Thread: <a href="https://news.ycombinator.com/item?id=51000839" target="_blank" rel="noopener" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">https://news.ycombinator.com/item?id=51000839 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
                             </ul>
                         </div>
                         <!-- Auto-generated Card: Claude won&#x27;t finish an XSS audit on my own website without &quot;Defense Access&quot; -->
@@ -2942,12 +2912,29 @@
                                 <span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[8px] font-mono font-bold px-2 py-0.5 rounded-full uppercase">Open Tech</span>
                             </div>
                             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-light">
-                                Public domain technical development, open repository, or community discussion on Hacker News (Score: 22 points).
+                                Public domain technical development, open repository, or community discussion on Hacker News (Score: 128 points).
                             </p>
                             <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
                                 <li>Contributor: hoodied</li>
-                                <li>Resource Link: <a href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27" target="_blank" rel="noopener" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
-                                <li>Discussion Thread: <a href="https://news.ycombinator.com/item?id=51002442" target="_blank" rel="noopener" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">https://news.ycombinator.com/item?id=51002442 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
+                                <li>Resource Link: <a href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
+                                <li>Discussion Thread: <a href="https://news.ycombinator.com/item?id=51002442" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">https://news.ycombinator.com/item?id=51002442 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
+                            </ul>
+                        </div>
+                        <!-- Auto-generated Card: DeepSeek prices may be causing Anthropic to influence government regulations -->
+                        <div class="cyber-card p-5 rounded-2xl space-y-3">
+                            <div class="flex justify-between items-start">
+                                <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i data-lucide="trending-up" class="w-4 h-4 text-amber-400"></i> DeepSeek prices may be causing Anthropic to influence government regulations
+                                </h4>
+                                <span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[8px] font-mono font-bold px-2 py-0.5 rounded-full uppercase">Open Tech</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-light">
+                                Public domain technical development, open repository, or community discussion on Hacker News (Score: 441 points).
+                            </p>
+                            <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-5 space-y-1.5 font-light">
+                                <li>Contributor: 0xbadcafebee</li>
+                                <li>Resource Link: <a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">https://mutable.cc/blog/deepseek-is-crushing-anthropic/ <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
+                                <li>Discussion Thread: <a href="https://news.ycombinator.com/item?id=51000839" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline inline-flex items-center gap-0.5 font-medium">https://news.ycombinator.com/item?id=51000839 <i data-lucide="external-link" class="w-3 h-3 inline"></i></a></li>
                             </ul>
                         </div>
                         <!-- END_PUBLIC_AI_RESOURCES -->
@@ -2973,50 +2960,6 @@
                 </div>
             </section>
 
-            <section id="tab-admin" class="tab-section space-y-6 hidden">
-                <div class="bg-gradient-to-r from-rose-950 via-slate-950 to-rose-950 p-6 rounded-3xl border border-rose-900/30 flex items-center justify-between shadow-sm">
-                    <div class="space-y-1">
-                        <span class="bg-rose-500/10 border border-rose-500/20 text-rose-400 font-mono text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full">Administrative Master Override Layer</span>
-                        <h2 class="text-lg font-bold text-white tracking-tight">Central Registry Configurations Console</h2>
-                        <p class="text-slate-400 text-xs">Commit custom configuration modifications. Overwrite application text strings parameters instantly.</p>
-                    </div>
-                    <div class="p-3 bg-rose-900/20 rounded-xl text-rose-400 border border-rose-900/20"><i data-lucide="terminal" class="w-6 h-6"></i></div>
-                </div>
-
-                <div class="cyber-card p-5 rounded-2xl space-y-4">
-                    <h3 class="text-slate-900 dark:text-white font-bold text-xs uppercase tracking-wider font-mono flex items-center gap-1.5"><i data-lucide="sliders" class="w-4 h-4 text-rose-500"></i> Edit Site Default Parameters</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-slate-500 dark:text-slate-400 text-xs font-semibold mb-1.5">Top Notification Banner Description String</label>
-                            <input type="text" id="adminBannerTextUpdateInput" class="w-full text-xs bg-slate-950/45 border border-slate-200/55 dark:border-slate-800 rounded-xl p-3 text-slate-800 dark:text-slate-200 focus:outline-rose-500 font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-slate-500 dark:text-slate-400 text-xs font-semibold mb-1.5">Identity Workspace Progression Rank String</label>
-                            <input type="text" id="adminRankTitleUpdateInput" class="w-full text-xs bg-slate-950/45 border border-slate-200/55 dark:border-slate-800 rounded-xl p-3 text-slate-800 dark:text-slate-200 focus:outline-rose-500 font-medium">
-                        </div>
-                    </div>
-                    <button onclick="commitAdminGlobalSystemConfigurationOverrides()" class="bg-rose-800 hover:bg-rose-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 shadow-md"><i data-lucide="save" class="w-4 h-4"></i> Save Overrides Choices</button>
-                </div>
-
-                <div class="cyber-card rounded-2xl overflow-hidden shadow-sm">
-                    <div class="p-4 border-b border-panel bg-slate-950/30"><h3 class="text-xs font-bold font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Registered Local Users Records Accounts</h3></div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs text-slate-700 dark:text-slate-300">
-                            <thead>
-                                <tr class="bg-slate-950/60 text-slate-500 dark:text-slate-400 uppercase font-mono tracking-wider text-[9px] border-b border-panel">
-                                    <th class="p-3.5 font-bold">Profile Identity Username</th>
-                                    <th class="p-3.5 font-bold">Privilege Group Tag</th>
-                                    <th class="p-3.5 font-bold">Accumulated Balance Metrics</th>
-                                    <th class="p-3.5 font-bold text-right">Privacy Operations</th>
-                                </tr>
-                            </thead>
-                            <tbody id="adminUsersTableBody" class="divide-y divide-panel">
-                                </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
         </main>
     </div>
 
@@ -3029,15 +2972,15 @@
                     </div>
                     <div class="flex flex-col text-left">
                         <span class="text-[11px] font-mono font-bold tracking-wider text-amber-400 text-amber-400 uppercase">PULSE CORE v1.2</span>
-                        <span class="text-[8px] text-slate-500 font-mono tracking-widest uppercase">COGNITIVE_ENGINE_ONLINE</span>
+                        <span class="text-[8px] text-slate-500 font-mono tracking-widest uppercase">LOCAL_CATALOG + OPTIONAL_BYOK</span>
                     </div>
                 </div>
                 <button onclick="togglePulseChatbotWindow(false)" class="text-slate-500 hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
             <div id="pulseChatHistoryLogs" class="flex-1 p-4 overflow-y-auto space-y-3.5 custom-scrollbar cyber-grid text-xs">
                 <div class="futuristic-bot-bubble p-3 rounded-xl text-slate-300 max-w-[88%] shadow-sm leading-relaxed relative">
-                    <span class="absolute -top-2.5 -left-1 text-[8px] font-mono text-amber-500 bg-slate-950 px-1 border border-amber-500/20 rounded scale-90 select-none">BOT_NODE_01</span>
-                    ⚡ Welcome to the open weights deployment layer! I can parse across all <span id="chatWelcomeToolCount">144</span> framework platforms, 21 categories, and 14 live workflows instantly. What are you configuring today?
+                    <span class="absolute -top-2.5 -left-1 text-[8px] font-mono text-amber-500 bg-slate-950 px-1 border border-amber-500/20 rounded scale-90 select-none">PULSE_ASSISTANT</span>
+                    ⚡ Welcome! I search across <span id="chatWelcomeToolCount">142</span> indexed tools, <span id="chatWelcomeCatCount">21</span> categories, and <span id="chatWelcomeWfCount">14</span> workflows locally in your browser (or use your BYOK API key in Settings). What are you exploring today?
                 </div>
                 <div class="flex flex-wrap gap-1.5 pt-1.5" id="chatbotSuggestionChips">
                     <button onclick="injectPresetChatbotQuery('Show me Whisper Flow details')" class="bg-stone-100 hover:bg-stone-200 dark:bg-slate-950/60 dark:hover:bg-slate-900 border border-stone-200/80 dark:border-slate-800 text-stone-700 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 text-[10px] font-bold px-2.5 py-1 rounded-lg cursor-pointer transition-all">Whisper Flow?</button>
@@ -3058,30 +3001,26 @@
     <div id="authModalOverlay" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 animate-fade-in">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-sm max-h-[90vh] max-h-[90dvh] overflow-y-auto custom-scrollbar p-6 shadow-xl space-y-4 text-slate-200">
             <div class="flex justify-between items-center">
-                <h3 id="modalFlowTitle" class="font-bold text-white text-lg tracking-tight cursor-default select-none">Identity Verification</h3>
-                <button onclick="closeAuthModal()" class="text-slate-500 hover:text-white cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <h3 id="modalFlowTitle" class="font-bold text-white text-lg tracking-tight cursor-default select-none">Local Workspace Profile</h3>
+                <button onclick="closeAuthModal()" type="button" aria-label="Close profile dialog" class="text-slate-500 hover:text-white cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             
+            <div class="bg-amber-950/20 p-2.5 border border-amber-900/20 text-amber-300 rounded-xl leading-relaxed text-[11px]">
+                Profiles are stored locally in this browser's <code class="font-mono">localStorage</code> to save your checklists and XP on this device. No password is collected; server-side authentication is not active in this static app.
+            </div>
+
             <div class="space-y-3 text-xs">
                 <div>
-                    <label class="block text-[10px] font-bold font-mono uppercase tracking-wider text-slate-500 mb-1">Account Username</label>
-                    <input type="text" id="authUsernameInput" oninput="handleUsernameInputChange()" placeholder="Enter custom handle username" class="w-full text-sm bg-slate-950 border border-slate-800 p-2.5 rounded-xl text-white focus:outline-amber-500">
-                </div>
-                <div>
-                    <label class="block text-[10px] font-bold font-mono uppercase tracking-wider text-slate-500 mb-1">Account Password</label>
-                    <input type="password" id="authPasswordInput" placeholder="••••••••" class="w-full text-sm bg-slate-950 border border-slate-800 p-2.5 rounded-xl text-white focus:outline-amber-500">
-                </div>
-                <div id="adminSecretFieldContainer" class="hidden">
-                    <label class="block text-[10px] font-bold font-mono uppercase tracking-wider text-rose-400 text-rose-400 mb-1">Admin Code Passphrase</label>
-                    <input type="password" id="authAdminSecretInput" placeholder="Enter system administrative key" class="w-full text-sm bg-rose-950/40 border border-rose-900/40 p-2.5 rounded-xl text-white focus:outline-rose-500">
+                    <label class="block text-[10px] font-bold font-mono uppercase tracking-wider text-slate-400 mb-1">Display Handle</label>
+                    <input type="text" id="authUsernameInput" maxlength="32" placeholder="e.g., Builder or your name" class="w-full text-sm bg-slate-950 border border-slate-800 p-2.5 rounded-xl text-white focus:outline-amber-500">
                 </div>
             </div>
 
             <div class="pt-2 space-y-2">
-                <button onclick="executeAuthenticationPipeline()" id="modalExecutionBtn" class="w-full bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 text-sm font-bold py-2.5 rounded-xl transition-all cursor-pointer shadow-sm">Authenticate Profile</button>
+                <button onclick="executeAuthenticationPipeline()" id="modalExecutionBtn" class="w-full bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 text-sm font-bold py-2.5 rounded-xl transition-all cursor-pointer shadow-sm">Save &amp; Use Local Profile</button>
                 <div class="flex justify-between items-center text-xs pt-1">
-                    <span onclick="loginAsGuestUser()" class="text-slate-400 hover:text-white cursor-pointer font-medium underline">Login as Guest</span>
-                    <p id="modalToggleFooterText" class="text-slate-500 font-medium">New? <span onclick="toggleAuthModalFlow('register')" class="text-amber-500 hover:underline cursor-pointer font-bold">Create Account</span></p>
+                    <span onclick="loginAsGuestUser()" class="text-slate-400 hover:text-white cursor-pointer font-medium underline">Continue as Guest</span>
+                    <p id="modalToggleFooterText" class="text-slate-500 font-medium">Local device only</p>
                 </div>
             </div>
         </div>
@@ -3243,8 +3182,7 @@
             { id: 'smalltalk2me', name: 'SmallTalk2Me speaking simulator', category: 'Learning', useCase: 'Track pronunciation accuracy, speak with interactive AI avatars, and get instant feedback on verbal filler words during mock pitches.', price: 'Free Tier / $15 Pro', prompt: 'Practice answering a client inquiry for custom website development and analyze grammar usage.', risk: 'Audio streams are recorded and stored on servers; avoid stating private customer client variables.', source: 'https://smalltalk2me.com' },
             { id: 'wapi', name: 'WAPI API Gateway', category: 'Messaging', useCase: 'Send automated message updates, templates, and dynamic attachments over a serverless WhatsApp API configuration.', price: 'Free Sandbox / Paid Plans', prompt: 'Trigger a WhatsApp template alert to this number when a lead logs a priority support ticket.', risk: 'Requires strict compliance verification. Never send unverified broadcasts to unsolicited target contacts.', source: 'https://wapi.co' },
             { id: 'useai', name: 'Use.AI (Use AI) Multi-Model Workspace', category: 'Assistant', useCase: 'Access 25+ advanced AI models (GPT, Claude, Gemini, Grok) within a unified file-grounded custom workspace.', price: 'Free Trial / Paid Plans', prompt: 'Compare outputs from Claude 3.5 Sonnet and GPT-4o on the attached product specifications.', risk: 'Confirm workspace data sharing policies and verify billing options during trials.', source: 'https://use.ai' },
-            { id: 'antigravity', name: 'Google Antigravity Code Orchestrator', category: 'Coding', useCase: 'Specialized agentic programming intelligence designed to analyze dependencies, write edits, and automatically heal script syntax structures.', price: 'DeepMind Engine / Internal', prompt: 'Analyze the HTML script tags for any missing closing braces or syntax gaps.', risk: 'Ensure file path bounds are strict and prevent writing keys to plain public logs.', source: 'https://deepmind.google' },
-            { id: 'geminispark', name: 'Google Gemini Spark', category: 'Research', useCase: 'Advanced cognitive model executing real-time reasoning, prompt crafting, and context synthesis across live database pools.', price: 'Free Core Quotas / API', prompt: 'Summarize all 80 tools inside the workspace database and generate custom pipeline integrations.', risk: 'Verify prompt parameters are well-structured to avoid hallucinatory loop patterns.', source: 'https://deepmind.google/gemini' },
+            { id: 'googleaistudio', name: 'Google AI Studio', category: 'Coding', useCase: 'Web-based prototyping environment and API key portal for testing Gemini models, structured outputs, and system instructions.', price: 'Free Quotas / Pay-as-you-go API', prompt: 'Generate a structured JSON schema and test prompt instructions for summarizing research notes.', risk: 'Avoid pasting confidential production secrets into free-tier browser playgrounds without reviewing terms.', source: 'https://aistudio.google.com' },
             { id: 'codex', name: 'OpenAI Codex Engine', category: 'Coding', useCase: 'Translates natural language prompts directly into clean, functional code, serving as the foundational engine for early AI pairing tools.', price: 'Developer API Access', prompt: 'Generate a Python function to parse JSON files recursively and flatten nested key arrays.', risk: 'Legacy model deprecated in favor of newer GPT-4o systems; verify output for efficiency gaps.', source: 'https://openai.com/blog/openai-codex' },
             { id: 'githubcopilot', name: 'GitHub Copilot Extension', category: 'Coding', useCase: 'Real-time inline AI code completion extension for editors like VS Code, JetBrains, and Neovim.', price: 'Free Trial / $10 Monthly', prompt: 'Write a TypeScript interface for user registration inputs with validation.', risk: 'Potential code duplication or licensing conflicts; verify proprietary snippets.', source: 'https://github.com/features/copilot' },
             { id: 'tabnine', name: 'Tabnine AI Code Assistant', category: 'Coding', useCase: 'Context-aware code completion extension that runs locally or in the cloud to suggest next-line predictions.', price: 'Free Tier / $12 Pro', prompt: 'Create a utility function to format Unix timestamps into local date strings.', risk: 'Local models require decent CPU memory allocations to prevent typing latency.', source: 'https://tabnine.com' },
@@ -3255,7 +3193,6 @@
             { id: 'consensus', name: 'Consensus.app Research', category: 'Research', useCase: 'AI-powered search engine that finds evidence-based answers directly from peer-reviewed scientific research papers.', price: 'Free Tier / $9.99 Premium', prompt: 'What is the scientific consensus on the cognitive effects of micro-breaks during focus sessions?', risk: 'Always verify paper publication status and citations count to gauge empirical validity.', source: 'https://consensus.app' },
             { id: 'litmaps', name: 'Litmaps Visualization', category: 'Research', useCase: 'Discover scientific literature through interactive citation maps and visual connection graphs between academic papers.', price: 'Free Tier / Paid Monthly', prompt: 'Generate a citation map for the foundational papers on Retrieval-Augmented Generation.', risk: 'Citation counts can favor older papers; verify recent publications manually for current consensus.', source: 'https://www.litmaps.com' },
             { id: 'elicit', name: 'Elicit Research Assistant', category: 'Research', useCase: 'Analyze and synthesize scientific literature by extracting data, summarizing papers, and finding key themes across study cohorts.', price: 'Free Credits / Paid Tiers', prompt: 'Summarize the methodologies and sample sizes used across these five uploaded PDF studies.', risk: 'Extracted parameters can occasionally misinterpret statistical negative flags; check manually.', source: 'https://elicit.com' },
-            { id: 'annasarchive', name: 'Anna\'s Archive Shadow Library', category: 'Research', useCase: 'Unified search engine tracking metadata across shadow libraries for books, papers, and academic files.', price: 'Free / Donations Open', prompt: 'Locate metadata and public domain files matching this citation record identifier.', risk: 'Verify copyright compliance laws and local institutional regulations before downloading files.', source: 'https://annas-archive.li' },
             { id: 'multi', name: 'Multi.app Collaboration', category: 'Productivity', useCase: 'Ultra-fast screen sharing and collaborative multiplayer control rooms built for remote engineering teams.', price: 'Free Tier / Pro Plans', prompt: 'Share cursor focus across three local workspace terminals to run joint debugging loops.', risk: 'Enforce strict session credentials to ensure guest remote access remains containerized.', source: 'https://multi.app' },
             { id: 'grok', name: 'Grok 3 (xAI)', category: 'Assistant', useCase: 'Conversational AI assistant with real-time web access, visual understanding, and deep reasoning models.', price: 'Premium / Free options', prompt: 'Analyze the latest tech community feedback on xAI\'s open-weights release from last night.', risk: 'Real-time social media data feeds can contain high noise ratios; verify breaking facts.', source: 'https://grok.com' },
             { id: 'groqcloud', name: 'GroqCloud Developer Suite', category: 'Coding', useCase: 'Developer platform offering ultra-low latency, high-speed API endpoints powered by LPU inference engines.', price: 'Pay-as-you-go API Metering', prompt: 'Deploy a chat completion call to Llama-3-70b with temperature set to 0.2 using Python.', risk: 'Set rate limits and alert thresholds inside your Groq console to control API usage billing.', source: 'https://console.groq.com' },
@@ -3386,9 +3323,28 @@
             { title: 'AGI & Superalignment Governance Specialist', effort: 'High (System 2 evaluation & formal safety verification)', time: '3 - 7 days vetting', ceiling: '$85 - $175 / hr', action: 'Audit recursive reasoning models, test-time compute scaling safety guardrails, and agentic autonomy boundaries to prevent unintended autonomous actions or tool escalation.', risk: 'Requires comprehensive knowledge of formal alignment verification, sandbox isolation, and model red-teaming.', link: 'https://www.upwork.com' },
         ];
 
+        // --- XSS & URL SANITIZATION HELPERS ---
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeHttpUrl(url) {
+            try {
+                const parsed = new URL(String(url || ''));
+                return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '#';
+            } catch (e) {
+                return '#';
+            }
+        }
+
         // --- CORE STATE INFRASTRUCTURE ENGINE ---
         let systemConfigOverrides = {
-            bannerText: `Hugging Face Ecosystem Core online: Tracking ${TOOL_DATA.length} Platforms, Open Weights Benchmarks, and smolagents Code Sandbox Environments.`,
+            bannerText: `<strong>AI Pulse Hub Catalog:</strong> Tracking ${TOOL_DATA.length} platforms across ${new Set(TOOL_DATA.map(t => t.category)).size} categories, plus ${WORKFLOWS_DATA.length} guided workflows.`,
             rankTitle: "Systems Architect Mastery"
         };
 
@@ -3518,7 +3474,7 @@
             localStorage.setItem('ai_provider', provider);
             localStorage.setItem('ai_api_key', apiKey);
             alert("System settings saved successfully.");
-            closeSettingsModal();
+            updateGatewayStatusIndicator(); closeSettingsModal();
             refreshWorkspaceDataDisplays();
         }
 
@@ -3622,7 +3578,7 @@ _Offline mode — connected to site knowledge base. Add a BYOK key in ⚙ Settin
                 const cats = [...new Set(TOOL_DATA.map(t => t.category))];
                 return `🧠 **AI Pulse Hub — Knowledge Base Overview**
 
-This hub is your all-in-one AI ecosystem navigator powered by the **AI Pulse Hub "Hours → Seconds"** framework.
+This hub is a client-side workspace organizing AI tools, guided workflows, stacks, and opportunity paths locally in your browser.
 
 **What's inside:**
 • **${TOOL_DATA.length} AI Tools** across ${cats.length} categories: ${cats.join(', ')}
@@ -4088,51 +4044,38 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
             document.documentElement.classList.add(`theme-${savedTheme}`);
             if (isDark) document.documentElement.classList.add('dark');
 
-            if(localStorage.getItem('ai_pulse_v10_overrides_key')) {
-                systemConfigOverrides = JSON.parse(localStorage.getItem('ai_pulse_v10_overrides_key'));
-                // Always migrate any cached "N Platforms" count to the live TOOL_DATA count.
-                if (systemConfigOverrides.bannerText) {
-                    const livePlatformCount = TOOL_DATA.length;
-                    systemConfigOverrides.bannerText = systemConfigOverrides.bannerText.replace(
-                        /\b\d+\s+Platforms\b/g,
-                        `${livePlatformCount} Platforms`
-                    );
-                    localStorage.setItem('ai_pulse_v10_overrides_key', JSON.stringify(systemConfigOverrides));
-                }
-                document.getElementById('globalBannerText').innerHTML = systemConfigOverrides.bannerText;
-            }
-
             try {
-                if (!localStorage.getItem('ai_pulse_v10_vault')) {
-                    globalUserRegistry = {
-                        'admin': { username: 'admin', passwordHash: btoa('admin123'), xp: 820, streak: 31, role: 'admin', progress: {} },
-                        'architect': { username: 'architect', passwordHash: btoa('pass123'), xp: 180, streak: 3, role: 'user', progress: {} }
-                    };
-                    localStorage.setItem('ai_pulse_v10_vault', JSON.stringify(globalUserRegistry));
-                } else {
-                    globalUserRegistry = JSON.parse(localStorage.getItem('ai_pulse_v10_vault'));
+                const storedProfiles = localStorage.getItem('ai_pulse_v11_profiles');
+                globalUserRegistry = storedProfiles ? JSON.parse(storedProfiles) : {};
+                // Strip any legacy seeded admin/password entries if present from older browser state
+                let cleaned = false;
+                for (const key of Object.keys(globalUserRegistry)) {
+                    if (globalUserRegistry[key] && ('passwordHash' in globalUserRegistry[key] || globalUserRegistry[key].role === 'admin')) {
+                        if (key === 'admin' || key === 'architect') {
+                            delete globalUserRegistry[key];
+                        } else {
+                            delete globalUserRegistry[key].passwordHash;
+                            globalUserRegistry[key].role = 'local';
+                        }
+                        cleaned = true;
+                    }
                 }
+                if (cleaned) {
+                    localStorage.setItem('ai_pulse_v11_profiles', JSON.stringify(globalUserRegistry));
+                }
+                localStorage.removeItem('ai_pulse_v10_vault');
             } catch (e) {
-                localStorage.clear();
-                location.reload();
+                globalUserRegistry = {};
             }
 
             const cachedSessionUser = sessionStorage.getItem('ai_pulse_v10_active_session_user');
-            let isFirstTime = false;
-            if (cachedSessionUser === 'Guest') {
-                activeSessionUser = { username: 'Guest Partner', xp: 60, streak: 1, role: 'guest', progress: {} };
-                closeAuthModal();
-            } else if (cachedSessionUser && globalUserRegistry[cachedSessionUser]) {
+            if (cachedSessionUser && cachedSessionUser !== 'Guest' && globalUserRegistry[cachedSessionUser]) {
                 activeSessionUser = globalUserRegistry[cachedSessionUser];
-                closeAuthModal();
             } else {
-                activeSessionUser = { username: 'Guest Partner', xp: 120, streak: 1, role: 'guest', progress: {} };
+                activeSessionUser = { username: 'Guest Partner', xp: 60, streak: 1, role: 'guest', progress: {} };
                 sessionStorage.setItem('ai_pulse_v10_active_session_user', 'Guest');
-                isFirstTime = true;
             }
-
-            document.getElementById('adminBannerTextUpdateInput').value = systemConfigOverrides.bannerText;
-            document.getElementById('adminRankTitleUpdateInput').value = systemConfigOverrides.rankTitle;
+            closeAuthModal();
 
             renderSidebarAuthenticationControls();
             refreshWorkspaceDataDisplays();
@@ -4142,57 +4085,31 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
             // Initialize Lexicon Simulators
             updateHwSliders();
             runHardwareCalculation();
-
-
-            if (isFirstTime) {
-                launchAuthModalPopup('login');
-            }
         }
 
         function renderSidebarAuthenticationControls() {
             const card = document.getElementById('sidebarAuthCard');
+            if (!card) return;
             if (activeSessionUser && activeSessionUser.role !== 'guest') {
-                let badge = activeSessionUser.role === 'admin' ? '<span class="bg-rose-500/10 text-rose-700 dark:text-rose-400 text-[9px] font-bold px-1.5 py-0.5 border border-rose-500/25 dark:border-rose-900/40 rounded-sm block w-fit mt-1 uppercase tracking-wider font-mono">System Admin</span>' : '<span class="bg-amber-500/10 text-amber-800 dark:text-amber-400 text-[9px] font-bold px-1.5 py-0.5 border border-amber-500/25 dark:border-amber-500/30 rounded-sm block w-fit mt-1 uppercase tracking-wider font-mono">Verified User</span>';
+                const safeName = escapeHtml(activeSessionUser.username);
+                const safeInitial = escapeHtml(activeSessionUser.username.charAt(0).toUpperCase());
                 card.innerHTML = `
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-lg bg-stone-100 dark:bg-slate-900 border border-stone-200 dark:border-slate-800 text-amber-700 dark:text-amber-400 flex items-center justify-center font-bold text-xs shadow-2xs">${activeSessionUser.username.charAt(0).toUpperCase()}</div>
+                        <div class="w-8 h-8 rounded-lg bg-stone-100 dark:bg-slate-900 border border-stone-200 dark:border-slate-800 text-amber-700 dark:text-amber-400 flex items-center justify-center font-bold text-xs shadow-2xs">${safeInitial}</div>
                         <div class="truncate flex-1">
-                            <h4 class="text-xs font-bold text-stone-900 dark:text-white truncate">${activeSessionUser.username}</h4>
-                            ${badge}
+                            <h4 class="text-xs font-bold text-stone-900 dark:text-white truncate">${safeName}</h4>
+                            <span class="bg-amber-500/10 text-amber-800 dark:text-amber-400 text-[9px] font-bold px-1.5 py-0.5 border border-amber-500/25 dark:border-amber-500/30 rounded-sm block w-fit mt-1 uppercase tracking-wider font-mono">Local Profile</span>
                         </div>
                     </div>
-                    <button onclick="terminateActiveUserSession()" class="w-full border border-stone-200 dark:border-slate-800 hover:bg-stone-50 dark:hover:bg-slate-900 text-rose-600 dark:text-rose-400 font-bold text-[11px] py-1.5 rounded-lg transition-colors cursor-pointer text-center block mt-2">Sign Out</button>
+                    <button onclick="terminateActiveUserSession()" class="w-full border border-stone-200 dark:border-slate-800 hover:bg-stone-50 dark:hover:bg-slate-900 text-rose-600 dark:text-rose-400 font-bold text-[11px] py-1.5 rounded-lg transition-colors cursor-pointer text-center block mt-2">Switch to Guest</button>
                 `;
             } else {
                 card.innerHTML = `
                     <div class="text-center space-y-2">
                         <div class="bg-stone-100 dark:bg-slate-950 text-stone-700 dark:text-slate-300 text-[10px] font-bold px-2.5 py-1 rounded-xl border border-stone-200 dark:border-slate-900 font-mono">Guest Session Active</div>
-                        <div class="grid grid-cols-2 gap-1.5">
-                            <button onclick="launchAuthModalPopup('login')" class="bg-amber-500 hover:bg-amber-600 text-stone-950 text-[11px] font-bold py-1.5 rounded-lg transition-colors cursor-pointer">Sign In</button>
-                            <button onclick="launchAuthModalPopup('register')" class="border border-stone-200 dark:border-slate-800 hover:bg-stone-50 dark:hover:bg-slate-900 text-stone-700 dark:text-slate-300 text-[11px] font-bold py-1.5 rounded-lg transition-colors cursor-pointer">Register</button>
-                        </div>
+                        <button onclick="launchAuthModalPopup('profile')" class="w-full bg-amber-500 hover:bg-amber-600 text-stone-950 text-[11px] font-bold py-1.5 rounded-lg transition-colors cursor-pointer">Set Local Profile</button>
                     </div>
                 `;
-            }
-
-            if (activeSessionUser && activeSessionUser.role === 'admin') {
-                document.getElementById('navAdminBtn').classList.remove('hidden');
-                document.getElementById('navAdminBtn').classList.add('flex');
-            } else {
-                document.getElementById('navAdminBtn').classList.remove('flex');
-                document.getElementById('navAdminBtn').classList.add('hidden');
-            }
-        }
-
-
-
-        function handleUsernameInputChange() {
-            const username = document.getElementById('authUsernameInput').value.trim().toLowerCase();
-            const secretContainer = document.getElementById('adminSecretFieldContainer');
-            if (username === 'admin') {
-                secretContainer.classList.remove('hidden');
-            } else {
-                secretContainer.classList.add('hidden');
             }
         }
 
@@ -4203,99 +4120,51 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
             renderSidebarAuthenticationControls();
             refreshWorkspaceDataDisplays();
             switchTab('dashboard');
-            // Reset hours to 0 for guest — guests never inherit previous totals
             window.aipulseHoursSaved?.onAuthChange('guest', 'guest');
         }
 
         function launchAuthModalPopup(mode) {
-            modalModeFlowState = mode;
-            document.getElementById('authUsernameInput').value = '';
-            document.getElementById('authPasswordInput').value = '';
-            document.getElementById('authAdminSecretInput').value = '';
-            
-            const titleNode = document.getElementById('modalFlowTitle');
-            const buttonNode = document.getElementById('modalExecutionBtn');
-            const footerNode = document.getElementById('modalToggleFooterText');
-            const secretContainer = document.getElementById('adminSecretFieldContainer');
-
-            buttonNode.className = "w-full bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-stone-950 text-sm font-bold py-2.5 rounded-xl transition-all cursor-pointer shadow-sm";
-
-            if (mode === 'register') {
-                titleNode.innerText = "Create Hub Account";
-                buttonNode.innerText = "Finalize Registration";
-                footerNode.innerHTML = `Registered? <span onclick="toggleAuthModalFlow('login')" class="text-amber-500 hover:underline cursor-pointer font-bold">Sign In</span>`;
-                secretContainer.classList.add('hidden');
-            } else {
-                titleNode.innerText = "Identity Verification";
-                buttonNode.innerText = "Authenticate Profile";
-                footerNode.innerHTML = `New? <span onclick="toggleAuthModalFlow('register')" class="text-amber-500 hover:underline cursor-pointer font-bold">Create Account</span>`;
-                handleUsernameInputChange();
-            }
+            modalModeFlowState = 'profile';
+            const input = document.getElementById('authUsernameInput');
+            if (input) input.value = (activeSessionUser && activeSessionUser.role !== 'guest') ? activeSessionUser.username : '';
 
             document.getElementById('authModalOverlay').classList.remove('hidden');
             document.getElementById('authModalOverlay').classList.add('flex');
         }
 
         function toggleAuthModalFlow(targetMode) { launchAuthModalPopup(targetMode); }
-        // FIX MODAL DISPLAY CLASS PATHWAY
         function closeAuthModal() { document.getElementById('authModalOverlay').className = "fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4"; }
 
         function executeAuthenticationPipeline() {
-            const username = document.getElementById('authUsernameInput').value.trim().toLowerCase();
-            const password = document.getElementById('authPasswordInput').value.trim();
-            const adminSecret = document.getElementById('authAdminSecretInput').value.trim();
-
-            if (!username || !password) {
-                alert("Fields cannot remain blank.");
+            const rawHandle = document.getElementById('authUsernameInput').value.trim();
+            if (!rawHandle) {
+                alert("Please enter a display handle or click Continue as Guest.");
                 return;
             }
-
-            if (modalModeFlowState === 'register') {
-                if (globalUserRegistry[username]) {
-                    alert("Username already taken.");
-                    return;
-                }
-                globalUserRegistry[username] = { username: username, passwordHash: btoa(password), xp: 120, streak: 1, role: 'user', progress: {} };
-                localStorage.setItem('ai_pulse_v10_vault', JSON.stringify(globalUserRegistry));
-                alert("Account created. Please proceed to sign in.");
-                launchAuthModalPopup('login');
-            } else {
-                if (!globalUserRegistry[username] || globalUserRegistry[username].passwordHash !== btoa(password)) {
-                    alert("Invalid credentials fields.");
-                    return;
-                }
-                if (username === 'admin' && adminSecret !== 'pulse2026') {
-                    alert("Administrative passphrase invalid.");
-                    return;
-                }
-                activeSessionUser = globalUserRegistry[username];
-                sessionStorage.setItem('ai_pulse_v10_active_session_user', username);
-                closeAuthModal();
-                renderSidebarAuthenticationControls();
-                refreshWorkspaceDataDisplays();
-                switchTab('dashboard');
-                // Load this user's personal hours-saved history
-                window.aipulseHoursSaved?.onAuthChange(username, activeSessionUser.role);
+            const key = rawHandle.toLowerCase();
+            if (!globalUserRegistry[key]) {
+                globalUserRegistry[key] = { username: rawHandle, xp: 60, streak: 1, role: 'local', progress: {} };
             }
+            localStorage.setItem('ai_pulse_v11_profiles', JSON.stringify(globalUserRegistry));
+            activeSessionUser = globalUserRegistry[key];
+            sessionStorage.setItem('ai_pulse_v10_active_session_user', key);
+            closeAuthModal();
+            renderSidebarAuthenticationControls();
+            refreshWorkspaceDataDisplays();
+            switchTab('dashboard');
+            window.aipulseHoursSaved?.onAuthChange(key, 'local');
         }
 
         function terminateActiveUserSession() {
             sessionStorage.removeItem('ai_pulse_v10_active_session_user');
-            activeSessionUser = { username: 'Guest Partner', xp: 120, streak: 1, role: 'guest', progress: {} };
+            activeSessionUser = { username: 'Guest Partner', xp: 60, streak: 1, role: 'guest', progress: {} };
             sessionStorage.setItem('ai_pulse_v10_active_session_user', 'Guest');
             renderSidebarAuthenticationControls();
             refreshWorkspaceDataDisplays();
-            launchAuthModalPopup('login');
-            // Revert hours counter to 0 for guest session
             window.aipulseHoursSaved?.onAuthChange('guest', 'guest');
         }
 
         function switchTab(tabId) {
-            if (tabId === 'admin' && (!activeSessionUser || activeSessionUser.role !== 'admin')) {
-                alert("Admin role clearance parameters missing.");
-                switchTab('dashboard');
-                return;
-            }
 
             if (tabId !== 'dashboard') {
                 setupPlaygroundInactiveState();
@@ -4315,18 +4184,10 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.className = "nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-sm text-stone-700 hover:bg-stone-100 hover:text-stone-950 dark:text-slate-300 dark:hover:bg-slate-900/50 dark:hover:text-white border border-transparent text-left cursor-pointer transition-all";
-                if (btn.id === 'navAdminBtn' && (!activeSessionUser || activeSessionUser.role !== 'admin')) {
-                    btn.classList.add('hidden');
-                    btn.classList.remove('flex');
-                }
             });
             const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
             if (activeBtn) {
-                if(tabId === 'admin') {
-                    activeBtn.className = "nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-sm bg-rose-500/10 text-rose-800 border border-rose-500/35 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-900/40 text-left cursor-pointer transition-all";
-                } else {
-                    activeBtn.className = "nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-sm bg-amber-500/10 text-amber-800 border border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/35 text-left cursor-pointer transition-all";
-                }
+                activeBtn.className = "nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-sm bg-amber-500/10 text-amber-800 border border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/35 text-left cursor-pointer transition-all";
             }
 
 
@@ -4382,7 +4243,6 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
             renderReadyStacksSuite();
             initWorkflowsMenuIndex();
             renderOpportunityRadarGrid();
-            renderAdminAuditDatabaseTable();
         }
 
         function renderDashboardIdentityHeaderBar() {
@@ -4404,45 +4264,27 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
 
             container.innerHTML = `
                 <div class="flex items-center gap-4 md:col-span-1">
-                    <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 text-cyan-400 font-bold flex items-center justify-center text-lg uppercase shadow-2xs">${name.charAt(0)}</div>
+                    <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 text-cyan-400 font-bold flex items-center justify-center text-lg uppercase shadow-2xs">${escapeHtml(name.charAt(0))}</div>
                     <div>
-                        <h3 class="font-bold text-white text-base leading-tight">${name}</h3>
-                        <p class="text-slate-400 text-xs mt-0.5">${rank}</p>
+                        <h3 class="font-bold text-white text-base leading-tight">${escapeHtml(name)}</h3>
+                        <p class="text-slate-400 text-xs mt-0.5">${escapeHtml(rank)}</p>
                     </div>
                 </div>
                 <div class="border-t pt-3 md:border-t-0 md:pt-0 md:border-l border-slate-800/40 dark:border-slate-800 md:pl-4 flex flex-col justify-center">
-                    <span class="text-slate-500 text-[9px] font-bold font-mono uppercase tracking-wider block">Progression Registry</span>
-                    <span class="text-base font-bold text-slate-200 mt-0.5">${activeSessionUser ? activeSessionUser.xp : 0} XP Pool</span>
+                    <span class="text-slate-500 text-[9px] font-bold font-mono uppercase tracking-wider block">Local Progress Points</span>
+                    <span class="text-base font-bold text-slate-200 mt-0.5">${activeSessionUser ? activeSessionUser.xp : 0} XP</span>
                 </div>
                 <div class="border-t pt-3 md:border-t-0 md:pt-0 md:border-l border-slate-800/40 dark:border-slate-800 md:pl-4 flex flex-col justify-center">
-                    <span class="text-slate-500 text-[9px] font-bold font-mono uppercase tracking-wider block">Active Pipeline Checkpoints</span>
-                    <span class="text-base font-bold text-emerald-400 mt-0.5">${finishedWorkflowsCount} Verified Tasks</span>
+                    <span class="text-slate-500 text-[9px] font-bold font-mono uppercase tracking-wider block">Active Workflow Checklists</span>
+                    <span class="text-base font-bold text-emerald-400 mt-0.5">${finishedWorkflowsCount} Started</span>
                 </div>
             `;
         }
 
-        function commitAdminGlobalSystemConfigurationOverrides() {
-            const bannerText = document.getElementById('adminBannerTextUpdateInput').value.trim();
-            const rankTitle = document.getElementById('adminRankTitleUpdateInput').value.trim();
-
-            if(!bannerText || !rankTitle) {
-                alert("Overrides updates strings parameters cannot remain empty.");
-                return;
-            }
-
-            systemConfigOverrides.bannerText = bannerText;
-            systemConfigOverrides.rankTitle = rankTitle;
-
-            localStorage.setItem('ai_pulse_v10_overrides_key', JSON.stringify(systemConfigOverrides));
-            document.getElementById('globalBannerText').innerHTML = bannerText;
-            alert("Administrative parameter configurations updated smoothly.");
-            refreshWorkspaceDataDisplays();
-        }
-
         function syncActiveSessionUserMetricsBackToStorageHub() {
             if (activeSessionUser && activeSessionUser.role !== 'guest') {
-                globalUserRegistry[activeSessionUser.username] = activeSessionUser;
-                localStorage.setItem('ai_pulse_v10_vault', JSON.stringify(globalUserRegistry));
+                globalUserRegistry[activeSessionUser.username.toLowerCase()] = activeSessionUser;
+                localStorage.setItem('ai_pulse_v11_profiles', JSON.stringify(globalUserRegistry));
             }
         }
 
@@ -4457,16 +4299,14 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
             btn.innerHTML = `<span class="inline-block w-3 h-3 rounded-full border-2 border-stone-950 border-t-transparent animate-spin mr-1.5"></span> Executing Agent...`;
 
             const logs = [
-                { text: "[SYSTEM] Booting isolated sandbox container...", delay: 0, color: "text-slate-500" },
-                { text: "[SYSTEM] Sandbox active. Resolving smolagents dependency layers...", delay: 800, color: "text-slate-400" },
-                { text: "[ENGINE] Loaded model engine: HuggingFace (Qwen/Qwen2.5-Coder-32B-Instruct)", delay: 1600, color: "text-violet-400" },
-                { text: "[AGENT] Task query received: 'Fetch metrics.'", delay: 2400, color: "text-amber-400" },
-                { text: "[AGENT] Generated executable script snippet:", delay: 3200, color: "text-amber-400" },
-                { text: "   >>> import requests; print(requests.get('https://api.pulsehub.os/telemetry').json())", delay: 3600, color: "text-slate-500 font-mono" },
-                { text: "[SANDBOX] Executing Python runtime inside code frame...", delay: 4200, color: "text-slate-400" },
-                { text: "[SANDBOX] stdout: {'latency_ms': 14, 'throughput_sec': '1.2M', 'status': 'stable'}", delay: 5000, color: "text-amber-500 font-mono" },
-                { text: "[AGENT] Code run complete. Successfully fetched and parsed telemetry metrics.", delay: 5800, color: "text-amber-400" },
-                { text: "[SYSTEM] Verification passed. Telemetry indices synchronized. +30 XP awarded!", delay: 6500, color: "text-amber-500 font-bold" }
+                { text: "[DEMO SIMULATION] Preparing illustrated smolagents walkthrough...", delay: 0, color: "text-slate-500" },
+                { text: "[DEMO] Initializing local Python AST code-agent pattern...", delay: 800, color: "text-slate-400" },
+                { text: "[DEMO] Example target model: Qwen/Qwen2.5-Coder-32B-Instruct", delay: 1600, color: "text-violet-400" },
+                { text: "[DEMO] Task prompt: 'Summarize metrics.'", delay: 2400, color: "text-amber-400" },
+                { text: "[DEMO] Illustrated code step:", delay: 3200, color: "text-amber-400" },
+                { text: "   >>> records = [{'latency_ms': 18, 'items': 142}]; print(sum(r['items'] for r in records))", delay: 3600, color: "text-slate-500 font-mono" },
+                { text: "[DEMO] Sample stdout: 142", delay: 4600, color: "text-amber-500 font-mono" },
+                { text: "[DEMO] Simulated walkthrough finished. +30 local XP added.", delay: 5400, color: "text-amber-500 font-bold" }
             ];
 
             logs.forEach(log => {
@@ -4477,7 +4317,7 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
                     history.appendChild(line);
                     terminal.scrollTop = terminal.scrollHeight;
                     
-                    if (log.delay === 6500) {
+                    if (log.delay === 5400) {
                         btn.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-amber-500"></i> Execution Verified`;
                         btn.className = "w-full bg-amber-500/10 border border-amber-500/20 text-amber-500 dark:text-amber-400 font-bold text-xs py-3 rounded-xl transition-all flex items-center justify-center gap-2 cursor-not-allowed mt-4";
                         lucide.createIcons();
@@ -4751,7 +4591,7 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
             list.innerHTML = WORKFLOWS_DATA.map(w => {
                 return `
                     <button onclick="activateWorkflowTrack('${w.id}')" id="wf-link-${w.id}" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:hover:bg-slate-950 hover:text-stone-900 dark:hover:text-white dark:text-slate-300 transition-all flex items-center justify-between group cursor-pointer">
-                        <span class="truncate pr-2">${w.name}</span><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-600 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        <span class="truncate pr-2">${escapeHtml(w.name)}</span><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-600 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
                     </button>
                 `;
             }).join('');
@@ -4768,14 +4608,14 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
 
             document.getElementById('workflowActiveRunnerFrame').innerHTML = `
                 <div class="space-y-6">
-                    <div><span class="text-[10px] font-mono uppercase font-bold text-amber-500 flex items-center gap-1 mb-0.5"><i data-lucide="git-fork" class="w-3 h-3"></i> Core Pipeline Sequencer</span><h3 class="text-base font-bold text-slate-900 dark:text-white tracking-wide">${wf.name}</h3><p class="text-slate-500 text-xs mt-0.5">${wf.desc}</p></div>
+                    <div><span class="text-[10px] font-mono uppercase font-bold text-amber-500 flex items-center gap-1 mb-0.5"><i data-lucide="git-fork" class="w-3 h-3"></i> Core Pipeline Sequencer</span><h3 class="text-base font-bold text-slate-900 dark:text-white tracking-wide">${escapeHtml(wf.name)}</h3><p class="text-slate-500 text-xs mt-0.5">${escapeHtml(wf.desc)}</p></div>
                     <div class="space-y-2.5">
                         ${wf.steps.map((step, idx) => {
                             let checked = progress[idx];
                             return `
                                 <div class="flex items-start gap-3 p-3 rounded-xl border border-stone-200 dark:border-slate-800 transition-all ${checked ? 'bg-stone-100/50 dark:bg-slate-950/40 line-through text-stone-400 dark:text-slate-500 font-medium' : 'bg-white dark:bg-slate-950/65 shadow-2xs'}">
-                                    <input type="checkbox" onchange="toggleWorkflowProgressStepIndex('${wf.id}', ${idx})" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded cursor-pointer accent-amber-500 border-slate-700 bg-slate-900 shrink-0">
-                                    <p class="text-xs text-stone-800 dark:text-slate-300 leading-relaxed"><span class="font-bold font-mono text-[9px] text-stone-500 dark:text-slate-400 block tracking-wider uppercase mb-0.5">Execution Step 0${idx+1}</span>${step}</p>
+                                    <input type="checkbox" onchange="toggleWorkflowProgressStepIndex('${escapeHtml(wf.id)}', ${idx})" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded cursor-pointer accent-amber-500 border-slate-700 bg-slate-900 shrink-0">
+                                    <p class="text-xs text-stone-800 dark:text-slate-300 leading-relaxed"><span class="font-bold font-mono text-[9px] text-stone-500 dark:text-slate-400 block tracking-wider uppercase mb-0.5">Execution Step 0${idx+1}</span>${escapeHtml(step)}</p>
                                 </div>
                             `;
                         }).join('')}
@@ -4892,42 +4732,7 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
             }
         }
 
-        function renderAdminAuditDatabaseTable() {
-            const countNode = document.getElementById('adminTotalUsersCount');
-            const tbody = document.getElementById('adminUsersTableBody');
-            if(!countNode || !tbody) return;
- 
-            const registryKeys = Object.keys(globalUserRegistry);
-            countNode.innerText = `${registryKeys.length} Accounts Logged`;
- 
-            tbody.innerHTML = registryKeys.map(k => {
-                const u = globalUserRegistry[k];
-                return `
-                    <tr class="hover:bg-slate-950/20 transition-colors text-slate-400 border-b border-panel font-medium">
-                        <td class="p-3.5 font-semibold text-slate-800 dark:text-white flex items-center gap-2">
-                            <i data-lucide="user" class="w-3.5 h-3.5 text-slate-500"></i> ${u.username}
-                        </td>
-                        <td class="p-3.5 font-mono text-[10px] uppercase"><span class="bg-slate-950 text-slate-400 border border-panel px-2 py-0.5 rounded font-bold">${u.role}</span></td>
-                        <td class="p-3.5"><span class="text-amber-600 dark:text-amber-400 font-bold font-mono">${u.xp} XP Balance</span></td>
-                        <td class="p-3.5 text-right">
-                            <button onclick="adminPurgeUserIdentityRecord('${u.username}')" class="font-bold px-2 py-1 rounded border transition-all text-xs ${u.username === 'admin' ? 'text-stone-400 dark:text-slate-600 cursor-not-allowed border-transparent bg-stone-100 dark:bg-slate-900' : 'text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 border-transparent hover:border-rose-500/20 cursor-pointer'}" ${u.username === 'admin' ? 'disabled title="Cannot delete admin"' : ''}>
-                                Purge Record
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
 
-        function adminPurgeUserIdentityRecord(targetUsername) {
-            if(targetUsername === 'admin') return;
-            if(confirm(`Data Privacy Action Notice: Erase ledger parameters for [${targetUsername}]?`)) {
-                delete globalUserRegistry[targetUsername];
-                localStorage.setItem('ai_pulse_v10_vault', JSON.stringify(globalUserRegistry));
-                refreshWorkspaceDataDisplays();
-            }
-        }
 
         function copySourceLink(link) {
             navigator.clipboard.writeText(link).then(() => showGlobalToast("Coordinate copied safely to hardware clipboard vector track.", "success"));
@@ -4966,7 +4771,8 @@ No API key configured. Add a BYOK key in Settings for AI-generated proposals.`;
             html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
             html = html.replace(/\*(.*?)\*/g, "<em>$1</em>");
             html = html.replace(/^\s*[-*]\s+(.*?)$/gm, "• $1<br>");
-            html = html.replace(/`(.*?)`/g, "<code class='bg-slate-950 px-1.5 py-0.5 rounded font-mono text-amber-400 text-[10px]'>$1</code>");
+            html = html.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+            html = html.replace(/`([^`]+)`/g, "<code class='bg-slate-950 px-1.5 py-0.5 rounded font-mono text-amber-400 text-[10px]'>$1</code>");
             html = html.replace(/\n/g, "<br>");
             return html;
         }
@@ -5153,10 +4959,14 @@ Answer using this site data first. Format responses with bullet points, bold too
             if (type === 'error') icon = '✗';
             if (type === 'warning') icon = '⚠';
 
-            toast.innerHTML = `
-                <span class="flex-shrink-0 font-bold">${icon}</span>
-                <div class="flex-1">${message}</div>
-            `;
+            const iconSpan = document.createElement('span');
+            iconSpan.className = 'flex-shrink-0 font-bold';
+            iconSpan.textContent = icon;
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex-1 whitespace-pre-line';
+            msgDiv.textContent = String(message ?? '').replace(/<br\s*\/?>/gi, '\n');
+            toast.appendChild(iconSpan);
+            toast.appendChild(msgDiv);
 
             container.appendChild(toast);
 
@@ -5346,10 +5156,7 @@ Answer using this site data first. Format responses with bullet points, bold too
 
                 if (currentPlaygroundScore > 0 && currentPlaygroundScore % 50 === 0 && activeSessionUser) {
                     activeSessionUser.xp += 15;
-                    if (globalUserRegistry[activeSessionUser.username]) {
-                        globalUserRegistry[activeSessionUser.username].xp = activeSessionUser.xp;
-                        localStorage.setItem('ai_pulse_v10_vault', JSON.stringify(globalUserRegistry));
-                    }
+                    syncActiveSessionUserMetricsBackToStorageHub();
                     refreshWorkspaceDataDisplays();
                     showGlobalToast("🧠 Cognitive Upgrade: +15 XP allocated.", "success");
                 }
@@ -6020,37 +5827,18 @@ Answer using this site data first. Format responses with bullet points, bold too
             );
         }
 
-        // --- GOOGLE DEEPMIND COGNITIVE SYNERGY FUNCTION ---
-        let hasSyncedSynergyCoreToday = false;
-        function triggerCognitiveSynergySync() {
-            if (hasSyncedSynergyCoreToday) {
-                showGlobalToast("DeepMind Synergy Core is already aligned and operating at peak bandwidth.", "warning");
-                return;
-            }
-
-            hasSyncedSynergyCoreToday = true;
+        // --- CLIENT-SIDE GATEWAY STATUS HELPER ---
+        function updateGatewayStatusIndicator() {
+            const badge = document.getElementById('gatewayStatusBadge');
             const statusEl = document.getElementById('synergyStatusText');
-            if (statusEl) {
-                statusEl.textContent = "Calibrating synaptic paths...";
-                statusEl.className = "text-[10px] font-mono text-amber-400 font-bold animate-pulse";
+            const provider = localStorage.getItem('ai_provider') || 'huggingface';
+            const hasKey = Boolean((localStorage.getItem('ai_api_key') || '').trim());
+            if (badge) {
+                badge.textContent = hasKey ? `BYOK Configured: ${provider.toUpperCase()}` : 'Local Search Default';
             }
-
-            setTimeout(() => {
-                if (statusEl) {
-                    statusEl.textContent = "Synergy Locked: 100%";
-                    statusEl.className = "text-[10px] font-mono text-emerald-400 font-bold";
-                }
-
-                if (activeSessionUser) {
-                    activeSessionUser.xp += 25;
-                    if (globalUserRegistry[activeSessionUser.username]) {
-                        globalUserRegistry[activeSessionUser.username].xp = activeSessionUser.xp;
-                        localStorage.setItem('ai_pulse_v10_vault', JSON.stringify(globalUserRegistry));
-                    }
-                    refreshWorkspaceDataDisplays();
-                    showGlobalToast("🧠 Google DeepMind Cognitive Synergy Synchronized!<br>Google Antigravity & Gemini Spark pathways aligned.<br>+25 XP points allocated to your registry.", "success");
-                }
-            }, 1200);
+            if (statusEl) {
+                statusEl.textContent = hasKey ? `Active Provider: ${provider}` : 'No key set — local search active';
+            }
         }
 
         // --- INTERACTIVE FORMULA LAB ---
@@ -6403,7 +6191,7 @@ Answer using this site data first. Format responses with bullet points, bold too
             badgeColor: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
             runtime: "Dedicated Cloud VM & Browser",
             trigger: "Proactive 24/7 Background Execution",
-            connectors: "4,000+ Apps (Gmail, Slack, Teams, Jira)",
+            connectors: "External App Ecosystem (Gmail, Slack, Teams, Jira)",
             description: "Always-on digital coworkers powered by GPT-6.2 Astra/Sol inside dedicated virtual computers. Collaborates in shared Spaces and messages proactively for approvals.",
             toolId: "gpt62astra",
             url: "https://openai.com"
@@ -6648,45 +6436,82 @@ Answer using this site data first. Format responses with bullet points, bold too
         } catch (e) {}
 
         if (ticker) {
+            ticker.replaceChildren();
             if (liveItems.length > 0) {
-                ticker.innerHTML = `<strong class="text-amber-300">Latest Open Signal:</strong> ${liveItems[0].title} &bull; <a href="${liveItems[0].url}" target="_blank" rel="noopener" class="text-amber-400 hover:underline font-medium">Read source <i data-lucide="external-link" class="w-2.5 h-2.5 inline"></i></a>`;
+                const strongLabel = document.createElement('strong');
+                strongLabel.className = 'text-amber-300';
+                strongLabel.textContent = 'Latest Open Signal: ';
+                ticker.appendChild(strongLabel);
+                ticker.appendChild(document.createTextNode(liveItems[0].title + ' • '));
+                const srcLink = document.createElement('a');
+                srcLink.href = safeHttpUrl(liveItems[0].url);
+                srcLink.target = '_blank';
+                srcLink.rel = 'noopener noreferrer';
+                srcLink.className = 'text-amber-400 hover:underline font-medium';
+                srcLink.textContent = 'Read source';
+                ticker.appendChild(srcLink);
             } else {
-                ticker.textContent = "Active Late-2026 Highlights: GPT-6.2 Astra & Cyber cyber-defense model, Gemini 4 Audio Live (70+ lang), Claude Fable 5.2, and DeepSeek V4.1 governance framework.";
+                ticker.textContent = "Showing offline reference links (connect to the internet or click Refresh Live Frontier Stream to fetch Hacker News & Dev.to feeds).";
             }
         }
 
         if (feedList) {
             const displayItems = liveItems.length > 0 ? liveItems.slice(0, 3) : [
                 {
-                    source: 'OpenAI Release Watch',
-                    title: 'GPT-6.2 Astra, Sol & Cyber Security Tier',
-                    meta: 'Nov–Dec 2026 • Frontier Reasoning & Defense',
-                    url: 'https://openai.com'
+                    source: 'OpenAI Newsroom',
+                    title: 'OpenAI Model & ChatGPT Release Updates',
+                    meta: 'Official Changelog',
+                    url: 'https://openai.com/news/'
                 },
                 {
-                    source: 'Google DeepMind Watch',
-                    title: 'Gemini 4 Neon & Audio Live Translate (70+ Languages)',
-                    meta: 'Nov–Dec 2026 • Real-Time Multimodal',
+                    source: 'Google DeepMind',
+                    title: 'Gemini & DeepMind Research Publications',
+                    meta: 'Official Research Blog',
                     url: 'https://deepmind.google'
                 },
                 {
-                    source: 'Anthropic & DeepSeek Watch',
-                    title: 'Claude Fable 5.2 Frontier Pacing & DeepSeek V4.1 Policy',
-                    meta: 'Nov–Dec 2026 • Alignment & Open Weights',
-                    url: 'https://www.anthropic.com'
+                    source: 'Anthropic & DeepSeek',
+                    title: 'Anthropic News & Open-Weight Research Archives',
+                    meta: 'Official Releases',
+                    url: 'https://www.anthropic.com/news'
                 }
             ];
 
-            feedList.innerHTML = displayItems.map(item => `
-                <a href="${item.url}" target="_blank" rel="noopener" class="block bg-slate-950/90 hover:bg-slate-950 border border-slate-800 hover:border-amber-500/40 rounded-xl p-3 transition-all group">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[8px] font-mono font-bold uppercase text-amber-400 tracking-wider">${item.source}</span>
-                        <i data-lucide="external-link" class="w-3 h-3 text-slate-400 group-hover:text-amber-400 shrink-0"></i>
-                    </div>
-                    <div class="text-[11px] font-semibold text-white leading-snug line-clamp-2">${item.title}</div>
-                    <div class="text-[9px] font-mono text-slate-400 mt-1.5">${item.meta}</div>
-                </a>
-            `).join('');
+            feedList.replaceChildren();
+            for (const item of displayItems) {
+                const cardLink = document.createElement('a');
+                cardLink.href = safeHttpUrl(item.url);
+                cardLink.target = '_blank';
+                cardLink.rel = 'noopener noreferrer';
+                cardLink.className = 'block bg-slate-950/90 hover:bg-slate-950 border border-slate-800 hover:border-amber-500/40 rounded-xl p-3 transition-all group';
+
+                const topRow = document.createElement('div');
+                topRow.className = 'flex items-center justify-between gap-2 mb-1';
+
+                const srcSpan = document.createElement('span');
+                srcSpan.className = 'text-[8px] font-mono font-bold uppercase text-amber-400 tracking-wider';
+                srcSpan.textContent = item.source;
+
+                const iconEl = document.createElement('i');
+                iconEl.setAttribute('data-lucide', 'external-link');
+                iconEl.className = 'w-3 h-3 text-slate-400 group-hover:text-amber-400 shrink-0';
+
+                topRow.appendChild(srcSpan);
+                topRow.appendChild(iconEl);
+
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'text-[11px] font-semibold text-white leading-snug line-clamp-2';
+                titleDiv.textContent = item.title;
+
+                const metaDiv = document.createElement('div');
+                metaDiv.className = 'text-[9px] font-mono text-slate-400 mt-1.5';
+                metaDiv.textContent = item.meta;
+
+                cardLink.appendChild(topRow);
+                cardLink.appendChild(titleDiv);
+                cardLink.appendChild(metaDiv);
+                feedList.appendChild(cardLink);
+            }
         }
 
         if (icon) icon.classList.remove('animate-spin');
@@ -6709,20 +6534,31 @@ Answer using this site data first. Format responses with bullet points, bold too
     document.addEventListener('DOMContentLoaded', () => {
         initLocalStorage();
 
-        // Dynamically update platform count references across the site
+        // Dynamically update all catalog counts from live arrays
         const liveCount = TOOL_DATA.length;
+        const liveCatCount = new Set(TOOL_DATA.map(t => t.category)).size;
         const telemetryStats = document.getElementById('telemetryPlatformCount');
-        if (telemetryStats) {
-            telemetryStats.innerText = `${liveCount} Platforms`;
-        }
+        if (telemetryStats) telemetryStats.innerText = `${liveCount} Platforms`;
+        const telemetryAtlas = document.getElementById('telemetryAtlasCount');
+        if (telemetryAtlas) telemetryAtlas.innerText = `${ATLAS_DATA.length} Guides`;
+        const telemetryWf = document.getElementById('telemetryWorkflowCount');
+        if (telemetryWf) telemetryWf.innerText = `${WORKFLOWS_DATA.length} Workflows`;
+
         const chatWelcomeCount = document.getElementById('chatWelcomeToolCount');
-        if (chatWelcomeCount) {
-            chatWelcomeCount.innerText = `${liveCount}`;
-        }
+        if (chatWelcomeCount) chatWelcomeCount.innerText = `${liveCount}`;
+        const chatWelcomeCats = document.getElementById('chatWelcomeCatCount');
+        if (chatWelcomeCats) chatWelcomeCats.innerText = `${liveCatCount}`;
+        const chatWelcomeWfs = document.getElementById('chatWelcomeWfCount');
+        if (chatWelcomeWfs) chatWelcomeWfs.innerText = `${WORKFLOWS_DATA.length}`;
+
         const bannerText = document.getElementById('globalBannerText');
         if (bannerText) {
-            bannerText.innerHTML = bannerText.innerHTML.replace(/\b\d+\s+platforms\b/gi, `${liveCount} platforms`);
+            bannerText.innerHTML = bannerText.innerHTML
+                .replace(/\b\d+\s+(AI tools|platforms)\b/gi, (m, unit) => `${liveCount} ${unit}`)
+                .replace(/\b\d+\s+categories\b/gi, `${liveCatCount} categories`)
+                .replace(/\b\d+\s+guided workflows\b/gi, `${WORKFLOWS_DATA.length} guided workflows`);
         }
+        updateGatewayStatusIndicator();
 
         initMobileMenu();
         initAgiAsiFrontierHorizon();
@@ -6778,14 +6614,14 @@ Answer using this site data first. Format responses with bullet points, bold too
                 stack:      0.40    // 24 min saved per stack explored
             };
             const MILESTONES = [
-                { hours: 1,   label: 'Coffee break saved (1.0h)' },
-                { hours: 2.5, label: 'Half-day meeting saved (2.5h)' },
-                { hours: 4,   label: 'Half a workday saved (4.0h)' },
-                { hours: 8,   label: '1 full workday saved (8.0h)' },
-                { hours: 16,  label: '2 workdays saved (16h)' },
-                { hours: 40,  label: '1 work week saved (40h)' },
-                { hours: 80,  label: 'Mastery tier: 2 weeks saved (80h)' },
-                { hours: 160, label: 'Legend tier: 1 month saved (160h)' }
+                { hours: 1,   label: 'Benchmark: ~1.0h estimated' },
+                { hours: 2.5, label: 'Benchmark: ~2.5h estimated' },
+                { hours: 4,   label: 'Benchmark: ~4.0h estimated' },
+                { hours: 8,   label: 'Benchmark: ~8.0h estimated' },
+                { hours: 16,  label: 'Benchmark: ~16h estimated' },
+                { hours: 40,  label: 'Benchmark: ~40h estimated' },
+                { hours: 80,  label: 'Benchmark: ~80h estimated' },
+                { hours: 160, label: 'Benchmark: ~160h estimated' }
             ];
 
             function defaultState() {
@@ -6864,7 +6700,7 @@ Answer using this site data first. Format responses with bullet points, bold too
                     animation: hsCelebrate 0.6s ease-in-out;
                     font-size: 14px; letter-spacing: 0.01em;
                 `;
-                toast.innerHTML = `🎉 Milestone unlocked: <strong>${milestone.label}</strong>`;
+                toast.textContent = `🎉 Efficiency milestone reached: ${milestone.label}`;
                 document.body.appendChild(toast);
                 setTimeout(() => {
                     toast.style.transition = 'opacity 0.6s, transform 0.6s';
@@ -6896,15 +6732,9 @@ Answer using this site data first. Format responses with bullet points, bold too
 
                 if (subEl) {
                     if (state.hours < 0.5) {
-                        subEl.innerHTML = `Start exploring — every action you take here proves the <span class="aipulse-inline-brand font-bold">AI Pulse Hub</span> "hours → seconds" thesis.`;
-                    } else if (state.hours < 2) {
-                        subEl.innerHTML = `Nice start! You've already saved <strong>${state.hours.toFixed(1)} hours</strong> of manual research. <span class="aipulse-inline-brand font-bold">AI Pulse Hub</span> methodology in action.`;
-                    } else if (state.hours < 8) {
-                        subEl.innerHTML = `Solid progress — <strong>${state.hours.toFixed(1)} hours</strong> reclaimed for higher-leverage work. Keep compounding with <span class="aipulse-inline-brand font-bold">AI Pulse Hub</span> playbooks.`;
-                    } else if (state.hours < 40) {
-                        subEl.innerHTML = `<strong>${state.hours.toFixed(1)} hours saved</strong> — that's serious workweek leverage. <span class="aipulse-inline-brand font-bold">AI Pulse Hub</span> graduates think exactly like this.`;
+                        subEl.textContent = 'Tracks prompts copied, AI chats run, and tools opened locally in your browser using illustrative benchmark estimates.';
                     } else {
-                        subEl.innerHTML = `<strong>${state.hours.toFixed(1)} hours saved</strong> — you're operating at <span class="aipulse-inline-brand font-bold">AI Pulse Hub</span> mastery tier. The compounding is real.`;
+                        subEl.textContent = `Estimated benchmark: ~${state.hours.toFixed(1)} hours vs. manual research workflows (local session activity tracker).`;
                     }
                 }
 
@@ -7036,7 +6866,7 @@ Answer using this site data first. Format responses with bullet points, bold too
                 `AI intelligence and research briefs curated directly from open public domain archives (arXiv preprints, open-source repositories & official research releases)`,
                 `Built on the AI Pulse Hub methodology: Problem framing • AI leverage • Practical usefulness • Execution`,
                 `<span class="aipulse-heart">♥</span> Knowledge shared, futures built — courtesy of AI Pulse Hub`,
-                `Catalog of ${typeof TOOL_DATA !== 'undefined' ? TOOL_DATA.length : 144} AI tools curated using AI Pulse Hub "Hours → Seconds" framework`
+                `Catalog of ${typeof TOOL_DATA !== 'undefined' ? TOOL_DATA.length : 142} AI tools indexed across ${typeof TOOL_DATA !== 'undefined' ? new Set(TOOL_DATA.map(t => t.category)).size : 21} categories with prompts and risk notes`
             ];
 
             const sep = '<span class="aipulse-sep">◆</span>';
@@ -7046,6 +6876,5 @@ Answer using this site data first. Format responses with bullet points, bold too
             track.innerHTML = sequence + sep + sequence;
         })();
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1adb5371fb73ef6',t:'MTc4NDAwMjU0Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"7f7b0fd8732c4326aae4b9d58d5c514a","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>

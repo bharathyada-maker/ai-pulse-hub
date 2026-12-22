@@ -11,16 +11,15 @@ Hi All, This is Bharath Kumar Yada
 
 ---
 
-## Hours → Seconds Transformation
+## Illustrative Workflow Speedup
 
-| Task | Before AI-Pulse-Hub | With AI-Pulse-Hub |
-|------|---------------------|-------------------|
-| Find AI tools for a task | 30–60 min of searching | 5 seconds |
-| Compare similar tools | 1–2 hours of research | 10 seconds |
-| Stay updated on AI news | 1–2 hours/week reading | 2 minutes/week |
-| Learn how to use a tool | 30–45 min of tutorials | Instant access to guides |
-| Discover new AI trends | Randomly, unreliably | Curated weekly digest |
-| **Total Time Saved** | **~3–5 hours/week** | **~2 minutes/week** |
+| Task | Typical Manual Search | With AI-Pulse-Hub (Estimated) |
+|------|-----------------------|-------------------------------|
+| Find AI tools for a task | ~30–60 min of searching | Direct category search |
+| Compare similar tools | ~1–2 hours of research | Side-by-side catalog cards |
+| Stay updated on AI news | ~1–2 hours/week reading | Automated public open-source & arXiv feed |
+| Learn how to use a tool | ~30–45 min of tutorials | Built-in prompt & risk summaries |
+| Discover new AI trends | Ad-hoc browsing | Continuous live feed sync |
 
 ---
 
