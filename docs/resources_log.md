@@ -4,39 +4,39 @@ Resources synced dynamically from authentic open public domain archives (arXiv O
 
 Latest sync items:
 
-### More Evidence to Build Than to Answer: The Sufficiency-Necessity Gap in Task Synthesis for Multimodal Search Agent Post-Training [arXiv Research]
-* Multimodal deep search agents are increasingly post-trained on complex synthetic tasks designed to demand iterative retrieval and multi-step reasoning across visual and textual web evidence.
-  - Authors: Zi-Ao Ma, Liyan Liu et al.
-  - Public Paper: http://arxiv.org/abs/2612.34262v1
-  - Indexed: 2026-12-21 (Public Domain Open Preprint)
+### Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE [arXiv Research]
+* Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets.
+  - Authors: Chongjun Tu, Wei Cheng et al.
+  - Public Paper: http://arxiv.org/abs/2612.37744v1
+  - Indexed: 2026-12-22 (Public Domain Open Preprint)
 
-### Rehearsal: Scalable World Model-Based Reinforcement Learning for Embodied Intelligence [arXiv Research]
-* Developing general-purpose robots calls for scalable learning systems that can translate diverse experience and additional computation into continual improvements in capability.
-  - Authors: Haoxiang Ren, Yifei Sheng et al.
-  - Public Paper: http://arxiv.org/abs/2612.34257v1
-  - Indexed: 2026-12-21 (Public Domain Open Preprint)
+### Demographic Bias in Text-to-Image Generation: A Cross-Model Assessment of Occupational Stereotypes and Mitigation Strategies [arXiv Research]
+* Text-to-image (T2I) generative models are increasingly used in education, advertising, and digital communication, raising concerns about demographic representation.
+  - Authors: Adnan Faisal, Shiti Chowdhury et al.
+  - Public Paper: http://arxiv.org/abs/2612.37735v1
+  - Indexed: 2026-12-22 (Public Domain Open Preprint)
 
-### VS-Code Bench: Evaluating Coding Agents as General-Purpose Visual Problem Solvers [arXiv Research]
-* Visual generative models based on diffusion or flow matching produce high-fidelity images and videos by aligning prompts with visual content in learned latent spaces.
-  - Authors: Lai Wei, Yatai Li et al.
-  - Public Paper: http://arxiv.org/abs/2612.34255v1
-  - Indexed: 2026-12-21 (Public Domain Open Preprint)
+### FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation [arXiv Research]
+* LLM coding agents excel at compiler wrong-code testing, where a deterministic C program free of undefined behavior prints different outputs at -O0 and -O3.
+  - Authors: Zhiyang Chen, Fan Long et al.
+  - Public Paper: http://arxiv.org/abs/2612.37731v1
+  - Indexed: 2026-12-22 (Public Domain Open Preprint)
 
-### GPDNet: Bidirectional Joint-Muscle Alignment via Discrete Global Priors and Prior-Guided Residualization [arXiv Research]
-* Similar poses can accompany different muscle activations, and sparse surface electromyography (EMG) measurements leave whole-body motion underdetermined.
-  - Authors: Tengwei Li, Pengfei Ren et al.
-  - Public Paper: http://arxiv.org/abs/2612.34254v1
-  - Indexed: 2026-12-21 (Public Domain Open Preprint)
+### Is Holm Correction the New "Delve"? Tracing AI Influence on Research Design in ICLR Submissions [arXiv Research]
+* LLMs now assist with every stage of AI research, from ideation and implementation to literature search and writing, and fully automated AI scientists seem within reach.
+  - Authors: Mona Schirmer, Edward Eichhorn et al.
+  - Public Paper: http://arxiv.org/abs/2612.37726v1
+  - Indexed: 2026-12-22 (Public Domain Open Preprint)
 
-### Claude won't finish an XSS audit on my own website without "Defense Access" [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 128 points).
-  - Contributor: hoodied
-  - Resource Link: https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27
-  - Discussion Thread: https://news.ycombinator.com/item?id=51002442
+### Mistral Discovery: Frontier AI in the hands of scientists [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 1410 points).
+  - Contributor: notfried
+  - Resource Link: https://mistral.ai/news/mistral-discovery/
+  - Discussion Thread: https://news.ycombinator.com/item?id=51008586
 
-### DeepSeek prices may be causing Anthropic to influence government regulations [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 441 points).
-  - Contributor: 0xbadcafebee
-  - Resource Link: https://mutable.cc/blog/deepseek-is-crushing-anthropic/
-  - Discussion Thread: https://news.ycombinator.com/item?id=51000839
+### Cloudflare's Responsible AI page stops saying they don't train LLMs on your data [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 319 points).
+  - Contributor: brushfoot
+  - Resource Link: https://news.ycombinator.com/item?id=51016411
+  - Discussion Thread: https://news.ycombinator.com/item?id=51016411
 
