@@ -4,15 +4,39 @@ Resources synced dynamically from authentic open public domain archives (arXiv O
 
 Latest sync items:
 
-### Open-source AI backers are organizing for a Washington fight [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 1294 points).
-  - Contributor: jorispeeters
-  - Resource Link: https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight
-  - Discussion Thread: https://news.ycombinator.com/item?id=51027595
+### WorldShop: Training-Free Scene Editing for Interactive World Models [arXiv Research]
+* Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates.
+  - Authors: Kiymet Akdemir, Yusuf Dalva et al.
+  - Public Paper: http://arxiv.org/abs/2612.41455v1
+  - Indexed: 2026-12-24 (Public Domain Open Preprint)
 
-### Jensen Huang says Nvidia will now be a frontier AI model company [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 1148 points).
-  - Contributor: theanonymousone
-  - Resource Link: https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda
-  - Discussion Thread: https://news.ycombinator.com/item?id=51036170
+### WAM Beats VLA on Most Tasks in a Controlled Comparison [arXiv Research]
+* Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data.
+  - Authors: Ying Wu, Boxuan Dong et al.
+  - Public Paper: http://arxiv.org/abs/2612.41454v1
+  - Indexed: 2026-12-24 (Public Domain Open Preprint)
+
+### RSIBench: Can AI Agents Improve Their Own Harnesses? [arXiv Research]
+* Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process.
+  - Authors: Yuxuan Zhang, Haoxiang Cao et al.
+  - Public Paper: http://arxiv.org/abs/2612.41450v1
+  - Indexed: 2026-12-24 (Public Domain Open Preprint)
+
+### Strongly Language-Centric Causal World Models [arXiv Research]
+* World models predict how a scene progresses given actions, instructions, or goals.
+  - Authors: Shengqu Cai, Jiuhai Chen et al.
+  - Public Paper: http://arxiv.org/abs/2612.41447v1
+  - Indexed: 2026-12-24 (Public Domain Open Preprint)
+
+### Evil Attractor States in LLMs [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 152 points).
+  - Contributor: crab2
+  - Resource Link: https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms
+  - Discussion Thread: https://news.ycombinator.com/item?id=51054983
+
+### Ask HN: Does Anthropic use opted-out Claude traces to build RL environments? [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 280 points).
+  - Contributor: dmitriisn
+  - Resource Link: https://news.ycombinator.com/item?id=51050528
+  - Discussion Thread: https://news.ycombinator.com/item?id=51050528
 
