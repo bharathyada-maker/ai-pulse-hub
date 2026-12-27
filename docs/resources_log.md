@@ -28,15 +28,15 @@ Latest sync items:
   - Public Paper: http://arxiv.org/abs/2612.41447v1
   - Indexed: 2026-12-24 (Public Domain Open Preprint)
 
-### Evil Attractor States in LLMs [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 152 points).
-  - Contributor: crab2
-  - Resource Link: https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms
-  - Discussion Thread: https://news.ycombinator.com/item?id=51054983
+### Frontier AI arrives in laptop-sized open models approximately 11 months later [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 909 points).
+  - Contributor: ksec
+  - Resource Link: https://epoch.ai/data-insights/laptop-open-models-eci-gap
+  - Discussion Thread: https://news.ycombinator.com/item?id=51062875
 
-### Ask HN: Does Anthropic use opted-out Claude traces to build RL environments? [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 280 points).
-  - Contributor: dmitriisn
-  - Resource Link: https://news.ycombinator.com/item?id=51050528
-  - Discussion Thread: https://news.ycombinator.com/item?id=51050528
+### OSAI Defense: AI You Control, Not AI That Controls You [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 11 points).
+  - Contributor: simonpure
+  - Resource Link: https://osaidefense.org/
+  - Discussion Thread: https://news.ycombinator.com/item?id=51070257
 
