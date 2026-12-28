@@ -28,15 +28,15 @@ Latest sync items:
   - Public Paper: http://arxiv.org/abs/2612.41447v1
   - Indexed: 2026-12-24 (Public Domain Open Preprint)
 
-### Frontier AI arrives in laptop-sized open models approximately 11 months later [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 909 points).
-  - Contributor: ksec
-  - Resource Link: https://epoch.ai/data-insights/laptop-open-models-eci-gap
-  - Discussion Thread: https://news.ycombinator.com/item?id=51062875
+### Anthropic engineer confirms putting a trojan in Claude Desktop [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 720 points).
+  - Contributor: stefan_
+  - Resource Link: https://twitter.com/addyosmani/status/2137276318526148657
+  - Discussion Thread: https://news.ycombinator.com/item?id=51080837
 
-### OSAI Defense: AI You Control, Not AI That Controls You [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 11 points).
-  - Contributor: simonpure
-  - Resource Link: https://osaidefense.org/
-  - Discussion Thread: https://news.ycombinator.com/item?id=51070257
+### Researchers use RH lean formalization to leap frog Qwens's math abilities [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 63 points).
+  - Contributor: kakedadaba
+  - Resource Link: https://arxiv.org/abs/2612.32252
+  - Discussion Thread: https://news.ycombinator.com/item?id=51080492
 
