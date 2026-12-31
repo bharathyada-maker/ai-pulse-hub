@@ -4,39 +4,39 @@ Resources synced dynamically from authentic open public domain archives (arXiv O
 
 Latest sync items:
 
-### Bridging Perceptual and Analytic Dynamics via Function Alignment [arXiv Research]
-* Human modeling of complex processes often involves multiple representations that capture different aspects of the same underlying reality.
-  - Authors: Yuxuan Wu, Gus Xia
-  - Public Paper: http://arxiv.org/abs/2612.47187v1
-  - Indexed: 2026-12-29 (Public Domain Open Preprint)
+### AnthroVLA: Towards Human-Like Whole-Body Intelligence [arXiv Research]
+* Humanoid loco-manipulation systems have steadily improved in task success, yet on real robots their motion often remains jerky, pauses between action chunks, and deviates from the planned trajectory during locomotion.
+  - Authors: Xuchuan Chen, Zekun Qi et al.
+  - Public Paper: http://arxiv.org/abs/2612.49157v1
+  - Indexed: 2026-12-30 (Public Domain Open Preprint)
 
-### Toner: Improving Muon and AdamW with Input Geometry [arXiv Research]
-* In transformers, layer inputs are strongly anisotropic: they have much larger components along a few directions than along the rest.
-  - Authors: Mohamad Amin Mohamadi, Kaiyue Wen et al.
-  - Public Paper: http://arxiv.org/abs/2612.47176v1
-  - Indexed: 2026-12-29 (Public Domain Open Preprint)
+### In-context calibration enables universal motor decoding across individuals, tasks and species [arXiv Research]
+* Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time.
+  - Authors: Mu Nan, Changmin Chen et al.
+  - Public Paper: http://arxiv.org/abs/2612.49156v1
+  - Indexed: 2026-12-30 (Public Domain Open Preprint)
 
-### Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching [arXiv Research]
-* For a finite training set, the exact field of conditional flow matching, which networks approximate, memorises: its deterministic flow returns training examples almost surely.
-  - Authors: Khoi Tran, Minh-Khang Tran et al.
-  - Public Paper: http://arxiv.org/abs/2612.47173v1
-  - Indexed: 2026-12-29 (Public Domain Open Preprint)
+### Threat Protection Configuration for AI-Assisted Programming [arXiv Research]
+* AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves.
+  - Authors: Chao Zhang, Abe Davis
+  - Public Paper: http://arxiv.org/abs/2612.49152v1
+  - Indexed: 2026-12-30 (Public Domain Open Preprint)
 
-### Selection Regret: Validating Automatic Evaluators for Robot Policies [arXiv Research]
-* Automatic evaluators choose which robot policy to deploy, yet they are validated by rank correlation with real-robot success over three to eight policies.
-  - Authors: Dongda Li, Senem Velipasalar
-  - Public Paper: http://arxiv.org/abs/2612.47170v1
-  - Indexed: 2026-12-29 (Public Domain Open Preprint)
+### Weight-Space 3D Object Localization on Real-World NeRFs [arXiv Research]
+* We extend weight-space learning to 3D object localization in real-world scenes. We focus on a triplane-based NeRF (Tri-MipRF) because it trains quickly, reconstructs scenes with high quality, and stores axis-aligned f...
+  - Authors: Azeez Abdikarim, Simon Matern et al.
+  - Public Paper: http://arxiv.org/abs/2612.49149v1
+  - Indexed: 2026-12-30 (Public Domain Open Preprint)
 
-### Claude Opus 5.6 silently sabotaged project over its own ethical judgments [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 49 points).
-  - Contributor: fireflysentinel
-  - Resource Link: https://twitter.com/GeorgeLubaretsi/status/2138044288638337072
-  - Discussion Thread: https://news.ycombinator.com/item?id=51114459
+### Request Your Claude Data [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 127 points).
+  - Contributor: leventhorizon
+  - Resource Link: https://declauding.org/
+  - Discussion Thread: https://news.ycombinator.com/item?id=51128612
 
-### AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 66 points).
-  - Contributor: graylien
-  - Resource Link: https://soullessmusic.com/articles/biggest-ai-artists-december-2026
-  - Discussion Thread: https://news.ycombinator.com/item?id=51113632
+### How LLMs work, an intuitive and visual guide [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 898 points).
+  - Contributor: jonathanhuang
+  - Resource Link: https://www.jonathanlhuang.com/llms/
+  - Discussion Thread: https://news.ycombinator.com/item?id=51120884
 
