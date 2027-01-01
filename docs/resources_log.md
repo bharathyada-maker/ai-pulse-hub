@@ -4,39 +4,39 @@ Resources synced dynamically from authentic open public domain archives (arXiv O
 
 Latest sync items:
 
-### AnthroVLA: Towards Human-Like Whole-Body Intelligence [arXiv Research]
-* Humanoid loco-manipulation systems have steadily improved in task success, yet on real robots their motion often remains jerky, pauses between action chunks, and deviates from the planned trajectory during locomotion.
-  - Authors: Xuchuan Chen, Zekun Qi et al.
-  - Public Paper: http://arxiv.org/abs/2612.49157v1
-  - Indexed: 2026-12-30 (Public Domain Open Preprint)
+### Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior [arXiv Research]
+* Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior.
+  - Authors: Samarth Raina, Vidhi Bhutani et al.
+  - Public Paper: http://arxiv.org/abs/2612.51184v1
+  - Indexed: 2026-12-31 (Public Domain Open Preprint)
 
-### In-context calibration enables universal motor decoding across individuals, tasks and species [arXiv Research]
-* Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time.
-  - Authors: Mu Nan, Changmin Chen et al.
-  - Public Paper: http://arxiv.org/abs/2612.49156v1
-  - Indexed: 2026-12-30 (Public Domain Open Preprint)
+### High-dimensional Bayesian Inversion with Black-box Simulators [arXiv Research]
+* Efficient black-box simulation models are fundamental in hydrology and subsurface characterization due to their accuracy in mimicking complex subsurface processes.
+  - Authors: Dhruv V. Patel, Jonghyun Lee et al.
+  - Public Paper: http://arxiv.org/abs/2612.51164v1
+  - Indexed: 2026-12-31 (Public Domain Open Preprint)
 
-### Threat Protection Configuration for AI-Assisted Programming [arXiv Research]
-* AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves.
-  - Authors: Chao Zhang, Abe Davis
-  - Public Paper: http://arxiv.org/abs/2612.49152v1
-  - Indexed: 2026-12-30 (Public Domain Open Preprint)
+### Supervised extrapolation of quantum many-body eigenstates with neural networks [arXiv Research]
+* Amongst quantum manybody methods exact diagonalization enjoys the unique advantage of producing the exact eigenstates of many-body Hamiltonians when not limited by the exponential growth of the many-body Hilbert space.
+  - Authors: Shouvik Sur, Sayan Mitra et al.
+  - Public Paper: http://arxiv.org/abs/2612.51148v1
+  - Indexed: 2026-12-31 (Public Domain Open Preprint)
 
-### Weight-Space 3D Object Localization on Real-World NeRFs [arXiv Research]
-* We extend weight-space learning to 3D object localization in real-world scenes. We focus on a triplane-based NeRF (Tri-MipRF) because it trains quickly, reconstructs scenes with high quality, and stores axis-aligned f...
-  - Authors: Azeez Abdikarim, Simon Matern et al.
-  - Public Paper: http://arxiv.org/abs/2612.49149v1
-  - Indexed: 2026-12-30 (Public Domain Open Preprint)
+### Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning [arXiv Research]
+* Frontier models meet long inputs by widening the context window. Complementary learning systems theory predicts that a transformer alone is incomplete: like a neocortex without a hippocampus, one substrate cannot serv...
+  - Authors: Oliver Zahn
+  - Public Paper: http://arxiv.org/abs/2612.51130v1
+  - Indexed: 2026-12-31 (Public Domain Open Preprint)
 
-### Request Your Claude Data [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 127 points).
-  - Contributor: leventhorizon
-  - Resource Link: https://declauding.org/
-  - Discussion Thread: https://news.ycombinator.com/item?id=51128612
+### Claude Sift Beacon Evidence [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 802 points).
+  - Contributor: saaaaaam
+  - Resource Link: https://github.com/DavidBellamy/claude-sift-beacon-evidence
+  - Discussion Thread: https://news.ycombinator.com/item?id=51134890
 
-### How LLMs work, an intuitive and visual guide [Open Tech]
-* Public domain technical development, open repository, or community discussion on Hacker News (Score: 898 points).
-  - Contributor: jonathanhuang
-  - Resource Link: https://www.jonathanlhuang.com/llms/
-  - Discussion Thread: https://news.ycombinator.com/item?id=51120884
+### Honest errors or fraud? AI audits of scientific papers raise host of questions [Open Tech]
+* Public domain technical development, open repository, or community discussion on Hacker News (Score: 175 points).
+  - Contributor: EA-3167
+  - Resource Link: https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions
+  - Discussion Thread: https://news.ycombinator.com/item?id=51139415
 
